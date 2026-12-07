@@ -1,0 +1,17 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:23 (23)
+Elapsed process time [H:MM:SS (secs)]: 0:00:27 (27)
+engine_0 (smtbmc yices) returned pass
+cover trace: engine_0/trace0.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_709_258 at Formal_Proof_ModuleV2.sv:709.5-709.17 in step 1
+cover trace: engine_0/trace1.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_652_194 at Formal_Proof_ModuleV2.sv:652.5-652.35 in step 2
+cover trace: engine_0/trace2.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_650_188 at Formal_Proof_ModuleV2.sv:650.5-650.37 in step 4
+  reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_707_255 at Formal_Proof_ModuleV2.sv:707.5-707.19 in step 4
+cover trace: engine_0/trace3.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_653_197 at Formal_Proof_ModuleV2.sv:653.5-653.36 in step 8
+cover trace: engine_0/trace4.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_651_191 at Formal_Proof_ModuleV2.sv:651.5-651.39 in step 8
+cover trace: engine_0/trace5.vcd
+  reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_708_256 at Formal_Proof_ModuleV2.sv:708.5-708.47 in step 9
+  reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_710_259 at Formal_Proof_ModuleV2.sv:710.5-710.58 in step 9

@@ -1,0 +1,148 @@
+SBY 18:20:39 [Check_cover] Removing directory '/root/proofmoduletool/cores/neorv32/Check_cover'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/Check' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/Check'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/Check.sby' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/Check.sby'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/Formal_Proof_ModuleV2.sv' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/Formal_Proof_ModuleV2.sv'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/Formal_Proof_Module_Wrapper.sv' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/Formal_Proof_Module_Wrapper.sv'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/Formal_Proof_Module_Wrapper.sv:Zone.Identifier' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/Formal_Proof_Module_Wrapper.sv:Zone.Identifier'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/neorv32_verilog_wrapper.v' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/neorv32_verilog_wrapper.v'.
+SBY 18:20:39 [Check_cover] Copy '/root/proofmoduletool/cores/neorv32/neorv32_verilog_wrapper.v:Zone.Identifier' to '/root/proofmoduletool/cores/neorv32/Check_cover/src/neorv32_verilog_wrapper.v:Zone.Identifier'.
+SBY 18:20:39 [Check_cover] engine_0: smtbmc yices
+SBY 18:20:39 [Check_cover] base: starting process "cd Check_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [31] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [30] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [29] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [28] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [27] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [26] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [25] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [24] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [23] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [22] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [21] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [20] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [19] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [18] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [17] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [16] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [15] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [14] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [13] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [12] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [11] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [10] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [9] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [8] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [7] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [6] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [5] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [4] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [3] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [2] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [1] is used but has no driver.
+SBY 18:20:41 [Check_cover] base: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [0] is used but has no driver.
+SBY 18:20:42 [Check_cover] base: finished (returncode=0)
+SBY 18:20:42 [Check_cover] prep: starting process "cd Check_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [31] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [30] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [29] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [28] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [27] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [26] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [25] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [24] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [23] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [22] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [21] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [20] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [19] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [18] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [17] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [16] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [15] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [14] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [13] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [12] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [11] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [10] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [9] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [8] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [7] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [6] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [5] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [4] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [3] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [2] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [1] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [0] is used but has no driver.
+SBY 18:20:42 [Check_cover] prep: finished (returncode=0)
+SBY 18:20:42 [Check_cover] smt2: starting process "cd Check_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 18:20:43 [Check_cover] smt2: finished (returncode=0)
+SBY 18:20:43 [Check_cover] engine_0: starting process "cd Check_cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 10  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 18:20:43 [Check_cover] engine_0: ##   0:00:00  Solver: yices
+SBY 18:20:43 [Check_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 18:20:43 [Check_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 18:20:43 [Check_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at Formal_Proof_Module_Wrapper.pm.livenessCheck_1: Formal_Proof_ModuleV2.sv:709.5-709.17 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_709_258)
+SBY 18:20:43 [Check_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Checking cover reachability in step 1..
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Checking cover reachability in step 2..
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Reached cover statement in step 2 at Formal_Proof_Module_Wrapper.pm: Formal_Proof_ModuleV2.sv:652.5-652.35 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_652_194)
+SBY 18:20:44 [Check_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Checking cover reachability in step 2..
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Checking cover reachability in step 3..
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Checking cover reachability in step 4..
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Reached cover statement in step 4 at Formal_Proof_Module_Wrapper.pm: Formal_Proof_ModuleV2.sv:650.5-650.37 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_650_188)
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Reached cover statement in step 4 at Formal_Proof_Module_Wrapper.pm.livenessCheck_1: Formal_Proof_ModuleV2.sv:707.5-707.19 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_707_255)
+SBY 18:20:46 [Check_cover] engine_0: ##   0:00:03  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 18:20:48 [Check_cover] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 18:20:48 [Check_cover] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 18:20:48 [Check_cover] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 18:20:48 [Check_cover] engine_0: ##   0:00:05  Checking cover reachability in step 4..
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:05  Checking cover reachability in step 5..
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:06  Checking cover reachability in step 6..
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:06  Checking cover reachability in step 7..
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:06  Checking cover reachability in step 8..
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:06  Reached cover statement in step 8 at Formal_Proof_Module_Wrapper.pm: Formal_Proof_ModuleV2.sv:653.5-653.36 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_653_197)
+SBY 18:20:49 [Check_cover] engine_0: ##   0:00:06  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 18:20:53 [Check_cover] engine_0: ##   0:00:10  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 18:20:53 [Check_cover] engine_0: ##   0:00:10  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 18:20:53 [Check_cover] engine_0: ##   0:00:10  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 18:20:53 [Check_cover] engine_0: ##   0:00:10  Checking cover reachability in step 8..
+SBY 18:20:54 [Check_cover] engine_0: ##   0:00:11  Reached cover statement in step 8 at Formal_Proof_Module_Wrapper.pm: Formal_Proof_ModuleV2.sv:651.5-651.39 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_651_191)
+SBY 18:20:54 [Check_cover] engine_0: ##   0:00:11  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 18:20:57 [Check_cover] engine_0: ##   0:00:14  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 18:20:57 [Check_cover] engine_0: ##   0:00:14  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 18:20:57 [Check_cover] engine_0: ##   0:00:14  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 18:20:57 [Check_cover] engine_0: ##   0:00:14  Checking cover reachability in step 8..
+SBY 18:20:58 [Check_cover] engine_0: ##   0:00:15  Checking cover reachability in step 9..
+SBY 18:20:58 [Check_cover] engine_0: ##   0:00:15  Reached cover statement in step 9 at Formal_Proof_Module_Wrapper.pm.livenessCheck_1: Formal_Proof_ModuleV2.sv:710.5-710.58 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_710_259)
+SBY 18:20:58 [Check_cover] engine_0: ##   0:00:15  Reached cover statement in step 9 at Formal_Proof_Module_Wrapper.pm.livenessCheck_1: Formal_Proof_ModuleV2.sv:708.5-708.47 (_witness_.check_cover_Formal_Proof_ModuleV2_sv_708_256)
+SBY 18:20:58 [Check_cover] engine_0: ##   0:00:15  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 18:21:02 [Check_cover] engine_0: ##   0:00:19  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 18:21:02 [Check_cover] engine_0: ##   0:00:19  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 18:21:02 [Check_cover] engine_0: ##   0:00:19  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 18:21:02 [Check_cover] engine_0: ##   0:00:19  Status: passed
+SBY 18:21:03 [Check_cover] engine_0: finished (returncode=0)
+SBY 18:21:03 [Check_cover] engine_0: Status returned by engine: pass
+SBY 18:21:03 [Check_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:23 (23)
+SBY 18:21:03 [Check_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:27 (27)
+SBY 18:21:03 [Check_cover] summary: engine_0 (smtbmc yices) returned pass
+SBY 18:21:03 [Check_cover] summary: cover trace: Check_cover/engine_0/trace0.vcd
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_709_258 at Formal_Proof_ModuleV2.sv:709.5-709.17 in step 1
+SBY 18:21:03 [Check_cover] summary: cover trace: Check_cover/engine_0/trace1.vcd
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_652_194 at Formal_Proof_ModuleV2.sv:652.5-652.35 in step 2
+SBY 18:21:03 [Check_cover] summary: cover trace: Check_cover/engine_0/trace2.vcd
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_650_188 at Formal_Proof_ModuleV2.sv:650.5-650.37 in step 4
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm.livenessCheck_1._witness_.check_cover_Formal_Proof_ModuleV2_sv_707_255 at Formal_Proof_ModuleV2.sv:707.5-707.19 in step 4
+SBY 18:21:03 [Check_cover] summary: cover trace: Check_cover/engine_0/trace3.vcd
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_653_197 at Formal_Proof_ModuleV2.sv:653.5-653.36 in step 8
+SBY 18:21:03 [Check_cover] summary: cover trace: Check_cover/engine_0/trace4.vcd
+SBY 18:21:03 [Check_cover] summary:   reached cover statement Formal_Proof_Module_Wrapper.pm._witness_.check_cover_Formal_Proof_ModuleV2_sv_651_191 at Formal_Proof_ModuleV2.sv:651.5-651.39 in step 8
+SBY 18:21:03 [Check_cover] summary: and 1 further trace
+SBY 18:21:03 [Check_cover] summary: see Check_cover/PASS for a complete summary
+SBY 18:21:03 [Check_cover] DONE (PASS, rc=0)

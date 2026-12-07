@@ -1,0 +1,25 @@
+[tasks]
+cover
+bmc
+
+[options]
+cover: mode cover
+cover: depth 10
+bmc: mode bmc
+bmc: depth 10
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal Formal_Proof_Module_Wrapper.sv
+prep -top Formal_Proof_Module_Wrapper
+
+[files]
+Check
+Check.sby
+Formal_Proof_ModuleV2.sv
+Formal_Proof_Module_Wrapper.sv
+Formal_Proof_Module_Wrapper.sv:Zone.Identifier
+neorv32_verilog_wrapper.v
+neorv32_verilog_wrapper.v:Zone.Identifier

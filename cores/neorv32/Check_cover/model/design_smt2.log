@@ -1,0 +1,440 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.48+77 (git sha1 4f0dae17a, g++ 13.3.0-6ubuntu2~24.04 -fPIC -O3)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `Formal_Proof_Module_Wrapper'. Setting top module to Formal_Proof_Module_Wrapper.
+
+2.1. Analyzing design hierarchy..
+Top module:  \Formal_Proof_Module_Wrapper
+Used module:     \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87
+Used module:         \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326
+Used module:         \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+Used module:         \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f
+Used module:         \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0
+Used module:             \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+Used module:         \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2
+Used module:             \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7
+Used module:     \Formal_Proof_ModuleV2
+Used module:         \LivenessCheck
+Used module:         \Formal_ISA
+
+2.2. Analyzing design hierarchy..
+Top module:  \Formal_Proof_Module_Wrapper
+Used module:     \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87
+Used module:         \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326
+Used module:         \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+Used module:         \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f
+Used module:         \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0
+Used module:             \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+Used module:         \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2
+Used module:             \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7
+Used module:     \Formal_Proof_ModuleV2
+Used module:         \LivenessCheck
+Used module:         \Formal_ISA
+Removed 0 unused modules.
+Module LivenessCheck directly or indirectly contains formal properties -> setting "keep" attribute.
+Module Formal_Proof_Module_Wrapper directly or indirectly contains formal properties -> setting "keep" attribute.
+Module Formal_Proof_ModuleV2 directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d ===
+
+   Number of wires:                 67
+   Number of wire bits:            183
+   Number of public wires:          61
+   Number of public wire bits:     143
+   Number of ports:                 10
+   Number of port bits:             42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 33
+     $add                            2
+     $and                            2
+     $anyinit                        3
+     $anyseq                         2
+     $assume                         1
+     $eq                             2
+     $mem_v2                         1
+     $mux                           14
+     $ne                             1
+     $not                            3
+     $or                             1
+     $sub                            1
+
+=== neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d ===
+
+   Number of wires:                 60
+   Number of wire bits:            527
+   Number of public wires:          54
+   Number of public wire bits:     393
+   Number of ports:                 31
+   Number of port bits:            188
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 17
+     $and                            1
+     $anyinit                        2
+     $anyseq                         2
+     $assume                         1
+     $logic_not                      1
+     $mem_v2                         1
+     $mux                            6
+     $not                            2
+     $or                             1
+
+=== neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326 ===
+
+   Number of wires:                619
+   Number of wire bits:           5437
+   Number of public wires:         595
+   Number of public wire bits:    5287
+   Number of ports:                 34
+   Number of port bits:            202
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                234
+     $and                           18
+     $anyinit                        7
+     $anyseq                         4
+     $assume                         1
+     $eq                            18
+     $ge                             1
+     $logic_not                      3
+     $lt                             1
+     $mux                           55
+     $ne                             1
+     $not                           61
+     $or                            55
+     $pmux                           3
+     $reduce_or                      4
+     $sub                            2
+
+=== neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f ===
+
+   Number of wires:                308
+   Number of wire bits:           2247
+   Number of public wires:         294
+   Number of public wire bits:    2131
+   Number of ports:                 49
+   Number of port bits:            308
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 79
+     $and                           16
+     $anyinit                        8
+     $assume                         1
+     $eq                             8
+     $logic_not                      2
+     $mux                           25
+     $not                            8
+     $or                             3
+     $pmux                           8
+
+=== neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7 ===
+
+   Number of wires:                182
+   Number of wire bits:           1522
+   Number of public wires:         180
+   Number of public wire bits:    1489
+   Number of ports:                 31
+   Number of port bits:            130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 31
+     $and                            6
+     $anyinit                        1
+     $assume                         1
+     $eq                             3
+     $logic_not                      1
+     $mux                           16
+     $not                            1
+     $or                             2
+
+=== neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0 ===
+
+   Number of wires:               2322
+   Number of wire bits:          13293
+   Number of public wires:        2198
+   Number of public wire bits:   12624
+   Number of ports:                 74
+   Number of port bits:            685
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1010
+     $add                            2
+     $and                           90
+     $anyinit                       17
+     $anyseq                         3
+     $assume                         2
+     $eq                           364
+     $logic_not                     11
+     $mux                          178
+     $ne                             4
+     $not                           12
+     $or                           257
+     $pmux                          52
+     $reduce_bool                    2
+     $reduce_or                     12
+     $xor                            2
+     neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d      2
+
+=== neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2 ===
+
+   Number of wires:                183
+   Number of wire bits:           2536
+   Number of public wires:         176
+   Number of public wire bits:    2529
+   Number of ports:                 40
+   Number of port bits:            364
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 35
+     $add                            1
+     $and                            5
+     $eq                            15
+     $logic_not                      1
+     $lt                             1
+     $mux                            5
+     $not                            1
+     $or                             1
+     $pmux                           2
+     $sub                            1
+     $xor                            1
+     neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7      1
+
+=== neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87 ===
+
+   Number of wires:                456
+   Number of wire bits:           4875
+   Number of public wires:         455
+   Number of public wire bits:    4874
+   Number of ports:                 66
+   Number of port bits:            685
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 79
+     $and                            5
+     $anyinit                       13
+     $assume                         1
+     $eq                            11
+     $ff                             1
+     $logic_not                      1
+     $mux                           28
+     $ne                             1
+     $not                            3
+     $or                             9
+     $reduce_bool                    1
+     neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2      1
+     neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0      1
+     neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f      1
+     neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326      1
+     neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d      1
+
+=== LivenessCheck ===
+
+   Number of wires:                 34
+   Number of wire bits:            220
+   Number of public wires:          13
+   Number of public wire bits:      75
+   Number of ports:                  7
+   Number of port bits:             38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $add                            1
+     $anyinit                        3
+     $assert                         1
+     $assume                         4
+     $cover                          4
+     $ff                             6
+     $initstate                      1
+     $le                             1
+     $logic_and                      2
+     $logic_not                      3
+     $logic_or                       2
+     $mux                            8
+     $not                            1
+
+=== Formal_Proof_Module_Wrapper ===
+
+   Number of wires:                 34
+   Number of wire bits:            424
+   Number of public wires:          32
+   Number of public wire bits:     422
+   Number of ports:                  2
+   Number of port bits:              2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $anyseq                         3
+     $assume                         1
+     $logic_not                      1
+     $not                            1
+     Formal_Proof_ModuleV2           1
+     neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87      1
+
+=== Formal_Proof_ModuleV2 ===
+
+   Number of wires:                415
+   Number of wire bits:           7558
+   Number of public wires:         176
+   Number of public wire bits:    4422
+   Number of ports:                 53
+   Number of port bits:           1725
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                370
+     $add                            6
+     $anyinit                       25
+     $anyseq                         1
+     $assume                        27
+     $cover                          4
+     $eq                            27
+     $ff                             5
+     $initstate                      1
+     $logic_and                     40
+     $logic_not                     34
+     $logic_or                      22
+     $lt                             1
+     $mux                          135
+     $ne                            23
+     $not                            4
+     $pmux                           2
+     $reduce_bool                    7
+     $shiftx                         3
+     $sshl                           1
+     Formal_ISA                      1
+     LivenessCheck                   1
+
+=== Formal_ISA ===
+
+   Number of wires:                281
+   Number of wire bits:           3608
+   Number of public wires:         113
+   Number of public wire bits:    1859
+   Number of ports:                 31
+   Number of port bits:            445
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                212
+     $add                            7
+     $and                            2
+     $eq                            24
+     $le                             2
+     $logic_and                      4
+     $logic_not                     10
+     $logic_or                       5
+     $lt                             4
+     $mux                           97
+     $ne                             1
+     $or                             2
+     $pmux                          35
+     $reduce_or                     10
+     $sshl                           2
+     $sshr                           4
+     $sub                            1
+     $xor                            2
+
+=== design hierarchy ===
+
+   Formal_Proof_Module_Wrapper       1
+     Formal_Proof_ModuleV2           1
+       Formal_ISA                    1
+       LivenessCheck                 1
+     neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87      1
+       neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2      1
+         neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7      1
+       neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0      1
+         neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d      2
+       neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f      1
+       neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326      1
+       neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d      1
+
+   Number of wires:               5028
+   Number of wire bits:          42613
+   Number of public wires:        4408
+   Number of public wire bits:   36391
+   Number of ports:                438
+   Number of port bits:           4856
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2166
+     $add                           21
+     $and                          147
+     $anyinit                       82
+     $anyseq                        17
+     $assert                         1
+     $assume                        41
+     $cover                          8
+     $eq                           474
+     $ff                            12
+     $ge                             1
+     $initstate                      2
+     $le                             3
+     $logic_and                     46
+     $logic_not                     68
+     $logic_or                      29
+     $lt                             7
+     $mem_v2                         3
+     $mux                          581
+     $ne                            32
+     $not                          100
+     $or                           332
+     $pmux                         102
+     $reduce_bool                   10
+     $reduce_or                     26
+     $shiftx                         3
+     $sshl                           3
+     $sshr                           4
+     $sub                            6
+     $xor                            5
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module Formal_ISA.
+Creating SMT-LIBv2 representation of module LivenessCheck.
+Creating SMT-LIBv2 representation of module neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7.
+Creating SMT-LIBv2 representation of module neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.
+Creating SMT-LIBv2 representation of module neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.
+Creating SMT-LIBv2 representation of module neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+Creating SMT-LIBv2 representation of module neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+Creating SMT-LIBv2 representation of module Formal_Proof_ModuleV2.
+Creating SMT-LIBv2 representation of module neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2.
+Creating SMT-LIBv2 representation of module neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.
+Creating SMT-LIBv2 representation of module neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87.
+Creating SMT-LIBv2 representation of module Formal_Proof_Module_Wrapper.
+
+End of script. Logfile hash: 07ccc85760, CPU: user 0.15s system 0.02s, MEM: 26.19 MB peak
+Yosys 0.48+77 (git sha1 4f0dae17a, g++ 13.3.0-6ubuntu2~24.04 -fPIC -O3)
+Time spent: 62% 2x write_smt2 (0 sec), 29% 2x read_rtlil (0 sec), ...

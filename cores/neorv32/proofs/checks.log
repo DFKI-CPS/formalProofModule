@@ -1,0 +1,11 @@
+Reg
+Pc
+Mem
+Exception
+Fetch
+Live1
+Live2
+Live3
+RegFile_1
+RegFile_2
+RegFile_3

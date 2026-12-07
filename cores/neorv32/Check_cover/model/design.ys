@@ -1,0 +1,8 @@
+# running in Check_cover/src/
+read_verilog -formal Formal_Proof_Module_Wrapper.sv
+prep -top Formal_Proof_Module_Wrapper
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

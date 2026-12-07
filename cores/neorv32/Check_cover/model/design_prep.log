@@ -1,0 +1,249 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.48+77 (git sha1 4f0dae17a, g++ 13.3.0-6ubuntu2~24.04 -fPIC -O3)
+
+-- Executing script file `design_prep.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design.il
+
+2. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+Found 0 SCCs in module neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+Found 0 SCCs in module neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.
+Found 0 SCCs in module neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.
+Found 0 SCCs in module neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7.
+Found 0 SCCs in module neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.
+Found 0 SCCs in module neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2.
+Found 0 SCCs in module neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87.
+Found 0 SCCs in module LivenessCheck.
+Found 0 SCCs in module Formal_Proof_Module_Wrapper.
+Found 0 SCCs in module Formal_Proof_ModuleV2.
+Found 0 SCCs in module Formal_ISA.
+Found 0 SCCs.
+
+3. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4. Executing MEMORY_NORDFF pass (extracting $dff cells from memories).
+
+5. Executing ASYNC2SYNC pass.
+Replacing neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.$procdff$8733 ($adff): ARST=\rstn_i, D=\n7830_o, Q=\n7888_q
+Replacing neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.$procdff$8730 ($adff): ARST=\rstn_i, D=\n7835_o, Q=\n7889_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8709 ($adff): ARST=\rstn_i, D=\n7619_o, Q=\n7620_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8706 ($adff): ARST=\rstn_i, D=\n7622_o, Q=\n7623_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8703 ($adff): ARST=\rstn_i, D=\n7626_o, Q=\n7627_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8700 ($adff): ARST=\rstn_i, D=\n7629_o, Q=\n7630_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8697 ($adff): ARST=\rstn_i, D=\n7516_o, Q=\n7636_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8694 ($adff): ARST=\rstn_i, D=\n7342_o, Q=\n7637_q
+Replacing neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.$procdff$8691 ($adff): ARST=\rstn_i, D=\n7613_o, Q=\n7645_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8688 ($adff): ARST=\rstn_i, D=\n6938_o, Q=\n6939_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8685 ($adff): ARST=\rstn_i, D=\n6940_o, Q=\n6941_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8682 ($adff): ARST=\rstn_i, D=\n6909_o, Q=\n6942_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8679 ($adff): ARST=\rstn_i, D=\n6901_o, Q=\n6943_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8676 ($adff): ARST=\rstn_i, D=\n6891_o, Q=\n6944_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8673 ($adff): ARST=\rstn_i, D=\n6947_o, Q=\n6948_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8670 ($adff): ARST=\rstn_i, D=\n6950_o, Q=\n6951_q
+Replacing neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.$procdff$8667 ($adff): ARST=\rstn_i, D=\n6953_o, Q=\n6954_q
+Replacing neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7.$procdff$8736 ($adff): ARST=\rstn_i, D={ \n8046_o \n8050_o }, Q=\n8139_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8659 ($adff): ARST=\rstn_i, D=\n2623_o, Q=\n6333_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8656 ($adff): ARST=\rstn_i, D={ \n2621_o \n2619_o \n2618_o }, Q=\n6334_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8653 ($adff): ARST=\rstn_i, D={ \n3302_o \n3301_o \n3300_o \n2505_o }, Q=\n6338_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8650 ($adff): ARST=\rstn_i, D=\n3383_o, Q=\n6340_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8647 ($adff): ARST=\rstn_i, D=\n4455_o, Q=\n6341_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8644 ($adff): ARST=\rstn_i, D=\n4307_o, Q=\n6342_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8641 ($adff): ARST=\rstn_i, D=\n4298_o, Q=\n6343_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8638 ($adff): ARST=\rstn_i, D=\n4258_o, Q=\n6344_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8635 ($adff): ARST=\rstn_i, D={ \n4140_o \n4135_o \n4131_o \n4124_o \n4117_o \n4110_o \n4103_o \n4096_o \n4089_o \n4082_o \n4075_o \n4068_o \n4061_o \n4054_o \n4047_o \n4040_o \n4033_o \n4026_o \n4012_o \n4019_o \n4005_o 2'00 \irq_fast_i \irq_machine_i [1] \irq_machine_i [2] \irq_machine_i [0] }, Q=\n6345_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8632 ($adff): ARST=\rstn_i, D={ \n3983_o \n3977_o \n3936_o \n3942_o \n3918_o \n3924_o \n3971_o \n3954_o \n3930_o \n3960_o \n3948_o }, Q=\n6346_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8629 ($adff): ARST=\rstn_i, D={ \n3328_o 1'0 \n6338_q [9] \n3326_o \n3324_o \n3322_o \n3320_o \n2903_o \n3318_o \n3317_o \n3316_o \n3314_o \n3312_o 15'000000000000000 \n3310_o }, Q=\ctrl
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8626 ($adff): ARST=\rstn_i, D=\n5501_o, Q=\n6350_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8617 ($adff): ARST=\rstn_i, D={ 21'000000000000000000000 \n4633_o \n4732_o \n4730_o \n4727_o }, Q=\n6353_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8614 ($adff): ARST=\rstn_i, D={ 1'1 \n4614_o 3'001 \n4718_o }, Q=\n6354_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8611 ($adff): ARST=\rstn_i, D=\n4595_o, Q=\n6355_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8608 ($adff): ARST=\rstn_i, D=\n6357_o, Q=\n6358_q
+Replacing neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.$procdff$8605 ($adff): ARST=\rstn_i, D=\n2831_o, Q=\n6377_q
+Replacing Formal_Proof_ModuleV2.$procdff$8793 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_popped[2:0], Q=\_zz_fetchCheck_popped
+Replacing Formal_Proof_ModuleV2.$procdff$8790 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_fetched[2:0], Q=\_zz_fetchCheck_fetched
+Replacing Formal_Proof_ModuleV2.$procdff$8787 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_15[31:0], Q=\_zz_fetchCheck_valid_15
+Replacing Formal_Proof_ModuleV2.$procdff$8784 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_14[31:0], Q=\_zz_fetchCheck_valid_14
+Replacing Formal_Proof_ModuleV2.$procdff$8781 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_13[31:0], Q=\_zz_fetchCheck_valid_13
+Replacing Formal_Proof_ModuleV2.$procdff$8778 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_12[31:0], Q=\_zz_fetchCheck_valid_12
+Replacing Formal_Proof_ModuleV2.$procdff$8775 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_11[31:0], Q=\_zz_fetchCheck_valid_11
+Replacing Formal_Proof_ModuleV2.$procdff$8772 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_10[31:0], Q=\_zz_fetchCheck_valid_10
+Replacing Formal_Proof_ModuleV2.$procdff$8769 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_9[31:0], Q=\_zz_fetchCheck_valid_9
+Replacing Formal_Proof_ModuleV2.$procdff$8766 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_8[31:0], Q=\_zz_fetchCheck_valid_8
+Replacing Formal_Proof_ModuleV2.$procdff$8763 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_7[31:0], Q=\_zz_fetchCheck_valid_7
+Replacing Formal_Proof_ModuleV2.$procdff$8760 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_6[31:0], Q=\_zz_fetchCheck_valid_6
+Replacing Formal_Proof_ModuleV2.$procdff$8757 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_5[31:0], Q=\_zz_fetchCheck_valid_5
+Replacing Formal_Proof_ModuleV2.$procdff$8754 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_4[31:0], Q=\_zz_fetchCheck_valid_4
+Replacing Formal_Proof_ModuleV2.$procdff$8751 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_3[31:0], Q=\_zz_fetchCheck_valid_3
+Replacing Formal_Proof_ModuleV2.$procdff$8748 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_2[31:0], Q=\_zz_fetchCheck_valid_2
+Replacing Formal_Proof_ModuleV2.$procdff$8745 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid_1[31:0], Q=\_zz_fetchCheck_valid_1
+Replacing Formal_Proof_ModuleV2.$procdff$8742 ($adff): ARST=\reset, D=$0\_zz_fetchCheck_valid[31:0], Q=\_zz_fetchCheck_valid
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Finding unused cells or wires in module \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Finding unused cells or wires in module \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326..
+Finding unused cells or wires in module \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f..
+Finding unused cells or wires in module \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7..
+Finding unused cells or wires in module \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0..
+Finding unused cells or wires in module \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2..
+Finding unused cells or wires in module \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87..
+Finding unused cells or wires in module \LivenessCheck..
+Finding unused cells or wires in module \Formal_Proof_Module_Wrapper..
+Finding unused cells or wires in module \Formal_Proof_ModuleV2..
+Finding unused cells or wires in module \Formal_ISA..
+Removed 83 unused cells and 83 unused wires.
+<suppressed ~85 debug messages>
+
+7. Executing FORMALFF pass.
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Formal_ISA..
+Finding unused cells or wires in module \Formal_Proof_ModuleV2..
+Finding unused cells or wires in module \Formal_Proof_Module_Wrapper..
+Finding unused cells or wires in module \LivenessCheck..
+Finding unused cells or wires in module \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87..
+Finding unused cells or wires in module \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2..
+Finding unused cells or wires in module \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0..
+Finding unused cells or wires in module \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7..
+Finding unused cells or wires in module \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f..
+Finding unused cells or wires in module \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326..
+Finding unused cells or wires in module \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Finding unused cells or wires in module \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~21 debug messages>
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module Formal_ISA...
+Checking module Formal_Proof_ModuleV2...
+Checking module Formal_Proof_Module_Wrapper...
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [31] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [30] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [29] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [28] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [27] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [26] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [25] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [24] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [23] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [22] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [21] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [20] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [19] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [18] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [17] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [16] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [15] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [14] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [13] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [12] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [11] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [10] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [9] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [8] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [7] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [6] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [5] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [4] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [3] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [2] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [1] is used but has no driver.
+Warning: Wire Formal_Proof_Module_Wrapper.\csr_mtvec [0] is used but has no driver.
+Checking module LivenessCheck...
+Checking module neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87...
+Checking module neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2...
+Checking module neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0...
+Checking module neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7...
+Checking module neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f...
+Checking module neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326...
+Checking module neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d...
+Checking module neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d...
+Found and reported 32 problems.
+
+10. Executing SETUNDEF pass (replace undef values with defined constants).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Formal_ISA.
+<suppressed ~2 debug messages>
+Optimizing module Formal_Proof_ModuleV2.
+<suppressed ~33 debug messages>
+Optimizing module Formal_Proof_Module_Wrapper.
+Optimizing module LivenessCheck.
+<suppressed ~3 debug messages>
+Optimizing module neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87.
+Optimizing module neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2.
+Optimizing module neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0.
+Optimizing module neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7.
+Optimizing module neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f.
+Optimizing module neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326.
+Optimizing module neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+Optimizing module neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Formal_ISA'.
+Finding identical cells in module `\Formal_Proof_ModuleV2'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\Formal_Proof_Module_Wrapper'.
+Finding identical cells in module `\LivenessCheck'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87'.
+Finding identical cells in module `\neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2'.
+Finding identical cells in module `\neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0'.
+Finding identical cells in module `\neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7'.
+Finding identical cells in module `\neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f'.
+Finding identical cells in module `\neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326'.
+Finding identical cells in module `\neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d'.
+Finding identical cells in module `\neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d'.
+Removed a total of 7 cells.
+
+11.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Formal_ISA..
+Finding unused cells or wires in module \Formal_Proof_ModuleV2..
+Finding unused cells or wires in module \Formal_Proof_Module_Wrapper..
+Finding unused cells or wires in module \LivenessCheck..
+Finding unused cells or wires in module \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87..
+Finding unused cells or wires in module \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2..
+Finding unused cells or wires in module \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0..
+Finding unused cells or wires in module \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7..
+Finding unused cells or wires in module \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f..
+Finding unused cells or wires in module \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326..
+Finding unused cells or wires in module \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Finding unused cells or wires in module \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Removed 28 unused cells and 86 unused wires.
+<suppressed ~55 debug messages>
+
+11.5. Finished fast OPT passes.
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Formal_ISA..
+Finding unused cells or wires in module \Formal_Proof_ModuleV2..
+Finding unused cells or wires in module \Formal_Proof_Module_Wrapper..
+Finding unused cells or wires in module \LivenessCheck..
+Finding unused cells or wires in module \neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87..
+Finding unused cells or wires in module \neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2..
+Finding unused cells or wires in module \neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0..
+Finding unused cells or wires in module \neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7..
+Finding unused cells or wires in module \neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f..
+Finding unused cells or wires in module \neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326..
+Finding unused cells or wires in module \neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Finding unused cells or wires in module \neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d..
+Removed 0 unused cells and 65 unused wires.
+<suppressed ~7 debug messages>
+
+13. Executing RTLIL backend.
+Output filename: ../model/design_prep.il
+
+Warnings: 32 unique messages, 32 total
+End of script. Logfile hash: f2ba46cdc4, CPU: user 0.67s system 0.03s, MEM: 30.10 MB peak
+Yosys 0.48+77 (git sha1 4f0dae17a, g++ 13.3.0-6ubuntu2~24.04 -fPIC -O3)
+Time spent: 48% 4x opt_clean (0 sec), 9% 1x check (0 sec), ...

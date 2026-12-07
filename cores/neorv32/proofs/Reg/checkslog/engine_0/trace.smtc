@@ -1,0 +1,112 @@
+initial
+assume (= [pm.$auto$async2sync.cc:101:execute$8468] false)
+assume (= [pm.$auto$async2sync.cc:101:execute$8504] false)
+assume (= [pm.$auto$async2sync.cc:110:execute$8496] true)
+assume (= [pm.proofCtrl_firstFetch] false)
+assume (= [pm.proofCtrl_postFetchCycles] #b000000000000)
+assume (= [pm.proofCtrl_postReset] false)
+assume (= [pm.proofCtrl_postResetCycles] #b000000000000)
+assume (= [uut1.n1175_q] false)
+assume (= [uut1.n1176_q] false)
+assume (= [uut1.n1178_q] false)
+assume (= [uut1.n1179_q] false)
+assume (= [uut1.n1180_q] true)
+assume (= [uut1.n1181_q] #b00000000000000000000000000000000)
+assume (= [uut1.n1182_q] #b10000)
+assume (= [uut1.n1183_q] #b10000000000000000000000000000000)
+assume (= [uut1.n1184_q] #b0000)
+assume (= [uut1.n1187_q] #b00000000000000000000000000000000)
+assume (= [uut1.n1188_q] #b0000)
+assume (= [uut1.n1189_q] #b0000)
+assume (= [uut1.n1190_q] #b00000000000000000000000000000000)
+assume (= [uut1.n1191_q] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_alu_inst.neorv32_cpu_cp_shifter_inst._witness_.anyinit_procdff_8198] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8067] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8070] #b000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8073] false)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8076] #b0000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8079] #b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8088] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8091] #b0000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8094] #b00000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8097] #b000000000000000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8100] #b0000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8103] false)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8106] false)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8109] false)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8112] #b0000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8115] #b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8118] #b00000000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_control_inst._witness_.anyinit_procdff_8121] false)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n1_prefetch_buffer_inst._witness_.anyinit_procdff_8192] #b00)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n1_prefetch_buffer_inst._witness_.anyinit_procdff_8195] #b00)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n1_prefetch_buffer_inst.n7906_q] #b01)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n2_prefetch_buffer_inst._witness_.anyinit_procdff_8192] #b00)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n2_prefetch_buffer_inst._witness_.anyinit_procdff_8195] #b00)
+assume (= [uut1.neorv32_cpu_control_inst.prefetch_buffer_n2_prefetch_buffer_inst.n7906_q] #b01)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8129] #b000000000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8132] false)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8135] #b000000)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8138] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8141] false)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8144] false)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8147] false)
+assume (= [uut1.neorv32_cpu_lsu_inst._witness_.anyinit_procdff_8150] #b00000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_regfile_inst.n6440_data] #b01000000000000000000000000000000)
+assume (= [uut1.neorv32_cpu_regfile_inst.n6442_data] #b00000000000000000000000000000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8153] false)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8156] #b00000000000000000000000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8159] #b00000000000000000000000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8162] #b00000000000000000000000000000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8165] #b00000000000000000000000000000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8168] #b00000000)
+assume (= [uut1.pmp_inst_true_neorv32_cpu_pmp_inst._witness_.anyinit_procdff_8171] #b00000000)
+assume (= (select [uut1.neorv32_cpu_control_inst.prefetch_buffer_n1_prefetch_buffer_inst.fifo_mem] #b1) #b00000000001110011)
+assume (= (select [uut1.neorv32_cpu_control_inst.prefetch_buffer_n1_prefetch_buffer_inst.fifo_mem] #b0) #b00001111110110011)
+assume (= (select [uut1.neorv32_cpu_control_inst.prefetch_buffer_n2_prefetch_buffer_inst.fifo_mem] #b1) #b00000000000000000)
+assume (= (select [uut1.neorv32_cpu_control_inst.prefetch_buffer_n2_prefetch_buffer_inst.fifo_mem] #b0) #b00000000000001000)
+assume (= (select [uut1.neorv32_cpu_regfile_inst.reg_file] #b00000) #b00000000000000000000000000000000)
+assume (= (select [uut1.neorv32_cpu_regfile_inst.reg_file] #b10001) #b00000101000011000100001001101011)
+assume (= (select [uut1.neorv32_cpu_regfile_inst.reg_file] #b01001) #b00000101000011000100001001101011)
+assume (= (select [uut1.neorv32_cpu_regfile_inst.reg_file] #b01111) #b00000101000011000100001001101011)
+assume (= (select [uut1.neorv32_cpu_regfile_inst.reg_file] #b00100) #b00000000000000000000000000000000)
+
+state 0
+assume (= [clock] false)
+assume (= [reset] true)
+
+state 1
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 2
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 3
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 4
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 5
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 6
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 7
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 8
+assume (= [clock] false)
+assume (= [reset] false)
+
+state 9
+assume (= [clock] false)
+assume (= [reset] false)

@@ -1,0 +1,21559 @@
+module neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7
+  (input  clk_i,
+   input  rstn_i,
+   input  ctrl_i_rf_wb_en,
+   input  [4:0] ctrl_i_rf_rs1,
+   input  [4:0] ctrl_i_rf_rs2,
+   input  [4:0] ctrl_i_rf_rd,
+   input  ctrl_i_rf_zero_we,
+   input  [2:0] ctrl_i_alu_op,
+   input  ctrl_i_alu_sub,
+   input  ctrl_i_alu_opa_mux,
+   input  ctrl_i_alu_opb_mux,
+   input  ctrl_i_alu_unsigned,
+   input  ctrl_i_alu_cp_alu,
+   input  ctrl_i_alu_cp_cfu,
+   input  ctrl_i_alu_cp_fpu,
+   input  ctrl_i_lsu_req,
+   input  ctrl_i_lsu_rw,
+   input  ctrl_i_lsu_mo_we,
+   input  ctrl_i_lsu_fence,
+   input  ctrl_i_lsu_priv,
+   input  [2:0] ctrl_i_ir_funct3,
+   input  [11:0] ctrl_i_ir_funct12,
+   input  [6:0] ctrl_i_ir_opcode,
+   input  ctrl_i_cpu_priv,
+   input  ctrl_i_cpu_sleep,
+   input  ctrl_i_cpu_trap,
+   input  ctrl_i_cpu_debug,
+   input  [31:0] rs1_i,
+   input  [4:0] shamt_i,
+   output [31:0] res_o,
+   output valid_o);
+  wire [57:0] n7893_o;
+  wire valid_cmd;
+  wire [191:0] bs_level;
+  wire bs_sign;
+  wire [31:0] bs_result;
+  wire n7897_o;
+  wire [2:0] n7898_o;
+  wire n7900_o;
+  wire [6:0] n7901_o;
+  wire n7903_o;
+  wire n7904_o;
+  wire [2:0] n7905_o;
+  wire n7907_o;
+  wire [6:0] n7908_o;
+  wire n7910_o;
+  wire n7911_o;
+  wire n7912_o;
+  wire [2:0] n7913_o;
+  wire n7915_o;
+  wire [6:0] n7916_o;
+  wire n7918_o;
+  wire n7919_o;
+  wire n7920_o;
+  wire n7921_o;
+  wire n7922_o;
+  wire n7925_o;
+  wire [31:0] n7926_o;
+  wire n7935_o;
+  wire n7938_o;
+  wire n7940_o;
+  wire n7942_o;
+  wire n7944_o;
+  wire n7946_o;
+  wire n7948_o;
+  wire n7950_o;
+  wire n7952_o;
+  wire n7954_o;
+  wire n7956_o;
+  wire n7958_o;
+  wire n7960_o;
+  wire n7962_o;
+  wire n7964_o;
+  wire n7966_o;
+  wire n7968_o;
+  wire n7970_o;
+  wire n7972_o;
+  wire n7974_o;
+  wire n7976_o;
+  wire n7978_o;
+  wire n7980_o;
+  wire n7982_o;
+  wire n7984_o;
+  wire n7986_o;
+  wire n7988_o;
+  wire n7990_o;
+  wire n7992_o;
+  wire n7994_o;
+  wire n7996_o;
+  wire n7998_o;
+  wire [31:0] n7999_o;
+  wire n8000_o;
+  wire n8001_o;
+  wire [31:0] n8002_o;
+  wire n8003_o;
+  wire n8004_o;
+  wire n8005_o;
+  wire n8006_o;
+  wire n8007_o;
+  wire n8008_o;
+  wire n8009_o;
+  wire [30:0] n8010_o;
+  wire n8011_o;
+  wire [30:0] n8012_o;
+  wire [30:0] n8013_o;
+  wire [1:0] n8014_o;
+  wire n8015_o;
+  wire [1:0] n8016_o;
+  wire [1:0] n8017_o;
+  wire [29:0] n8018_o;
+  wire n8019_o;
+  wire [29:0] n8020_o;
+  wire [29:0] n8021_o;
+  wire [3:0] n8022_o;
+  wire n8023_o;
+  wire [3:0] n8024_o;
+  wire [3:0] n8025_o;
+  wire [27:0] n8026_o;
+  wire n8027_o;
+  wire [27:0] n8028_o;
+  wire [27:0] n8029_o;
+  wire [3:0] n8030_o;
+  wire [3:0] n8031_o;
+  wire [7:0] n8032_o;
+  wire n8033_o;
+  wire [7:0] n8034_o;
+  wire [7:0] n8035_o;
+  wire [23:0] n8036_o;
+  wire n8037_o;
+  wire [23:0] n8038_o;
+  wire [23:0] n8039_o;
+  wire [3:0] n8040_o;
+  wire [3:0] n8041_o;
+  wire [3:0] n8042_o;
+  wire [3:0] n8043_o;
+  wire [15:0] n8044_o;
+  wire n8045_o;
+  wire [15:0] n8046_o;
+  wire [15:0] n8047_o;
+  wire [15:0] n8048_o;
+  wire n8049_o;
+  wire [15:0] n8050_o;
+  wire [15:0] n8051_o;
+  wire n8053_o;
+  wire [31:0] n8056_o;
+  wire n8069_o;
+  wire n8072_o;
+  wire n8074_o;
+  wire n8076_o;
+  wire n8078_o;
+  wire n8080_o;
+  wire n8082_o;
+  wire n8084_o;
+  wire n8086_o;
+  wire n8088_o;
+  wire n8090_o;
+  wire n8092_o;
+  wire n8094_o;
+  wire n8096_o;
+  wire n8098_o;
+  wire n8100_o;
+  wire n8102_o;
+  wire n8104_o;
+  wire n8106_o;
+  wire n8108_o;
+  wire n8110_o;
+  wire n8112_o;
+  wire n8114_o;
+  wire n8116_o;
+  wire n8118_o;
+  wire n8120_o;
+  wire n8122_o;
+  wire n8124_o;
+  wire n8126_o;
+  wire n8128_o;
+  wire n8130_o;
+  wire n8132_o;
+  wire [31:0] n8133_o;
+  wire n8134_o;
+  wire n8135_o;
+  wire [31:0] n8136_o;
+  wire [191:0] n8138_o;
+  reg [31:0] n8139_q;
+  assign res_o = n8136_o;
+  assign valid_o = valid_cmd;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:175:9  */
+  assign n7893_o = {ctrl_i_cpu_debug, ctrl_i_cpu_trap, ctrl_i_cpu_sleep, ctrl_i_cpu_priv, ctrl_i_ir_opcode, ctrl_i_ir_funct12, ctrl_i_ir_funct3, ctrl_i_lsu_priv, ctrl_i_lsu_fence, ctrl_i_lsu_mo_we, ctrl_i_lsu_rw, ctrl_i_lsu_req, ctrl_i_alu_cp_fpu, ctrl_i_alu_cp_cfu, ctrl_i_alu_cp_alu, ctrl_i_alu_unsigned, ctrl_i_alu_opb_mux, ctrl_i_alu_opa_mux, ctrl_i_alu_sub, ctrl_i_alu_op, ctrl_i_rf_zero_we, ctrl_i_rf_rd, ctrl_i_rf_rs2, ctrl_i_rf_rs1, ctrl_i_rf_wb_en};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:42:10  */
+  assign valid_cmd = n7922_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:57:10  */
+  assign bs_level = n8138_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:58:10  */
+  assign bs_sign = n8006_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:59:10  */
+  assign bs_result = n8139_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:65:33  */
+  assign n7897_o = n7893_o[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:35  */
+  assign n7898_o = n7893_o[34:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:45  */
+  assign n7900_o = n7898_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:83  */
+  assign n7901_o = n7893_o[46:40];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:97  */
+  assign n7903_o = n7901_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:61  */
+  assign n7904_o = n7903_o & n7900_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:35  */
+  assign n7905_o = n7893_o[34:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:45  */
+  assign n7907_o = n7905_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:83  */
+  assign n7908_o = n7893_o[46:40];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:97  */
+  assign n7910_o = n7908_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:61  */
+  assign n7911_o = n7910_o & n7907_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:66:111  */
+  assign n7912_o = n7904_o | n7911_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:68:35  */
+  assign n7913_o = n7893_o[34:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:68:45  */
+  assign n7915_o = n7913_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:68:83  */
+  assign n7916_o = n7893_o[46:40];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:68:97  */
+  assign n7918_o = n7916_o == 7'b0100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:68:61  */
+  assign n7919_o = n7918_o & n7915_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:67:111  */
+  assign n7920_o = n7912_o | n7919_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:65:51  */
+  assign n7921_o = n7920_o & n7897_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:65:20  */
+  assign n7922_o = n7921_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:122:52  */
+  assign n7925_o = ~valid_cmd;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:122:36  */
+  assign n7926_o = n7925_o ? 32'b00000000000000000000000000000000 : n8002_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7935_o = rs1_i[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7938_o = rs1_i[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7940_o = rs1_i[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7942_o = rs1_i[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7944_o = rs1_i[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7946_o = rs1_i[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7948_o = rs1_i[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7950_o = rs1_i[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7952_o = rs1_i[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7954_o = rs1_i[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7956_o = rs1_i[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7958_o = rs1_i[11];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7960_o = rs1_i[12];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7962_o = rs1_i[13];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7964_o = rs1_i[14];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7966_o = rs1_i[15];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7968_o = rs1_i[16];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7970_o = rs1_i[17];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7972_o = rs1_i[18];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7974_o = rs1_i[19];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7976_o = rs1_i[20];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7978_o = rs1_i[21];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7980_o = rs1_i[22];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7982_o = rs1_i[23];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7984_o = rs1_i[24];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7986_o = rs1_i[25];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7988_o = rs1_i[26];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7990_o = rs1_i[27];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7992_o = rs1_i[28];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7994_o = rs1_i[29];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7996_o = rs1_i[30];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n7998_o = rs1_i[31];
+  assign n7999_o = {n7935_o, n7938_o, n7940_o, n7942_o, n7944_o, n7946_o, n7948_o, n7950_o, n7952_o, n7954_o, n7956_o, n7958_o, n7960_o, n7962_o, n7964_o, n7966_o, n7968_o, n7970_o, n7972_o, n7974_o, n7976_o, n7978_o, n7980_o, n7982_o, n7984_o, n7986_o, n7988_o, n7990_o, n7992_o, n7994_o, n7996_o, n7998_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:122:103  */
+  assign n8000_o = n7893_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:122:107  */
+  assign n8001_o = ~n8000_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:122:59  */
+  assign n8002_o = n8001_o ? n7999_o : rs1_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:123:21  */
+  assign n8003_o = rs1_i[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:123:51  */
+  assign n8004_o = n7893_o[45];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:123:30  */
+  assign n8005_o = n8003_o & n8004_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:123:56  */
+  assign n8006_o = n8005_o & valid_cmd;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:96  */
+  assign n8007_o = shamt_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:83  */
+  assign n8008_o = n8007_o ? bs_sign : n8009_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:123  */
+  assign n8009_o = bs_level[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:62  */
+  assign n8010_o = bs_level[31:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:96  */
+  assign n8011_o = shamt_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:83  */
+  assign n8012_o = n8011_o ? n8010_o : n8013_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:123  */
+  assign n8013_o = bs_level[30:0];
+  assign n8014_o = {bs_sign, bs_sign};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:96  */
+  assign n8015_o = shamt_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:83  */
+  assign n8016_o = n8015_o ? n8014_o : n8017_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:123  */
+  assign n8017_o = bs_level[63:62];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:62  */
+  assign n8018_o = bs_level[63:34];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:96  */
+  assign n8019_o = shamt_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:83  */
+  assign n8020_o = n8019_o ? n8018_o : n8021_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:123  */
+  assign n8021_o = bs_level[61:32];
+  assign n8022_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:96  */
+  assign n8023_o = shamt_i[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:83  */
+  assign n8024_o = n8023_o ? n8022_o : n8025_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:123  */
+  assign n8025_o = bs_level[95:92];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:62  */
+  assign n8026_o = bs_level[95:68];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:96  */
+  assign n8027_o = shamt_i[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:83  */
+  assign n8028_o = n8027_o ? n8026_o : n8029_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:123  */
+  assign n8029_o = bs_level[91:64];
+  assign n8030_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8031_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8032_o = {n8030_o, n8031_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:96  */
+  assign n8033_o = shamt_i[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:83  */
+  assign n8034_o = n8033_o ? n8032_o : n8035_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:123  */
+  assign n8035_o = bs_level[127:120];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:62  */
+  assign n8036_o = bs_level[127:104];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:96  */
+  assign n8037_o = shamt_i[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:83  */
+  assign n8038_o = n8037_o ? n8036_o : n8039_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:123  */
+  assign n8039_o = bs_level[119:96];
+  assign n8040_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8041_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8042_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8043_o = {bs_sign, bs_sign, bs_sign, bs_sign};
+  assign n8044_o = {n8040_o, n8041_o, n8042_o, n8043_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:96  */
+  assign n8045_o = shamt_i[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:83  */
+  assign n8046_o = n8045_o ? n8044_o : n8047_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:128:123  */
+  assign n8047_o = bs_level[159:144];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:62  */
+  assign n8048_o = bs_level[159:144];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:96  */
+  assign n8049_o = shamt_i[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:83  */
+  assign n8050_o = n8049_o ? n8048_o : n8051_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:129:123  */
+  assign n8051_o = bs_level[143:128];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:135:18  */
+  assign n8053_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:138:30  */
+  assign n8056_o = bs_level[191:160];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8069_o = bs_result[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8072_o = bs_result[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8074_o = bs_result[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8076_o = bs_result[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8078_o = bs_result[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8080_o = bs_result[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8082_o = bs_result[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8084_o = bs_result[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8086_o = bs_result[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8088_o = bs_result[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8090_o = bs_result[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8092_o = bs_result[11];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8094_o = bs_result[12];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8096_o = bs_result[13];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8098_o = bs_result[14];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8100_o = bs_result[15];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8102_o = bs_result[16];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8104_o = bs_result[17];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8106_o = bs_result[18];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8108_o = bs_result[19];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8110_o = bs_result[20];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8112_o = bs_result[21];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8114_o = bs_result[22];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8116_o = bs_result[23];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8118_o = bs_result[24];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8120_o = bs_result[25];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8122_o = bs_result[26];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8124_o = bs_result[27];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8126_o = bs_result[28];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8128_o = bs_result[29];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8130_o = bs_result[30];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1111:44  */
+  assign n8132_o = bs_result[31];
+  assign n8133_o = {n8069_o, n8072_o, n8074_o, n8076_o, n8078_o, n8080_o, n8082_o, n8084_o, n8086_o, n8088_o, n8090_o, n8092_o, n8094_o, n8096_o, n8098_o, n8100_o, n8102_o, n8104_o, n8106_o, n8108_o, n8110_o, n8112_o, n8114_o, n8116_o, n8118_o, n8120_o, n8122_o, n8124_o, n8126_o, n8128_o, n8130_o, n8132_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:143:59  */
+  assign n8134_o = n7893_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:143:63  */
+  assign n8135_o = ~n8134_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:143:37  */
+  assign n8136_o = n8135_o ? n8133_o : bs_result;
+  assign n8138_o = {n8046_o, n8050_o, n8034_o, n8038_o, n8024_o, n8028_o, n8016_o, n8020_o, n8008_o, n8012_o, n7926_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_cp_shifter.vhd:137:7  */
+  always @(posedge clk_i or posedge n8053_o)
+    if (n8053_o)
+      n8139_q <= 32'b00000000000000000000000000000000;
+    else
+      n8139_q <= n8056_o;
+endmodule
+
+module neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+  (input  clk_i,
+   input  rstn_i,
+   input  clear_i,
+   input  [16:0] wdata_i,
+   input  we_i,
+   input  re_i,
+   output half_o,
+   output free_o,
+   output [16:0] rdata_o,
+   output avail_o);
+  wire we;
+  wire re;
+  wire match;
+  wire empty;
+  wire full;
+  wire half;
+  wire free;
+  wire avail;
+  wire [1:0] w_pnt;
+  wire [1:0] w_nxt;
+  wire [1:0] r_pnt;
+  wire [1:0] r_nxt;
+  wire [1:0] r_pnt_ff;
+  wire [1:0] diff;
+  wire n7814_o;
+  wire n7815_o;
+  wire n7817_o;
+  wire n7818_o;
+  wire n7820_o;
+  wire [1:0] n7830_o;
+  wire [1:0] n7832_o;
+  wire [1:0] n7833_o;
+  wire [1:0] n7835_o;
+  wire [1:0] n7837_o;
+  wire [1:0] n7838_o;
+  wire n7840_o;
+  wire n7841_o;
+  wire n7842_o;
+  wire n7843_o;
+  wire n7846_o;
+  wire n7847_o;
+  wire n7848_o;
+  wire n7849_o;
+  wire n7850_o;
+  wire n7853_o;
+  wire n7854_o;
+  wire n7855_o;
+  wire n7856_o;
+  wire n7857_o;
+  wire [1:0] n7859_o;
+  wire n7860_o;
+  wire n7861_o;
+  wire n7862_o;
+  wire n7863_o;
+  wire n7866_o;
+  wire n7879_o;
+  reg [1:0] n7888_q;
+  reg [1:0] n7889_q;
+  reg [1:0] n7890_q;
+  wire [16:0] n7891_data; // mem_rd
+  assign half_o = half;
+  assign free_o = free;
+  assign rdata_o = n7891_data;
+  assign avail_o = avail;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:10  */
+  assign we = n7817_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:14  */
+  assign re = n7814_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:18  */
+  assign match = n7843_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:25  */
+  assign empty = n7857_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:32  */
+  assign full = n7850_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:38  */
+  assign half = n7861_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:44  */
+  assign free = n7862_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:54:50  */
+  assign avail = n7863_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:57:10  */
+  assign w_pnt = n7888_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:57:17  */
+  assign w_nxt = n7830_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:57:24  */
+  assign r_pnt = n7889_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:57:31  */
+  assign r_nxt = n7835_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:57:38  */
+  assign r_pnt_ff = n7890_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:60:10  */
+  assign diff = n7859_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:66:14  */
+  assign n7814_o = 1'b1 ? re_i : n7815_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:66:50  */
+  assign n7815_o = re_i & avail;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:67:14  */
+  assign n7817_o = 1'b1 ? we_i : n7818_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:67:50  */
+  assign n7818_o = we_i & free;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:74:16  */
+  assign n7820_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:84:28  */
+  assign n7830_o = clear_i ? 2'b00 : n7833_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:84:88  */
+  assign n7832_o = w_pnt + 2'b01;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:84:49  */
+  assign n7833_o = we ? n7832_o : w_pnt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:85:28  */
+  assign n7835_o = clear_i ? 2'b00 : n7838_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:85:88  */
+  assign n7837_o = r_pnt + 2'b01;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:85:49  */
+  assign n7838_o = re ? n7837_o : r_pnt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:94:29  */
+  assign n7840_o = r_pnt[0];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:94:60  */
+  assign n7841_o = w_pnt[0];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:94:53  */
+  assign n7842_o = n7840_o == n7841_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:94:18  */
+  assign n7843_o = n7842_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:95:29  */
+  assign n7846_o = r_pnt[1];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:95:50  */
+  assign n7847_o = w_pnt[1];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:95:42  */
+  assign n7848_o = n7846_o != n7847_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:95:64  */
+  assign n7849_o = match & n7848_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:95:18  */
+  assign n7850_o = n7849_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:96:29  */
+  assign n7853_o = r_pnt[1];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:96:50  */
+  assign n7854_o = w_pnt[1];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:96:43  */
+  assign n7855_o = n7853_o == n7854_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:96:64  */
+  assign n7856_o = match & n7855_o;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:96:18  */
+  assign n7857_o = n7856_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:97:48  */
+  assign n7859_o = w_pnt - r_pnt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:98:18  */
+  assign n7860_o = diff[0];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:98:32  */
+  assign n7861_o = n7860_o | full;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:110:12  */
+  assign n7862_o = ~full;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:111:12  */
+  assign n7863_o = ~empty;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:177:47  */
+  assign n7866_o = w_pnt[0];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:206:55  */
+  assign n7879_o = r_pnt_ff[0];
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:77:5  */
+  always @(posedge clk_i or posedge n7820_o)
+    if (n7820_o)
+      n7888_q <= 2'b00;
+    else
+      n7888_q <= w_nxt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:77:5  */
+  always @(posedge clk_i or posedge n7820_o)
+    if (n7820_o)
+      n7889_q <= 2'b00;
+    else
+      n7889_q <= r_nxt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:202:9  */
+  always @(posedge clk_i)
+    n7890_q <= r_nxt;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:206:27  */
+  reg [16:0] fifo_mem[1:0] ; // memory
+  assign n7891_data = fifo_mem[n7879_o];
+  always @(posedge clk_i)
+    if (we)
+      fifo_mem[n7866_o] <= wdata_i;
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:206:27  */
+  /* ../neorv32/rtl/core/neorv32_fifo.vhd:177:22  */
+endmodule
+
+module neorv32_bus_reg_9159cb8bcee7fcb95582f140960cdae72788d326
+  (input  clk_i,
+   input  rstn_i,
+   input  [31:0] host_req_i_addr,
+   input  [31:0] host_req_i_data,
+   input  [3:0] host_req_i_ben,
+   input  host_req_i_stb,
+   input  host_req_i_rw,
+   input  host_req_i_src,
+   input  host_req_i_priv,
+   input  host_req_i_amo,
+   input  [3:0] host_req_i_amoop,
+   input  host_req_i_fence,
+   input  host_req_i_sleep,
+   input  host_req_i_debug,
+   input  [31:0] device_rsp_i_data,
+   input  device_rsp_i_ack,
+   input  device_rsp_i_err,
+   output [31:0] host_rsp_o_data,
+   output host_rsp_o_ack,
+   output host_rsp_o_err,
+   output [31:0] device_req_o_addr,
+   output [31:0] device_req_o_data,
+   output [3:0] device_req_o_ben,
+   output device_req_o_stb,
+   output device_req_o_rw,
+   output device_req_o_src,
+   output device_req_o_priv,
+   output device_req_o_amo,
+   output [3:0] device_req_o_amoop,
+   output device_req_o_fence,
+   output device_req_o_sleep,
+   output device_req_o_debug);
+  wire [79:0] n7764_o;
+  wire [31:0] n7766_o;
+  wire n7767_o;
+  wire n7768_o;
+  wire [31:0] n7770_o;
+  wire [31:0] n7771_o;
+  wire [3:0] n7772_o;
+  wire n7773_o;
+  wire n7774_o;
+  wire n7775_o;
+  wire n7776_o;
+  wire n7777_o;
+  wire [3:0] n7778_o;
+  wire n7779_o;
+  wire n7780_o;
+  wire n7781_o;
+  wire [33:0] n7782_o;
+  wire n7784_o;
+  wire n7786_o;
+  wire n7788_o;
+  wire [10:0] n7789_o;
+  wire [10:0] n7790_o;
+  wire [10:0] n7791_o;
+  wire [67:0] n7792_o;
+  wire [67:0] n7793_o;
+  wire [67:0] n7794_o;
+  wire [79:0] n7795_o;
+  wire n7801_o;
+  reg [33:0] n7807_q;
+  reg [79:0] n7808_q;
+  assign host_rsp_o_data = n7766_o;
+  assign host_rsp_o_ack = n7767_o;
+  assign host_rsp_o_err = n7768_o;
+  assign device_req_o_addr = n7770_o;
+  assign device_req_o_data = n7771_o;
+  assign device_req_o_ben = n7772_o;
+  assign device_req_o_stb = n7773_o;
+  assign device_req_o_rw = n7774_o;
+  assign device_req_o_src = n7775_o;
+  assign device_req_o_priv = n7776_o;
+  assign device_req_o_amo = n7777_o;
+  assign device_req_o_amoop = n7778_o;
+  assign device_req_o_fence = n7779_o;
+  assign device_req_o_sleep = n7780_o;
+  assign device_req_o_debug = n7781_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:32  */
+  assign n7764_o = {host_req_i_debug, host_req_i_sleep, host_req_i_fence, host_req_i_amoop, host_req_i_amo, host_req_i_priv, host_req_i_src, host_req_i_rw, host_req_i_stb, host_req_i_ben, host_req_i_data, host_req_i_addr};
+  assign n7766_o = n7807_q[31:0];
+  assign n7767_o = n7807_q[32];
+  assign n7768_o = n7807_q[33];
+  assign n7770_o = n7808_q[31:0];
+  assign n7771_o = n7808_q[63:32];
+  assign n7772_o = n7808_q[67:64];
+  assign n7773_o = n7808_q[68];
+  assign n7774_o = n7808_q[69];
+  assign n7775_o = n7808_q[70];
+  assign n7776_o = n7808_q[71];
+  assign n7777_o = n7808_q[72];
+  assign n7778_o = n7808_q[76:73];
+  assign n7779_o = n7808_q[77];
+  assign n7780_o = n7808_q[78];
+  assign n7781_o = n7808_q[79];
+  assign n7782_o = {device_rsp_i_err, device_rsp_i_ack, device_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:252:18  */
+  assign n7784_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:255:24  */
+  assign n7786_o = n7764_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:258:40  */
+  assign n7788_o = n7764_o[68];
+  assign n7789_o = n7764_o[79:69];
+  assign n7790_o = n7808_q[79:69];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:255:9  */
+  assign n7791_o = n7786_o ? n7789_o : n7790_o;
+  assign n7792_o = n7764_o[67:0];
+  assign n7793_o = n7808_q[67:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:255:9  */
+  assign n7794_o = n7786_o ? n7792_o : n7793_o;
+  assign n7795_o = {n7791_o, n7788_o, n7794_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:275:18  */
+  assign n7801_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:277:7  */
+  always @(posedge clk_i or posedge n7801_o)
+    if (n7801_o)
+      n7807_q <= 34'b0000000000000000000000000000000000;
+    else
+      n7807_q <= n7782_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:254:7  */
+  always @(posedge clk_i or posedge n7784_o)
+    if (n7784_o)
+      n7808_q <= 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000;
+    else
+      n7808_q <= n7795_o;
+endmodule
+
+module neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326
+  (input  clk_i,
+   input  rstn_i,
+   input  ctrl_i_rf_wb_en,
+   input  [4:0] ctrl_i_rf_rs1,
+   input  [4:0] ctrl_i_rf_rs2,
+   input  [4:0] ctrl_i_rf_rd,
+   input  ctrl_i_rf_zero_we,
+   input  [2:0] ctrl_i_alu_op,
+   input  ctrl_i_alu_sub,
+   input  ctrl_i_alu_opa_mux,
+   input  ctrl_i_alu_opb_mux,
+   input  ctrl_i_alu_unsigned,
+   input  ctrl_i_alu_cp_alu,
+   input  ctrl_i_alu_cp_cfu,
+   input  ctrl_i_alu_cp_fpu,
+   input  ctrl_i_lsu_req,
+   input  ctrl_i_lsu_rw,
+   input  ctrl_i_lsu_mo_we,
+   input  ctrl_i_lsu_fence,
+   input  ctrl_i_lsu_priv,
+   input  [2:0] ctrl_i_ir_funct3,
+   input  [11:0] ctrl_i_ir_funct12,
+   input  [6:0] ctrl_i_ir_opcode,
+   input  ctrl_i_cpu_priv,
+   input  ctrl_i_cpu_sleep,
+   input  ctrl_i_cpu_trap,
+   input  ctrl_i_cpu_debug,
+   input  csr_we_i,
+   input  [11:0] csr_addr_i,
+   input  [31:0] csr_wdata_i,
+   input  [31:0] addr_if_i,
+   input  [31:0] addr_ls_i,
+   output [31:0] csr_rdata_o,
+   output fault_o);
+  wire [57:0] n6956_o;
+  wire [15:0] pmpcfg;
+  wire [3:0] pmpcfg_we;
+  wire [63:0] pmpaddr;
+  wire [15:0] pmpaddr_we;
+  wire [127:0] cfg_rd;
+  wire [127:0] cfg_rd32;
+  wire [511:0] addr_rd;
+  wire [31:0] acc_addr;
+  wire acc_priv;
+  wire [51:0] addr_mask_napot;
+  wire [51:0] addr_mask;
+  wire [1:0] cmp_na;
+  wire [1:0] cmp_ge;
+  wire [1:0] cmp_lt;
+  wire [1:0] match;
+  wire [1:0] allow;
+  wire [2:0] fail;
+  wire [9:0] n6960_o;
+  wire n6962_o;
+  wire n6963_o;
+  wire [1:0] n6964_o;
+  localparam [3:0] n6967_o = 4'b0000;
+  wire [3:0] n6971_o;
+  wire n6976_o;
+  wire n6979_o;
+  wire n6980_o;
+  wire n6981_o;
+  wire n6982_o;
+  wire n6983_o;
+  wire n6984_o;
+  wire n6985_o;
+  wire [1:0] n6986_o;
+  wire n6994_o;
+  wire n6996_o;
+  wire n6998_o;
+  wire [1:0] n7000_o;
+  wire n7002_o;
+  wire [7:0] n7003_o;
+  wire n7019_o;
+  wire n7022_o;
+  wire n7023_o;
+  wire n7024_o;
+  wire n7025_o;
+  wire n7026_o;
+  wire n7027_o;
+  wire n7028_o;
+  wire [1:0] n7029_o;
+  wire n7037_o;
+  wire n7039_o;
+  wire n7041_o;
+  wire [1:0] n7042_o;
+  wire n7044_o;
+  wire [7:0] n7045_o;
+  wire [7:0] n7060_o;
+  wire n7062_o;
+  wire n7063_o;
+  wire [3:0] n7064_o;
+  localparam [15:0] n7067_o = 16'b0000000000000000;
+  wire [15:0] n7071_o;
+  wire n7075_o;
+  wire n7078_o;
+  wire n7079_o;
+  wire n7080_o;
+  wire n7081_o;
+  wire n7082_o;
+  wire n7083_o;
+  wire [1:0] n7084_o;
+  wire n7086_o;
+  wire n7087_o;
+  wire [29:0] n7088_o;
+  wire [31:0] n7090_o;
+  wire n7094_o;
+  wire n7100_o;
+  wire n7103_o;
+  wire n7104_o;
+  wire n7105_o;
+  wire n7106_o;
+  wire [29:0] n7107_o;
+  wire [31:0] n7109_o;
+  wire [6:0] n7117_o;
+  wire n7119_o;
+  wire n7120_o;
+  wire n7121_o;
+  wire [1:0] n7122_o;
+  wire [1:0] n7125_o;
+  wire [3:0] n7128_o;
+  wire [3:0] n7131_o;
+  wire [31:0] n7134_o;
+  wire [31:0] n7136_o;
+  wire [7:0] n7138_o;
+  localparam [31:0] n7140_o = 32'b00000000000000000000000000000000;
+  wire [1:0] n7142_o;
+  wire n7146_o;
+  wire n7147_o;
+  wire n7149_o;
+  wire [5:0] n7150_o;
+  wire [5:0] n7151_o;
+  wire [23:0] n7152_o;
+  wire [7:0] n7154_o;
+  localparam [31:0] n7156_o = 32'b00000000000000000000000000000000;
+  wire [1:0] n7158_o;
+  wire n7162_o;
+  wire n7163_o;
+  wire n7165_o;
+  wire [5:0] n7166_o;
+  wire [5:0] n7167_o;
+  wire [23:0] n7168_o;
+  wire [7:0] n7198_o;
+  wire [7:0] n7199_o;
+  wire [15:0] n7200_o;
+  wire [7:0] n7201_o;
+  wire [23:0] n7202_o;
+  wire [7:0] n7203_o;
+  wire [31:0] n7204_o;
+  wire [7:0] n7205_o;
+  wire [7:0] n7206_o;
+  wire [15:0] n7207_o;
+  wire [7:0] n7208_o;
+  wire [23:0] n7209_o;
+  wire [7:0] n7210_o;
+  wire [31:0] n7211_o;
+  wire [7:0] n7212_o;
+  wire [7:0] n7213_o;
+  wire [15:0] n7214_o;
+  wire [7:0] n7215_o;
+  wire [23:0] n7216_o;
+  wire [7:0] n7217_o;
+  wire [31:0] n7218_o;
+  wire [7:0] n7219_o;
+  wire [7:0] n7220_o;
+  wire [15:0] n7221_o;
+  wire [7:0] n7222_o;
+  wire [23:0] n7223_o;
+  wire [7:0] n7224_o;
+  wire [31:0] n7225_o;
+  wire n7226_o;
+  wire n7227_o;
+  wire [31:0] n7228_o;
+  wire n7229_o;
+  wire n7230_o;
+  wire n7231_o;
+  wire n7232_o;
+  wire n7233_o;
+  wire n7235_o;
+  wire n7236_o;
+  wire n7237_o;
+  wire n7238_o;
+  wire n7239_o;
+  wire n7240_o;
+  wire n7241_o;
+  wire n7242_o;
+  wire n7243_o;
+  wire n7244_o;
+  wire n7245_o;
+  wire n7246_o;
+  wire n7247_o;
+  wire n7248_o;
+  wire n7249_o;
+  wire n7250_o;
+  wire n7251_o;
+  wire n7252_o;
+  wire n7253_o;
+  wire n7254_o;
+  wire n7255_o;
+  wire n7256_o;
+  wire n7257_o;
+  wire n7258_o;
+  wire n7259_o;
+  wire n7260_o;
+  wire n7261_o;
+  wire n7262_o;
+  wire n7263_o;
+  wire n7264_o;
+  wire n7265_o;
+  wire n7266_o;
+  wire n7267_o;
+  wire n7268_o;
+  wire n7269_o;
+  wire n7270_o;
+  wire n7271_o;
+  wire n7272_o;
+  wire n7273_o;
+  wire n7274_o;
+  wire n7275_o;
+  wire n7276_o;
+  wire n7277_o;
+  wire n7278_o;
+  wire n7279_o;
+  wire n7280_o;
+  wire n7281_o;
+  wire n7282_o;
+  wire n7283_o;
+  wire n7284_o;
+  wire n7285_o;
+  wire n7286_o;
+  wire n7287_o;
+  wire n7288_o;
+  wire n7289_o;
+  wire n7290_o;
+  wire n7291_o;
+  wire n7292_o;
+  wire n7293_o;
+  wire n7294_o;
+  wire n7295_o;
+  wire n7296_o;
+  wire n7297_o;
+  wire n7298_o;
+  wire n7299_o;
+  wire n7300_o;
+  wire n7301_o;
+  wire n7302_o;
+  wire n7303_o;
+  wire n7304_o;
+  wire n7305_o;
+  wire n7306_o;
+  wire n7307_o;
+  wire n7308_o;
+  wire n7309_o;
+  wire n7310_o;
+  wire n7311_o;
+  wire n7312_o;
+  wire n7313_o;
+  wire n7314_o;
+  wire n7315_o;
+  wire n7316_o;
+  wire n7317_o;
+  wire n7318_o;
+  wire n7319_o;
+  wire n7320_o;
+  wire n7321_o;
+  wire n7322_o;
+  wire n7323_o;
+  wire n7324_o;
+  wire n7325_o;
+  wire n7326_o;
+  wire n7327_o;
+  wire n7328_o;
+  wire n7329_o;
+  wire n7330_o;
+  wire n7331_o;
+  wire n7332_o;
+  wire n7333_o;
+  wire n7334_o;
+  wire n7336_o;
+  wire n7339_o;
+  wire [25:0] n7340_o;
+  wire [25:0] n7342_o;
+  wire [25:0] n7348_o;
+  wire [25:0] n7349_o;
+  wire [25:0] n7350_o;
+  wire [25:0] n7351_o;
+  wire [25:0] n7352_o;
+  wire [25:0] n7353_o;
+  wire n7354_o;
+  wire n7356_o;
+  wire n7357_o;
+  wire n7361_o;
+  wire [1:0] n7365_o;
+  wire n7367_o;
+  wire n7369_o;
+  wire n7370_o;
+  wire n7371_o;
+  wire n7372_o;
+  wire n7373_o;
+  wire n7374_o;
+  wire n7376_o;
+  wire n7377_o;
+  wire n7379_o;
+  wire n7380_o;
+  wire n7383_o;
+  wire n7384_o;
+  wire n7385_o;
+  wire n7386_o;
+  wire n7387_o;
+  wire n7388_o;
+  wire n7389_o;
+  wire n7390_o;
+  wire n7391_o;
+  wire n7392_o;
+  wire n7393_o;
+  wire n7394_o;
+  wire n7395_o;
+  wire n7396_o;
+  wire n7397_o;
+  wire n7398_o;
+  wire n7399_o;
+  wire n7400_o;
+  wire n7401_o;
+  wire n7402_o;
+  wire n7403_o;
+  wire n7404_o;
+  wire n7405_o;
+  wire n7406_o;
+  wire n7409_o;
+  wire n7410_o;
+  wire n7411_o;
+  wire n7412_o;
+  wire n7413_o;
+  wire n7414_o;
+  wire n7415_o;
+  wire n7416_o;
+  wire n7417_o;
+  wire n7418_o;
+  wire n7419_o;
+  wire n7420_o;
+  wire n7421_o;
+  wire n7422_o;
+  wire n7423_o;
+  wire n7424_o;
+  wire n7425_o;
+  wire n7426_o;
+  wire n7427_o;
+  wire n7428_o;
+  wire n7429_o;
+  wire n7430_o;
+  wire n7431_o;
+  wire n7432_o;
+  wire n7433_o;
+  wire n7434_o;
+  wire n7435_o;
+  wire n7436_o;
+  wire n7437_o;
+  wire n7438_o;
+  wire n7439_o;
+  wire n7440_o;
+  wire n7441_o;
+  wire n7442_o;
+  wire n7443_o;
+  wire n7444_o;
+  wire n7445_o;
+  wire n7446_o;
+  wire n7447_o;
+  wire n7448_o;
+  wire n7449_o;
+  wire n7450_o;
+  wire n7451_o;
+  wire n7452_o;
+  wire n7453_o;
+  wire n7454_o;
+  wire n7455_o;
+  wire n7456_o;
+  wire n7457_o;
+  wire n7458_o;
+  wire n7459_o;
+  wire n7460_o;
+  wire n7461_o;
+  wire n7462_o;
+  wire n7463_o;
+  wire n7464_o;
+  wire n7465_o;
+  wire n7466_o;
+  wire n7467_o;
+  wire n7468_o;
+  wire n7469_o;
+  wire n7470_o;
+  wire n7471_o;
+  wire n7472_o;
+  wire n7473_o;
+  wire n7474_o;
+  wire n7475_o;
+  wire n7476_o;
+  wire n7477_o;
+  wire n7478_o;
+  wire n7479_o;
+  wire n7480_o;
+  wire n7481_o;
+  wire n7482_o;
+  wire n7483_o;
+  wire n7484_o;
+  wire n7485_o;
+  wire n7486_o;
+  wire n7487_o;
+  wire n7488_o;
+  wire n7489_o;
+  wire n7490_o;
+  wire n7491_o;
+  wire n7492_o;
+  wire n7493_o;
+  wire n7494_o;
+  wire n7495_o;
+  wire n7496_o;
+  wire n7497_o;
+  wire n7498_o;
+  wire n7499_o;
+  wire n7500_o;
+  wire n7501_o;
+  wire n7502_o;
+  wire n7503_o;
+  wire n7504_o;
+  wire n7505_o;
+  wire n7506_o;
+  wire n7507_o;
+  wire n7508_o;
+  wire n7510_o;
+  wire n7513_o;
+  wire [25:0] n7514_o;
+  wire [25:0] n7516_o;
+  wire [25:0] n7522_o;
+  wire [25:0] n7523_o;
+  wire [25:0] n7524_o;
+  wire [25:0] n7525_o;
+  wire [25:0] n7526_o;
+  wire [25:0] n7527_o;
+  wire n7528_o;
+  wire n7530_o;
+  wire n7531_o;
+  wire [25:0] n7534_o;
+  wire [25:0] n7535_o;
+  wire n7536_o;
+  wire n7538_o;
+  wire n7539_o;
+  wire [25:0] n7542_o;
+  wire [25:0] n7543_o;
+  wire n7544_o;
+  wire n7546_o;
+  wire n7547_o;
+  wire [1:0] n7550_o;
+  wire n7552_o;
+  wire n7554_o;
+  wire n7555_o;
+  wire n7556_o;
+  wire n7557_o;
+  wire n7558_o;
+  wire n7560_o;
+  wire n7561_o;
+  wire n7563_o;
+  wire n7564_o;
+  wire n7567_o;
+  wire n7568_o;
+  wire n7569_o;
+  wire n7570_o;
+  wire n7571_o;
+  wire n7572_o;
+  wire n7573_o;
+  wire n7574_o;
+  wire n7575_o;
+  wire n7576_o;
+  wire n7577_o;
+  wire n7578_o;
+  wire n7579_o;
+  wire n7580_o;
+  wire n7581_o;
+  wire n7582_o;
+  wire n7583_o;
+  wire n7584_o;
+  wire n7585_o;
+  wire n7586_o;
+  wire n7587_o;
+  wire n7588_o;
+  wire n7589_o;
+  wire n7590_o;
+  wire n7594_o;
+  wire n7595_o;
+  wire n7597_o;
+  wire n7598_o;
+  wire n7599_o;
+  wire n7600_o;
+  wire n7601_o;
+  wire n7602_o;
+  wire n7603_o;
+  wire n7604_o;
+  wire n7605_o;
+  wire n7606_o;
+  wire n7608_o;
+  wire n7610_o;
+  wire n7611_o;
+  wire n7612_o;
+  wire n7613_o;
+  wire [7:0] n7618_o;
+  wire [7:0] n7619_o;
+  reg [7:0] n7620_q;
+  wire [7:0] n7621_o;
+  wire [7:0] n7622_o;
+  reg [7:0] n7623_q;
+  wire [15:0] n7624_o;
+  wire [31:0] n7625_o;
+  wire [31:0] n7626_o;
+  reg [31:0] n7627_q;
+  wire [31:0] n7628_o;
+  wire [31:0] n7629_o;
+  reg [31:0] n7630_q;
+  wire [63:0] n7631_o;
+  wire [127:0] n7632_o;
+  wire [127:0] n7633_o;
+  wire [511:0] n7634_o;
+  wire [51:0] n7635_o;
+  reg [25:0] n7636_q;
+  reg [25:0] n7637_q;
+  wire [51:0] n7638_o;
+  wire [1:0] n7639_o;
+  wire [1:0] n7640_o;
+  wire [1:0] n7641_o;
+  wire [1:0] n7642_o;
+  wire [1:0] n7643_o;
+  wire [2:0] n7644_o;
+  reg n7645_q;
+  wire n7646_o;
+  wire n7647_o;
+  wire n7648_o;
+  wire n7649_o;
+  wire n7650_o;
+  wire n7651_o;
+  wire n7652_o;
+  wire n7653_o;
+  wire n7654_o;
+  wire n7655_o;
+  wire n7656_o;
+  wire n7657_o;
+  wire n7658_o;
+  wire n7659_o;
+  wire n7660_o;
+  wire n7661_o;
+  wire [3:0] n7662_o;
+  wire n7663_o;
+  wire n7664_o;
+  wire n7665_o;
+  wire n7666_o;
+  wire n7667_o;
+  wire n7668_o;
+  wire n7669_o;
+  wire n7670_o;
+  wire n7671_o;
+  wire n7672_o;
+  wire n7673_o;
+  wire n7674_o;
+  wire n7675_o;
+  wire n7676_o;
+  wire n7677_o;
+  wire n7678_o;
+  wire n7679_o;
+  wire n7680_o;
+  wire n7681_o;
+  wire n7682_o;
+  wire n7683_o;
+  wire n7684_o;
+  wire n7685_o;
+  wire n7686_o;
+  wire n7687_o;
+  wire n7688_o;
+  wire n7689_o;
+  wire n7690_o;
+  wire n7691_o;
+  wire n7692_o;
+  wire n7693_o;
+  wire n7694_o;
+  wire n7695_o;
+  wire n7696_o;
+  wire n7697_o;
+  wire n7698_o;
+  wire n7699_o;
+  wire n7700_o;
+  wire n7701_o;
+  wire n7702_o;
+  wire n7703_o;
+  wire n7704_o;
+  wire n7705_o;
+  wire n7706_o;
+  wire n7707_o;
+  wire n7708_o;
+  wire n7709_o;
+  wire n7710_o;
+  wire n7711_o;
+  wire n7712_o;
+  wire n7713_o;
+  wire n7714_o;
+  wire n7715_o;
+  wire n7716_o;
+  wire n7717_o;
+  wire n7718_o;
+  wire n7719_o;
+  wire n7720_o;
+  wire n7721_o;
+  wire n7722_o;
+  wire n7723_o;
+  wire n7724_o;
+  wire n7725_o;
+  wire n7726_o;
+  wire n7727_o;
+  wire n7728_o;
+  wire n7729_o;
+  wire n7730_o;
+  wire [15:0] n7731_o;
+  wire [31:0] n7732_o;
+  wire [31:0] n7733_o;
+  wire [31:0] n7734_o;
+  wire [31:0] n7735_o;
+  wire [1:0] n7736_o;
+  reg [31:0] n7737_o;
+  wire [31:0] n7738_o;
+  wire [31:0] n7739_o;
+  wire [31:0] n7740_o;
+  wire [31:0] n7741_o;
+  wire [31:0] n7742_o;
+  wire [31:0] n7743_o;
+  wire [31:0] n7744_o;
+  wire [31:0] n7745_o;
+  wire [31:0] n7746_o;
+  wire [31:0] n7747_o;
+  wire [31:0] n7748_o;
+  wire [31:0] n7749_o;
+  wire [31:0] n7750_o;
+  wire [31:0] n7751_o;
+  wire [31:0] n7752_o;
+  wire [31:0] n7753_o;
+  wire [1:0] n7754_o;
+  reg [31:0] n7755_o;
+  wire [1:0] n7756_o;
+  reg [31:0] n7757_o;
+  wire [1:0] n7758_o;
+  reg [31:0] n7759_o;
+  wire [1:0] n7760_o;
+  reg [31:0] n7761_o;
+  wire [1:0] n7762_o;
+  reg [31:0] n7763_o;
+  assign csr_rdata_o = n7136_o;
+  assign fault_o = n7645_q;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:32:5  */
+  assign n6956_o = {ctrl_i_cpu_debug, ctrl_i_cpu_trap, ctrl_i_cpu_sleep, ctrl_i_cpu_priv, ctrl_i_ir_opcode, ctrl_i_ir_funct12, ctrl_i_ir_funct3, ctrl_i_lsu_priv, ctrl_i_lsu_fence, ctrl_i_lsu_mo_we, ctrl_i_lsu_rw, ctrl_i_lsu_req, ctrl_i_alu_cp_fpu, ctrl_i_alu_cp_cfu, ctrl_i_alu_cp_alu, ctrl_i_alu_unsigned, ctrl_i_alu_opb_mux, ctrl_i_alu_opa_mux, ctrl_i_alu_sub, ctrl_i_alu_op, ctrl_i_rf_zero_we, ctrl_i_rf_rd, ctrl_i_rf_rs2, ctrl_i_rf_rs1, ctrl_i_rf_wb_en};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:72:10  */
+  assign pmpcfg = n7624_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:73:10  */
+  assign pmpcfg_we = n6971_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:77:10  */
+  assign pmpaddr = n7631_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:78:10  */
+  assign pmpaddr_we = n7071_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:84:10  */
+  assign cfg_rd = n7632_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:85:10  */
+  assign cfg_rd32 = n7633_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:86:10  */
+  assign addr_rd = n7634_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:89:10  */
+  assign acc_addr = n7228_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:90:10  */
+  assign acc_priv = n7232_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:94:10  */
+  assign addr_mask_napot = n7635_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:94:27  */
+  assign addr_mask = n7638_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:97:10  */
+  assign cmp_na = n7639_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:97:18  */
+  assign cmp_ge = n7640_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:97:26  */
+  assign cmp_lt = n7641_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:100:10  */
+  assign match = n7642_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:101:10  */
+  assign allow = n7643_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:102:10  */
+  assign fail = n7644_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:117:19  */
+  assign n6960_o = csr_addr_i[11:2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:117:33  */
+  assign n6962_o = n6960_o == 10'b0011101000;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:117:63  */
+  assign n6963_o = csr_we_i & n6962_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:47  */
+  assign n6964_o = csr_addr_i[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:117:5  */
+  assign n6971_o = n6963_o ? n7662_o : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:128:18  */
+  assign n6976_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:22  */
+  assign n6979_o = pmpcfg_we[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:49  */
+  assign n6980_o = pmpcfg[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:59  */
+  assign n6981_o = ~n6980_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:35  */
+  assign n6982_o = n6981_o & n6979_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:133:44  */
+  assign n6983_o = csr_wdata_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:134:44  */
+  assign n6984_o = csr_wdata_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:135:44  */
+  assign n6985_o = csr_wdata_i[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:137:32  */
+  assign n6986_o = csr_wdata_i[4:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:141:23  */
+  assign n6994_o = n6986_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:141:39  */
+  assign n6996_o = 1'b1 & n6994_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:140:57  */
+  assign n6998_o = 1'b0 | n6996_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:138:11  */
+  assign n7000_o = n6998_o ? 2'b00 : n6986_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:149:45  */
+  assign n7002_o = csr_wdata_i[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  assign n7003_o = {n7002_o, 2'b00, n7000_o, n6985_o, n6984_o, n6983_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:128:18  */
+  assign n7019_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:22  */
+  assign n7022_o = pmpcfg_we[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:49  */
+  assign n7023_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:59  */
+  assign n7024_o = ~n7023_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:131:35  */
+  assign n7025_o = n7024_o & n7022_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:133:44  */
+  assign n7026_o = csr_wdata_i[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:134:44  */
+  assign n7027_o = csr_wdata_i[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:135:44  */
+  assign n7028_o = csr_wdata_i[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:137:32  */
+  assign n7029_o = csr_wdata_i[12:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:141:23  */
+  assign n7037_o = n7029_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:141:39  */
+  assign n7039_o = 1'b1 & n7037_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:140:57  */
+  assign n7041_o = 1'b0 | n7039_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:138:11  */
+  assign n7042_o = n7041_o ? 2'b00 : n7029_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:149:45  */
+  assign n7044_o = csr_wdata_i[15];
+  assign n7045_o = {n7044_o, 2'b00, n7042_o, n7028_o, n7027_o, n7026_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:161:19  */
+  assign n7060_o = csr_addr_i[11:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:161:33  */
+  assign n7062_o = n7060_o == 8'b00111011;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:161:64  */
+  assign n7063_o = csr_we_i & n7062_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:48  */
+  assign n7064_o = csr_addr_i[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:161:5  */
+  assign n7071_o = n7063_o ? n7731_o : 16'b0000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:171:18  */
+  assign n7075_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:23  */
+  assign n7078_o = pmpaddr_we[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:48  */
+  assign n7079_o = pmpcfg[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:58  */
+  assign n7080_o = ~n7079_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:34  */
+  assign n7081_o = n7080_o & n7078_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:176:28  */
+  assign n7082_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:176:38  */
+  assign n7083_o = ~n7082_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:176:60  */
+  assign n7084_o = pmpcfg[4:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:176:87  */
+  assign n7086_o = n7084_o != 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:176:45  */
+  assign n7087_o = n7083_o | n7086_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:177:47  */
+  assign n7088_o = csr_wdata_i[29:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:177:34  */
+  assign n7090_o = {2'b00, n7088_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:9  */
+  assign n7094_o = n7087_o & n7081_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:171:18  */
+  assign n7100_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:23  */
+  assign n7103_o = pmpaddr_we[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:48  */
+  assign n7104_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:58  */
+  assign n7105_o = ~n7104_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:174:34  */
+  assign n7106_o = n7105_o & n7103_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:180:45  */
+  assign n7107_o = csr_wdata_i[29:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:180:32  */
+  assign n7109_o = {2'b00, n7107_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:192:19  */
+  assign n7117_o = csr_addr_i[11:5];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:192:33  */
+  assign n7119_o = n7117_o == 7'b0011101;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:193:21  */
+  assign n7120_o = csr_addr_i[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:193:25  */
+  assign n7121_o = ~n7120_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:63  */
+  assign n7122_o = csr_addr_i[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:33  */
+  assign n7125_o = 2'b11 - n7122_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:62  */
+  assign n7128_o = csr_addr_i[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:32  */
+  assign n7131_o = 4'b1111 - n7128_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:193:7  */
+  assign n7134_o = n7121_o ? n7737_o : n7763_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:192:5  */
+  assign n7136_o = n7119_o ? n7134_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:207:24  */
+  assign n7138_o = pmpcfg[15:8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1971:27  */
+  assign n7142_o = n7140_o[31:30];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:24  */
+  assign n7146_o = pmpcfg[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:35  */
+  assign n7147_o = ~n7146_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1966:34  */
+  assign n7149_o = pmpaddr[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1964:28  */
+  assign n7150_o = {n7149_o, 5'b11111};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:11  */
+  assign n7151_o = n7147_o ? 6'b000000 : n7150_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1963:34  */
+  assign n7152_o = pmpaddr[61:38];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:207:24  */
+  assign n7154_o = pmpcfg[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1962:40  */
+  assign n7158_o = n7156_o[31:30];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:24  */
+  assign n7162_o = pmpcfg[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:35  */
+  assign n7163_o = ~n7162_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1953:5  */
+  assign n7165_o = pmpaddr[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1981:63  */
+  assign n7166_o = {n7165_o, 5'b11111};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:222:11  */
+  assign n7167_o = n7163_o ? 6'b000000 : n7166_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1981:81  */
+  assign n7168_o = pmpaddr[29:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:26  */
+  assign n7198_o = cfg_rd[103:96];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:42  */
+  assign n7199_o = cfg_rd[111:104];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:34  */
+  assign n7200_o = {n7198_o, n7199_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:58  */
+  assign n7201_o = cfg_rd[119:112];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:50  */
+  assign n7202_o = {n7200_o, n7201_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:74  */
+  assign n7203_o = cfg_rd[127:120];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:66  */
+  assign n7204_o = {n7202_o, n7203_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:26  */
+  assign n7205_o = cfg_rd[71:64];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:42  */
+  assign n7206_o = cfg_rd[79:72];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:34  */
+  assign n7207_o = {n7205_o, n7206_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:58  */
+  assign n7208_o = cfg_rd[87:80];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:50  */
+  assign n7209_o = {n7207_o, n7208_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:74  */
+  assign n7210_o = cfg_rd[95:88];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:66  */
+  assign n7211_o = {n7209_o, n7210_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:26  */
+  assign n7212_o = cfg_rd[39:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:42  */
+  assign n7213_o = cfg_rd[47:40];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:34  */
+  assign n7214_o = {n7212_o, n7213_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:58  */
+  assign n7215_o = cfg_rd[55:48];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:50  */
+  assign n7216_o = {n7214_o, n7215_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:74  */
+  assign n7217_o = cfg_rd[63:56];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:66  */
+  assign n7218_o = {n7216_o, n7217_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:26  */
+  assign n7219_o = cfg_rd[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:42  */
+  assign n7220_o = cfg_rd[15:8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:34  */
+  assign n7221_o = {n7219_o, n7220_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:58  */
+  assign n7222_o = cfg_rd[23:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:50  */
+  assign n7223_o = {n7221_o, n7222_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:74  */
+  assign n7224_o = cfg_rd[31:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:240:66  */
+  assign n7225_o = {n7223_o, n7224_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:248:44  */
+  assign n7226_o = n6956_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:248:54  */
+  assign n7227_o = ~n7226_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:248:31  */
+  assign n7228_o = n7227_o ? addr_if_i : addr_ls_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:249:22  */
+  assign n7229_o = n6956_o[54];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:249:44  */
+  assign n7230_o = n6956_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:249:54  */
+  assign n7231_o = ~n7230_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:249:31  */
+  assign n7232_o = n7231_o ? n7229_o : n7233_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:249:73  */
+  assign n7233_o = n6956_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7235_o = addr_mask_napot[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7236_o = pmpaddr[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7237_o = ~n7236_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7238_o = n7235_o | n7237_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7239_o = addr_mask_napot[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7240_o = pmpaddr[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7241_o = ~n7240_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7242_o = n7239_o | n7241_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7243_o = addr_mask_napot[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7244_o = pmpaddr[38];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7245_o = ~n7244_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7246_o = n7243_o | n7245_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7247_o = addr_mask_napot[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7248_o = pmpaddr[39];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7249_o = ~n7248_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7250_o = n7247_o | n7249_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7251_o = addr_mask_napot[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7252_o = pmpaddr[40];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7253_o = ~n7252_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7254_o = n7251_o | n7253_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7255_o = addr_mask_napot[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7256_o = pmpaddr[41];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7257_o = ~n7256_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7258_o = n7255_o | n7257_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7259_o = addr_mask_napot[32];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7260_o = pmpaddr[42];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7261_o = ~n7260_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7262_o = n7259_o | n7261_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7263_o = addr_mask_napot[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7264_o = pmpaddr[43];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7265_o = ~n7264_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7266_o = n7263_o | n7265_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7267_o = addr_mask_napot[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7268_o = pmpaddr[44];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7269_o = ~n7268_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7270_o = n7267_o | n7269_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7271_o = addr_mask_napot[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7272_o = pmpaddr[45];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7273_o = ~n7272_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7274_o = n7271_o | n7273_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7275_o = addr_mask_napot[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7276_o = pmpaddr[46];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7277_o = ~n7276_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7278_o = n7275_o | n7277_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7279_o = addr_mask_napot[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7280_o = pmpaddr[47];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7281_o = ~n7280_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7282_o = n7279_o | n7281_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7283_o = addr_mask_napot[38];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7284_o = pmpaddr[48];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7285_o = ~n7284_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7286_o = n7283_o | n7285_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7287_o = addr_mask_napot[39];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7288_o = pmpaddr[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7289_o = ~n7288_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7290_o = n7287_o | n7289_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7291_o = addr_mask_napot[40];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7292_o = pmpaddr[50];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7293_o = ~n7292_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7294_o = n7291_o | n7293_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7295_o = addr_mask_napot[41];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7296_o = pmpaddr[51];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7297_o = ~n7296_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7298_o = n7295_o | n7297_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7299_o = addr_mask_napot[42];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7300_o = pmpaddr[52];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7301_o = ~n7300_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7302_o = n7299_o | n7301_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7303_o = addr_mask_napot[43];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7304_o = pmpaddr[53];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7305_o = ~n7304_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7306_o = n7303_o | n7305_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7307_o = addr_mask_napot[44];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7308_o = pmpaddr[54];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7309_o = ~n7308_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7310_o = n7307_o | n7309_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7311_o = addr_mask_napot[45];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7312_o = pmpaddr[55];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7313_o = ~n7312_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7314_o = n7311_o | n7313_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7315_o = addr_mask_napot[46];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7316_o = pmpaddr[56];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7317_o = ~n7316_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7318_o = n7315_o | n7317_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7319_o = addr_mask_napot[47];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7320_o = pmpaddr[57];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7321_o = ~n7320_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7322_o = n7319_o | n7321_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7323_o = addr_mask_napot[48];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7324_o = pmpaddr[58];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7325_o = ~n7324_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7326_o = n7323_o | n7325_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7327_o = addr_mask_napot[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7328_o = pmpaddr[59];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7329_o = ~n7328_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7330_o = n7327_o | n7329_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7331_o = addr_mask_napot[50];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7332_o = pmpaddr[60];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7333_o = ~n7332_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7334_o = n7331_o | n7333_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:267:20  */
+  assign n7336_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:270:24  */
+  assign n7339_o = pmpcfg[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:271:44  */
+  assign n7340_o = addr_mask_napot[51:26];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:270:11  */
+  assign n7342_o = n7339_o ? n7340_o : 26'b11111111111111111111111111;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:37  */
+  assign n7348_o = acc_addr[31:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:76  */
+  assign n7349_o = addr_mask[51:26];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:63  */
+  assign n7350_o = n7348_o & n7349_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:94  */
+  assign n7351_o = pmpaddr[61:36];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:135  */
+  assign n7352_o = addr_mask[51:26];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:122  */
+  assign n7353_o = n7351_o & n7352_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:81  */
+  assign n7354_o = n7350_o == n7353_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:141  */
+  assign n7356_o = 1'b1 & n7354_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:22  */
+  assign n7357_o = n7356_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:293:24  */
+  assign n7361_o = 1'b1 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:20  */
+  assign n7365_o = pmpcfg[12:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:47  */
+  assign n7367_o = n7365_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:61  */
+  assign n7369_o = 1'b1 & n7367_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:311:29  */
+  assign n7370_o = cmp_ge[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:311:48  */
+  assign n7371_o = cmp_ge[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:311:38  */
+  assign n7372_o = ~n7371_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:311:33  */
+  assign n7373_o = n7370_o & n7372_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:23  */
+  assign n7374_o = pmpcfg[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:53  */
+  assign n7376_o = 1'b1 & n7374_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:314:27  */
+  assign n7377_o = cmp_na[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:7  */
+  assign n7379_o = n7376_o ? n7377_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:7  */
+  assign n7380_o = n7369_o ? n7373_o : n7379_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:18  */
+  assign n7383_o = n6956_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:28  */
+  assign n7384_o = ~n7383_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:32  */
+  assign n7385_o = pmpcfg[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:59  */
+  assign n7386_o = pmpcfg[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:46  */
+  assign n7387_o = ~n7386_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:42  */
+  assign n7388_o = n7385_o | n7387_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:329:32  */
+  assign n7389_o = pmpcfg[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:326:9  */
+  assign n7390_o = acc_priv ? n7388_o : n7389_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:21  */
+  assign n7391_o = n6956_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:28  */
+  assign n7392_o = ~n7391_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:32  */
+  assign n7393_o = pmpcfg[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:59  */
+  assign n7394_o = pmpcfg[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:46  */
+  assign n7395_o = ~n7394_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:42  */
+  assign n7396_o = n7393_o | n7395_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:336:32  */
+  assign n7397_o = pmpcfg[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:333:9  */
+  assign n7398_o = acc_priv ? n7396_o : n7397_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:32  */
+  assign n7399_o = pmpcfg[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:59  */
+  assign n7400_o = pmpcfg[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:46  */
+  assign n7401_o = ~n7400_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:42  */
+  assign n7402_o = n7399_o | n7401_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:343:32  */
+  assign n7403_o = pmpcfg[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:340:9  */
+  assign n7404_o = acc_priv ? n7402_o : n7403_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:7  */
+  assign n7405_o = n7392_o ? n7398_o : n7404_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:7  */
+  assign n7406_o = n7384_o ? n7390_o : n7405_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7409_o = addr_mask_napot[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7410_o = pmpaddr[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7411_o = ~n7410_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7412_o = n7409_o | n7411_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7413_o = addr_mask_napot[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7414_o = pmpaddr[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7415_o = ~n7414_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7416_o = n7413_o | n7415_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7417_o = addr_mask_napot[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7418_o = pmpaddr[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7419_o = ~n7418_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7420_o = n7417_o | n7419_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7421_o = addr_mask_napot[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7422_o = pmpaddr[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7423_o = ~n7422_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7424_o = n7421_o | n7423_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7425_o = addr_mask_napot[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7426_o = pmpaddr[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7427_o = ~n7426_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7428_o = n7425_o | n7427_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7429_o = addr_mask_napot[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7430_o = pmpaddr[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7431_o = ~n7430_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7432_o = n7429_o | n7431_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7433_o = addr_mask_napot[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7434_o = pmpaddr[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7435_o = ~n7434_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7436_o = n7433_o | n7435_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7437_o = addr_mask_napot[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7438_o = pmpaddr[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7439_o = ~n7438_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7440_o = n7437_o | n7439_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7441_o = addr_mask_napot[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7442_o = pmpaddr[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7443_o = ~n7442_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7444_o = n7441_o | n7443_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7445_o = addr_mask_napot[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7446_o = pmpaddr[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7447_o = ~n7446_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7448_o = n7445_o | n7447_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7449_o = addr_mask_napot[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7450_o = pmpaddr[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7451_o = ~n7450_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7452_o = n7449_o | n7451_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7453_o = addr_mask_napot[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7454_o = pmpaddr[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7455_o = ~n7454_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7456_o = n7453_o | n7455_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7457_o = addr_mask_napot[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7458_o = pmpaddr[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7459_o = ~n7458_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7460_o = n7457_o | n7459_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7461_o = addr_mask_napot[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7462_o = pmpaddr[17];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7463_o = ~n7462_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7464_o = n7461_o | n7463_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7465_o = addr_mask_napot[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7466_o = pmpaddr[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7467_o = ~n7466_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7468_o = n7465_o | n7467_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7469_o = addr_mask_napot[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7470_o = pmpaddr[19];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7471_o = ~n7470_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7472_o = n7469_o | n7471_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7473_o = addr_mask_napot[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7474_o = pmpaddr[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7475_o = ~n7474_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7476_o = n7473_o | n7475_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7477_o = addr_mask_napot[17];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7478_o = pmpaddr[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7479_o = ~n7478_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7480_o = n7477_o | n7479_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7481_o = addr_mask_napot[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7482_o = pmpaddr[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7483_o = ~n7482_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7484_o = n7481_o | n7483_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7485_o = addr_mask_napot[19];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7486_o = pmpaddr[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7487_o = ~n7486_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7488_o = n7485_o | n7487_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7489_o = addr_mask_napot[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7490_o = pmpaddr[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7491_o = ~n7490_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7492_o = n7489_o | n7491_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7493_o = addr_mask_napot[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7494_o = pmpaddr[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7495_o = ~n7494_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7496_o = n7493_o | n7495_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7497_o = addr_mask_napot[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7498_o = pmpaddr[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7499_o = ~n7498_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7500_o = n7497_o | n7499_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7501_o = addr_mask_napot[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7502_o = pmpaddr[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7503_o = ~n7502_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7504_o = n7501_o | n7503_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:52  */
+  assign n7505_o = addr_mask_napot[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:76  */
+  assign n7506_o = pmpaddr[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:62  */
+  assign n7507_o = ~n7506_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:261:58  */
+  assign n7508_o = n7505_o | n7507_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:267:20  */
+  assign n7510_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:270:24  */
+  assign n7513_o = pmpcfg[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:271:44  */
+  assign n7514_o = addr_mask_napot[25:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:270:11  */
+  assign n7516_o = n7513_o ? n7514_o : 26'b11111111111111111111111111;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:37  */
+  assign n7522_o = acc_addr[31:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:76  */
+  assign n7523_o = addr_mask[25:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:63  */
+  assign n7524_o = n7522_o & n7523_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:94  */
+  assign n7525_o = pmpaddr[29:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:135  */
+  assign n7526_o = addr_mask[25:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:122  */
+  assign n7527_o = n7525_o & n7526_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:81  */
+  assign n7528_o = n7524_o == n7527_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:141  */
+  assign n7530_o = 1'b1 & n7528_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:289:22  */
+  assign n7531_o = n7530_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:299:47  */
+  assign n7534_o = acc_addr[31:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:299:98  */
+  assign n7535_o = pmpaddr[61:36];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:299:74  */
+  assign n7536_o = $unsigned(n7534_o) >= $unsigned(n7535_o);
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:299:128  */
+  assign n7538_o = 1'b1 & n7536_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:299:24  */
+  assign n7539_o = n7538_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:300:47  */
+  assign n7542_o = acc_addr[31:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:300:98  */
+  assign n7543_o = pmpaddr[29:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:300:74  */
+  assign n7544_o = $unsigned(n7542_o) < $unsigned(n7543_o);
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:300:128  */
+  assign n7546_o = 1'b1 & n7544_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:300:24  */
+  assign n7547_o = n7546_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:20  */
+  assign n7550_o = pmpcfg[4:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:47  */
+  assign n7552_o = n7550_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:61  */
+  assign n7554_o = 1'b1 & n7552_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:309:29  */
+  assign n7555_o = cmp_ge[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:309:43  */
+  assign n7556_o = cmp_lt[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:309:33  */
+  assign n7557_o = n7555_o & n7556_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:23  */
+  assign n7558_o = pmpcfg[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:53  */
+  assign n7560_o = 1'b1 & n7558_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:314:27  */
+  assign n7561_o = cmp_na[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:313:7  */
+  assign n7563_o = n7560_o ? n7561_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:307:7  */
+  assign n7564_o = n7554_o ? n7557_o : n7563_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:18  */
+  assign n7567_o = n6956_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:28  */
+  assign n7568_o = ~n7567_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:32  */
+  assign n7569_o = pmpcfg[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:59  */
+  assign n7570_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:46  */
+  assign n7571_o = ~n7570_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:327:42  */
+  assign n7572_o = n7569_o | n7571_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:329:32  */
+  assign n7573_o = pmpcfg[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:326:9  */
+  assign n7574_o = acc_priv ? n7572_o : n7573_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:21  */
+  assign n7575_o = n6956_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:28  */
+  assign n7576_o = ~n7575_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:32  */
+  assign n7577_o = pmpcfg[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:59  */
+  assign n7578_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:46  */
+  assign n7579_o = ~n7578_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:334:42  */
+  assign n7580_o = n7577_o | n7579_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:336:32  */
+  assign n7581_o = pmpcfg[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:333:9  */
+  assign n7582_o = acc_priv ? n7580_o : n7581_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:32  */
+  assign n7583_o = pmpcfg[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:59  */
+  assign n7584_o = pmpcfg[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:46  */
+  assign n7585_o = ~n7584_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:341:42  */
+  assign n7586_o = n7583_o | n7585_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:343:32  */
+  assign n7587_o = pmpcfg[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:340:9  */
+  assign n7588_o = acc_priv ? n7586_o : n7587_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:332:7  */
+  assign n7589_o = n7576_o ? n7582_o : n7588_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:325:7  */
+  assign n7590_o = n7568_o ? n7574_o : n7589_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:355:43  */
+  assign n7594_o = acc_priv != 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:355:28  */
+  assign n7595_o = n7594_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:25  */
+  assign n7597_o = allow[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:16  */
+  assign n7598_o = ~n7597_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:40  */
+  assign n7599_o = match[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:29  */
+  assign n7600_o = n7599_o ? n7598_o : n7601_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:60  */
+  assign n7601_o = fail[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:25  */
+  assign n7602_o = allow[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:16  */
+  assign n7603_o = ~n7602_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:40  */
+  assign n7604_o = match[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:29  */
+  assign n7605_o = n7604_o ? n7603_o : n7606_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:358:60  */
+  assign n7606_o = fail[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:364:16  */
+  assign n7608_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:367:30  */
+  assign n7610_o = n6956_o[57];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:367:19  */
+  assign n7611_o = ~n7610_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:367:49  */
+  assign n7612_o = fail[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:367:41  */
+  assign n7613_o = n7611_o & n7612_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7618_o = pmpcfg[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7619_o = n7025_o ? n7045_o : n7618_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  always @(posedge clk_i or posedge n7019_o)
+    if (n7019_o)
+      n7620_q <= 8'b00000000;
+    else
+      n7620_q <= n7619_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7621_o = pmpcfg[15:8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7622_o = n6982_o ? n7003_o : n7621_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  always @(posedge clk_i or posedge n6976_o)
+    if (n6976_o)
+      n7623_q <= 8'b00000000;
+    else
+      n7623_q <= n7622_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:128:7  */
+  assign n7624_o = {n7623_q, n7620_q};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  assign n7625_o = pmpaddr[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  assign n7626_o = n7106_o ? n7109_o : n7625_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  always @(posedge clk_i or posedge n7100_o)
+    if (n7100_o)
+      n7627_q <= 32'b00000000000000000000000000000000;
+    else
+      n7627_q <= n7626_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  assign n7628_o = pmpaddr[63:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  assign n7629_o = n7094_o ? n7090_o : n7628_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:173:7  */
+  always @(posedge clk_i or posedge n7075_o)
+    if (n7075_o)
+      n7630_q <= 32'b00000000000000000000000000000000;
+    else
+      n7630_q <= n7629_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:171:7  */
+  assign n7631_o = {n7630_q, n7627_q};
+  assign n7632_o = {n7138_o, n7154_o, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000, 8'b00000000};
+  assign n7633_o = {n7204_o, n7211_o, n7218_o, n7225_o};
+  assign n7634_o = {n7142_o, n7152_o, n7151_o, n7158_o, n7168_o, n7167_o, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000};
+  assign n7635_o = {n7334_o, n7330_o, n7326_o, n7322_o, n7318_o, n7314_o, n7310_o, n7306_o, n7302_o, n7298_o, n7294_o, n7290_o, n7286_o, n7282_o, n7278_o, n7274_o, n7270_o, n7266_o, n7262_o, n7258_o, n7254_o, n7250_o, n7246_o, n7242_o, n7238_o, 1'b0, n7508_o, n7504_o, n7500_o, n7496_o, n7492_o, n7488_o, n7484_o, n7480_o, n7476_o, n7472_o, n7468_o, n7464_o, n7460_o, n7456_o, n7452_o, n7448_o, n7444_o, n7440_o, n7436_o, n7432_o, n7428_o, n7424_o, n7420_o, n7416_o, n7412_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:269:9  */
+  always @(posedge clk_i or posedge n7510_o)
+    if (n7510_o)
+      n7636_q <= 26'b00000000000000000000000000;
+    else
+      n7636_q <= n7516_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:269:9  */
+  always @(posedge clk_i or posedge n7336_o)
+    if (n7336_o)
+      n7637_q <= 26'b00000000000000000000000000;
+    else
+      n7637_q <= n7342_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:267:9  */
+  assign n7638_o = {n7637_q, n7636_q};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:267:9  */
+  assign n7639_o = {n7531_o, n7357_o};
+  assign n7640_o = {n7539_o, n7361_o};
+  assign n7641_o = {n7547_o, 1'b0};
+  assign n7642_o = {n7564_o, n7380_o};
+  assign n7643_o = {n7590_o, n7406_o};
+  assign n7644_o = {n7595_o, n7600_o, n7605_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:366:5  */
+  always @(posedge clk_i or posedge n7608_o)
+    if (n7608_o)
+      n7645_q <= 1'b0;
+    else
+      n7645_q <= n7613_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7646_o = n6964_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7647_o = ~n7646_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7648_o = n6964_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7649_o = ~n7648_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7650_o = n7647_o & n7649_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7651_o = n7647_o & n7648_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7652_o = n7646_o & n7649_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7653_o = n7646_o & n7648_o;
+  assign n7654_o = n6967_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7655_o = n7650_o ? 1'b1 : n7654_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:265:7  */
+  assign n7656_o = n6967_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7657_o = n7651_o ? 1'b1 : n7656_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:322:5  */
+  assign n7658_o = n6967_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7659_o = n7652_o ? 1'b1 : n7658_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:305:5  */
+  assign n7660_o = n6967_o[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:7  */
+  assign n7661_o = n7653_o ? 1'b1 : n7660_o;
+  assign n7662_o = {n7661_o, n7659_o, n7657_o, n7655_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7663_o = n7064_o[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7664_o = ~n7663_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7665_o = n7064_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7666_o = ~n7665_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7667_o = n7664_o & n7666_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7668_o = n7664_o & n7665_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7669_o = n7663_o & n7666_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7670_o = n7663_o & n7665_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7671_o = n7064_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7672_o = ~n7671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7673_o = n7667_o & n7672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7674_o = n7667_o & n7671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7675_o = n7668_o & n7672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7676_o = n7668_o & n7671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7677_o = n7669_o & n7672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7678_o = n7669_o & n7671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7679_o = n7670_o & n7672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7680_o = n7670_o & n7671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7681_o = n7064_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7682_o = ~n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7683_o = n7673_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7684_o = n7673_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7685_o = n7674_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7686_o = n7674_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7687_o = n7675_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7688_o = n7675_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7689_o = n7676_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7690_o = n7676_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7691_o = n7677_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7692_o = n7677_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7693_o = n7678_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7694_o = n7678_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7695_o = n7679_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7696_o = n7679_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7697_o = n7680_o & n7682_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7698_o = n7680_o & n7681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:73  */
+  assign n7699_o = n7067_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7700_o = n7683_o ? 1'b1 : n7699_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7701_o = n7067_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7702_o = n7684_o ? 1'b1 : n7701_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7703_o = n7067_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7704_o = n7685_o ? 1'b1 : n7703_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7705_o = n7067_o[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7706_o = n7686_o ? 1'b1 : n7705_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7707_o = n7067_o[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7708_o = n7687_o ? 1'b1 : n7707_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7709_o = n7067_o[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7710_o = n7688_o ? 1'b1 : n7709_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:126:16  */
+  assign n7711_o = n7067_o[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7712_o = n7689_o ? 1'b1 : n7711_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7713_o = n7067_o[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7714_o = n7690_o ? 1'b1 : n7713_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:125:5  */
+  assign n7715_o = n7067_o[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7716_o = n7691_o ? 1'b1 : n7715_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:57  */
+  assign n7717_o = n7067_o[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7718_o = n7692_o ? 1'b1 : n7717_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:130:7  */
+  assign n7719_o = n7067_o[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7720_o = n7693_o ? 1'b1 : n7719_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  assign n7721_o = n7067_o[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7722_o = n7694_o ? 1'b1 : n7721_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7723_o = n7067_o[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7724_o = n7695_o ? 1'b1 : n7723_o;
+  assign n7725_o = n7067_o[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7726_o = n7696_o ? 1'b1 : n7725_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:752:12  */
+  assign n7727_o = n7067_o[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7728_o = n7697_o ? 1'b1 : n7727_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:126:16  */
+  assign n7729_o = n7067_o[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7730_o = n7698_o ? 1'b1 : n7729_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n7731_o = {n7730_o, n7728_o, n7726_o, n7724_o, n7722_o, n7720_o, n7718_o, n7716_o, n7714_o, n7712_o, n7710_o, n7708_o, n7706_o, n7704_o, n7702_o, n7700_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:18  */
+  assign n7732_o = cfg_rd32[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:162:7  */
+  assign n7733_o = cfg_rd32[63:32];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:752:12  */
+  assign n7734_o = cfg_rd32[95:64];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:118:17  */
+  assign n7735_o = cfg_rd32[127:96];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:32  */
+  assign n7736_o = n7125_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:32  */
+  always @*
+    case (n7736_o)
+      2'b00: n7737_o = n7732_o;
+      2'b01: n7737_o = n7733_o;
+      2'b10: n7737_o = n7734_o;
+      2'b11: n7737_o = n7735_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:32  */
+  assign n7738_o = addr_rd[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:194:33  */
+  assign n7739_o = addr_rd[63:32];
+  assign n7740_o = addr_rd[95:64];
+  assign n7741_o = addr_rd[127:96];
+  assign n7742_o = addr_rd[159:128];
+  assign n7743_o = addr_rd[191:160];
+  assign n7744_o = addr_rd[223:192];
+  assign n7745_o = addr_rd[255:224];
+  assign n7746_o = addr_rd[287:256];
+  assign n7747_o = addr_rd[319:288];
+  assign n7748_o = addr_rd[351:320];
+  assign n7749_o = addr_rd[383:352];
+  assign n7750_o = addr_rd[415:384];
+  assign n7751_o = addr_rd[447:416];
+  assign n7752_o = addr_rd[479:448];
+  assign n7753_o = addr_rd[511:480];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  assign n7754_o = n7131_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  always @*
+    case (n7754_o)
+      2'b00: n7755_o = n7738_o;
+      2'b01: n7755_o = n7739_o;
+      2'b10: n7755_o = n7740_o;
+      2'b11: n7755_o = n7741_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  assign n7756_o = n7131_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  always @*
+    case (n7756_o)
+      2'b00: n7757_o = n7742_o;
+      2'b01: n7757_o = n7743_o;
+      2'b10: n7757_o = n7744_o;
+      2'b11: n7757_o = n7745_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  assign n7758_o = n7131_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  always @*
+    case (n7758_o)
+      2'b00: n7759_o = n7746_o;
+      2'b01: n7759_o = n7747_o;
+      2'b10: n7759_o = n7748_o;
+      2'b11: n7759_o = n7749_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  assign n7760_o = n7131_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  always @*
+    case (n7760_o)
+      2'b00: n7761_o = n7750_o;
+      2'b01: n7761_o = n7751_o;
+      2'b10: n7761_o = n7752_o;
+      2'b11: n7761_o = n7753_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  assign n7762_o = n7131_o[3:2];
+  /* ../neorv32/rtl/core/neorv32_cpu_pmp.vhd:196:31  */
+  always @*
+    case (n7762_o)
+      2'b00: n7763_o = n7755_o;
+      2'b01: n7763_o = n7757_o;
+      2'b10: n7763_o = n7759_o;
+      2'b11: n7763_o = n7761_o;
+    endcase
+endmodule
+
+module neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f
+  (input  clk_i,
+   input  rstn_i,
+   input  ctrl_i_rf_wb_en,
+   input  [4:0] ctrl_i_rf_rs1,
+   input  [4:0] ctrl_i_rf_rs2,
+   input  [4:0] ctrl_i_rf_rd,
+   input  ctrl_i_rf_zero_we,
+   input  [2:0] ctrl_i_alu_op,
+   input  ctrl_i_alu_sub,
+   input  ctrl_i_alu_opa_mux,
+   input  ctrl_i_alu_opb_mux,
+   input  ctrl_i_alu_unsigned,
+   input  ctrl_i_alu_cp_alu,
+   input  ctrl_i_alu_cp_cfu,
+   input  ctrl_i_alu_cp_fpu,
+   input  ctrl_i_lsu_req,
+   input  ctrl_i_lsu_rw,
+   input  ctrl_i_lsu_mo_we,
+   input  ctrl_i_lsu_fence,
+   input  ctrl_i_lsu_priv,
+   input  [2:0] ctrl_i_ir_funct3,
+   input  [11:0] ctrl_i_ir_funct12,
+   input  [6:0] ctrl_i_ir_opcode,
+   input  ctrl_i_cpu_priv,
+   input  ctrl_i_cpu_sleep,
+   input  ctrl_i_cpu_trap,
+   input  ctrl_i_cpu_debug,
+   input  [31:0] addr_i,
+   input  [31:0] wdata_i,
+   input  pmp_fault_i,
+   input  [31:0] dbus_rsp_i_data,
+   input  dbus_rsp_i_ack,
+   input  dbus_rsp_i_err,
+   output [31:0] rdata_o,
+   output [31:0] mar_o,
+   output wait_o,
+   output [3:0] err_o,
+   output [31:0] dbus_req_o_addr,
+   output [31:0] dbus_req_o_data,
+   output [3:0] dbus_req_o_ben,
+   output dbus_req_o_stb,
+   output dbus_req_o_rw,
+   output dbus_req_o_src,
+   output dbus_req_o_priv,
+   output dbus_req_o_amo,
+   output [3:0] dbus_req_o_amoop,
+   output dbus_req_o_fence,
+   output dbus_req_o_sleep,
+   output dbus_req_o_debug);
+  wire [57:0] n6601_o;
+  wire [31:0] n6607_o;
+  wire [31:0] n6608_o;
+  wire [3:0] n6609_o;
+  wire n6610_o;
+  wire n6611_o;
+  wire n6612_o;
+  wire n6613_o;
+  wire n6614_o;
+  wire [3:0] n6615_o;
+  wire n6616_o;
+  wire n6617_o;
+  wire n6618_o;
+  wire [33:0] n6619_o;
+  wire [31:0] mar;
+  wire misaligned;
+  wire arbiter_req;
+  wire arbiter_err;
+  wire [3:0] amo_cmd;
+  wire n6621_o;
+  wire n6623_o;
+  wire [1:0] n6624_o;
+  wire n6626_o;
+  wire n6627_o;
+  wire n6629_o;
+  wire n6630_o;
+  wire n6631_o;
+  wire n6632_o;
+  wire [1:0] n6633_o;
+  reg n6635_o;
+  wire n6646_o;
+  wire n6654_o;
+  wire n6655_o;
+  wire n6656_o;
+  wire n6658_o;
+  wire n6660_o;
+  wire [1:0] n6661_o;
+  wire [7:0] n6662_o;
+  wire [7:0] n6663_o;
+  wire [15:0] n6664_o;
+  wire [7:0] n6665_o;
+  wire [23:0] n6666_o;
+  wire [7:0] n6667_o;
+  wire [31:0] n6668_o;
+  wire n6669_o;
+  wire n6670_o;
+  wire n6671_o;
+  wire n6672_o;
+  wire n6673_o;
+  wire n6674_o;
+  wire n6675_o;
+  wire n6676_o;
+  wire n6677_o;
+  wire n6678_o;
+  wire n6679_o;
+  wire n6680_o;
+  wire n6681_o;
+  wire n6682_o;
+  wire n6683_o;
+  wire n6684_o;
+  wire n6686_o;
+  wire [15:0] n6687_o;
+  wire [15:0] n6688_o;
+  wire [31:0] n6689_o;
+  wire n6690_o;
+  wire n6691_o;
+  wire [1:0] n6692_o;
+  wire n6693_o;
+  wire n6694_o;
+  wire [2:0] n6695_o;
+  wire n6696_o;
+  wire n6697_o;
+  wire [3:0] n6698_o;
+  wire n6700_o;
+  localparam [3:0] n6701_o = 4'b1111;
+  wire [1:0] n6702_o;
+  reg [31:0] n6703_o;
+  wire n6704_o;
+  wire n6705_o;
+  reg n6706_o;
+  wire n6707_o;
+  wire n6708_o;
+  reg n6709_o;
+  wire n6710_o;
+  wire n6711_o;
+  reg n6712_o;
+  wire n6713_o;
+  wire n6714_o;
+  reg n6715_o;
+  wire [35:0] n6716_o;
+  wire [5:0] n6717_o;
+  wire [35:0] n6730_o;
+  wire [5:0] n6731_o;
+  wire n6737_o;
+  wire n6738_o;
+  wire n6739_o;
+  wire n6744_o;
+  wire [1:0] n6746_o;
+  wire [1:0] n6747_o;
+  wire n6749_o;
+  wire n6750_o;
+  wire n6751_o;
+  wire n6752_o;
+  wire [3:0] n6758_o;
+  wire [3:0] n6759_o;
+  wire [3:0] n6760_o;
+  wire [3:0] n6761_o;
+  wire [3:0] n6762_o;
+  wire [3:0] n6763_o;
+  wire [15:0] n6764_o;
+  wire [7:0] n6765_o;
+  wire [23:0] n6766_o;
+  wire [7:0] n6768_o;
+  wire [31:0] n6769_o;
+  wire n6771_o;
+  wire n6773_o;
+  wire n6774_o;
+  wire n6775_o;
+  wire n6776_o;
+  wire [3:0] n6782_o;
+  wire [3:0] n6783_o;
+  wire [3:0] n6784_o;
+  wire [3:0] n6785_o;
+  wire [3:0] n6786_o;
+  wire [3:0] n6787_o;
+  wire [15:0] n6788_o;
+  wire [7:0] n6789_o;
+  wire [23:0] n6790_o;
+  wire [7:0] n6792_o;
+  wire [31:0] n6793_o;
+  wire n6795_o;
+  wire n6797_o;
+  wire n6798_o;
+  wire n6799_o;
+  wire n6800_o;
+  wire [3:0] n6806_o;
+  wire [3:0] n6807_o;
+  wire [3:0] n6808_o;
+  wire [3:0] n6809_o;
+  wire [3:0] n6810_o;
+  wire [3:0] n6811_o;
+  wire [15:0] n6812_o;
+  wire [7:0] n6813_o;
+  wire [23:0] n6814_o;
+  wire [7:0] n6816_o;
+  wire [31:0] n6817_o;
+  wire n6819_o;
+  wire n6821_o;
+  wire n6822_o;
+  wire n6823_o;
+  wire n6824_o;
+  wire [3:0] n6830_o;
+  wire [3:0] n6831_o;
+  wire [3:0] n6832_o;
+  wire [3:0] n6833_o;
+  wire [3:0] n6834_o;
+  wire [3:0] n6835_o;
+  wire [15:0] n6836_o;
+  wire [7:0] n6837_o;
+  wire [23:0] n6838_o;
+  wire [7:0] n6840_o;
+  wire [31:0] n6841_o;
+  wire [2:0] n6842_o;
+  reg [31:0] n6843_o;
+  wire n6845_o;
+  wire n6846_o;
+  wire n6847_o;
+  wire n6849_o;
+  wire n6850_o;
+  wire n6851_o;
+  wire n6852_o;
+  wire [3:0] n6858_o;
+  wire [3:0] n6859_o;
+  wire [3:0] n6860_o;
+  wire [3:0] n6861_o;
+  wire [15:0] n6862_o;
+  wire [15:0] n6864_o;
+  wire [31:0] n6865_o;
+  wire n6867_o;
+  wire n6868_o;
+  wire n6869_o;
+  wire n6870_o;
+  wire [3:0] n6876_o;
+  wire [3:0] n6877_o;
+  wire [3:0] n6878_o;
+  wire [3:0] n6879_o;
+  wire [15:0] n6880_o;
+  wire [15:0] n6882_o;
+  wire [31:0] n6883_o;
+  wire [31:0] n6884_o;
+  wire n6886_o;
+  wire [31:0] n6887_o;
+  wire [1:0] n6888_o;
+  reg [31:0] n6889_o;
+  wire [31:0] n6891_o;
+  wire n6898_o;
+  wire n6900_o;
+  wire n6901_o;
+  wire n6902_o;
+  wire n6903_o;
+  wire n6904_o;
+  wire n6905_o;
+  wire n6906_o;
+  wire n6908_o;
+  wire n6909_o;
+  wire n6917_o;
+  wire n6918_o;
+  wire n6919_o;
+  wire n6920_o;
+  wire n6921_o;
+  wire n6922_o;
+  wire n6923_o;
+  wire n6924_o;
+  wire n6925_o;
+  wire n6926_o;
+  wire n6927_o;
+  wire n6928_o;
+  wire n6929_o;
+  wire n6930_o;
+  wire n6931_o;
+  wire n6932_o;
+  wire n6933_o;
+  wire n6934_o;
+  wire n6935_o;
+  wire n6936_o;
+  wire n6937_o;
+  wire [31:0] n6938_o;
+  reg [31:0] n6939_q;
+  wire n6940_o;
+  reg n6941_q;
+  reg n6942_q;
+  reg n6943_q;
+  reg [31:0] n6944_q;
+  wire [3:0] n6945_o;
+  wire [5:0] n6946_o;
+  wire [5:0] n6947_o;
+  reg [5:0] n6948_q;
+  wire n6949_o;
+  wire n6950_o;
+  reg n6951_q;
+  wire [35:0] n6952_o;
+  wire [35:0] n6953_o;
+  reg [35:0] n6954_q;
+  wire [79:0] n6955_o;
+  assign rdata_o = n6944_q;
+  assign mar_o = mar;
+  assign wait_o = n6918_o;
+  assign err_o = n6945_o;
+  assign dbus_req_o_addr = n6607_o;
+  assign dbus_req_o_data = n6608_o;
+  assign dbus_req_o_ben = n6609_o;
+  assign dbus_req_o_stb = n6610_o;
+  assign dbus_req_o_rw = n6611_o;
+  assign dbus_req_o_src = n6612_o;
+  assign dbus_req_o_priv = n6613_o;
+  assign dbus_req_o_amo = n6614_o;
+  assign dbus_req_o_amoop = n6615_o;
+  assign dbus_req_o_fence = n6616_o;
+  assign dbus_req_o_sleep = n6617_o;
+  assign dbus_req_o_debug = n6618_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:182:16  */
+  assign n6601_o = {ctrl_i_cpu_debug, ctrl_i_cpu_trap, ctrl_i_cpu_sleep, ctrl_i_cpu_priv, ctrl_i_ir_opcode, ctrl_i_ir_funct12, ctrl_i_ir_funct3, ctrl_i_lsu_priv, ctrl_i_lsu_fence, ctrl_i_lsu_mo_we, ctrl_i_lsu_rw, ctrl_i_lsu_req, ctrl_i_alu_cp_fpu, ctrl_i_alu_cp_cfu, ctrl_i_alu_cp_alu, ctrl_i_alu_unsigned, ctrl_i_alu_opb_mux, ctrl_i_alu_opa_mux, ctrl_i_alu_sub, ctrl_i_alu_op, ctrl_i_rf_zero_we, ctrl_i_rf_rd, ctrl_i_rf_rs2, ctrl_i_rf_rs1, ctrl_i_rf_wb_en};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6607_o = n6955_o[31:0];
+  assign n6608_o = n6955_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6609_o = n6955_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6610_o = n6955_o[68];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6611_o = n6955_o[69];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6612_o = n6955_o[70];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6613_o = n6955_o[71];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6614_o = n6955_o[72];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6615_o = n6955_o[76:73];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6616_o = n6955_o[77];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6617_o = n6955_o[78];
+  assign n6618_o = n6955_o[79];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n6619_o = {dbus_rsp_i_err, dbus_rsp_i_ack, dbus_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:42:10  */
+  assign mar = n6939_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:43:10  */
+  assign misaligned = n6941_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:44:10  */
+  assign arbiter_req = n6942_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:45:10  */
+  assign arbiter_err = n6943_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:46:10  */
+  assign amo_cmd = 4'b0000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:54:16  */
+  assign n6621_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:58:18  */
+  assign n6623_o = n6601_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:60:30  */
+  assign n6624_o = n6601_o[33:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:61:11  */
+  assign n6626_o = n6624_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:62:46  */
+  assign n6627_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:62:11  */
+  assign n6629_o = n6624_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:63:46  */
+  assign n6630_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:63:59  */
+  assign n6631_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:63:50  */
+  assign n6632_o = n6630_o | n6631_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6633_o = {n6629_o, n6626_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:60:9  */
+  always @*
+    case (n6633_o)
+      2'b10: n6635_o = n6627_o;
+      2'b01: n6635_o = 1'b0;
+      default: n6635_o = n6632_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:78:16  */
+  assign n6646_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:86:18  */
+  assign n6654_o = n6601_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:88:36  */
+  assign n6655_o = n6601_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:89:36  */
+  assign n6656_o = n6601_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:90:74  */
+  assign n6658_o = n6601_o[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:90:54  */
+  assign n6660_o = 1'b0 & n6658_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:30  */
+  assign n6661_o = n6601_o[33:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:41  */
+  assign n6662_o = wdata_i[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:63  */
+  assign n6663_o = wdata_i[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:54  */
+  assign n6664_o = {n6662_o, n6663_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:85  */
+  assign n6665_o = wdata_i[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:76  */
+  assign n6666_o = {n6664_o, n6665_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:107  */
+  assign n6667_o = wdata_i[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:95:98  */
+  assign n6668_o = {n6666_o, n6667_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:96:45  */
+  assign n6669_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:96:35  */
+  assign n6670_o = ~n6669_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:96:65  */
+  assign n6671_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:96:55  */
+  assign n6672_o = ~n6671_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:96:50  */
+  assign n6673_o = n6670_o & n6672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:97:45  */
+  assign n6674_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:97:35  */
+  assign n6675_o = ~n6674_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:97:65  */
+  assign n6676_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:97:50  */
+  assign n6677_o = n6675_o & n6676_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:98:45  */
+  assign n6678_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:98:65  */
+  assign n6679_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:98:55  */
+  assign n6680_o = ~n6679_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:98:50  */
+  assign n6681_o = n6678_o & n6680_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:99:45  */
+  assign n6682_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:99:65  */
+  assign n6683_o = addr_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:99:50  */
+  assign n6684_o = n6682_o & n6683_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:94:11  */
+  assign n6686_o = n6661_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:101:39  */
+  assign n6687_o = wdata_i[15:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:101:62  */
+  assign n6688_o = wdata_i[15:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:101:53  */
+  assign n6689_o = {n6687_o, n6688_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:38  */
+  assign n6690_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:50  */
+  assign n6691_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:42  */
+  assign n6692_o = {n6690_o, n6691_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:67  */
+  assign n6693_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:57  */
+  assign n6694_o = ~n6693_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:54  */
+  assign n6695_o = {n6692_o, n6694_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:85  */
+  assign n6696_o = addr_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:75  */
+  assign n6697_o = ~n6696_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:102:72  */
+  assign n6698_o = {n6695_o, n6697_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:100:11  */
+  assign n6700_o = n6661_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6702_o = {n6700_o, n6686_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:9  */
+  always @*
+    case (n6702_o)
+      2'b10: n6703_o = n6689_o;
+      2'b01: n6703_o = n6668_o;
+      default: n6703_o = wdata_i;
+    endcase
+  assign n6704_o = n6698_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6705_o = n6701_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:9  */
+  always @*
+    case (n6702_o)
+      2'b10: n6706_o = n6704_o;
+      2'b01: n6706_o = n6673_o;
+      default: n6706_o = n6705_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:73  */
+  assign n6707_o = n6698_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:109  */
+  assign n6708_o = n6701_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:9  */
+  always @*
+    case (n6702_o)
+      2'b10: n6709_o = n6707_o;
+      2'b01: n6709_o = n6677_o;
+      default: n6709_o = n6708_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:129  */
+  assign n6710_o = n6698_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:78  */
+  assign n6711_o = n6701_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:9  */
+  always @*
+    case (n6702_o)
+      2'b10: n6712_o = n6710_o;
+      2'b01: n6712_o = n6681_o;
+      default: n6712_o = n6711_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:104  */
+  assign n6713_o = n6698_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6714_o = n6701_o[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:93:9  */
+  always @*
+    case (n6702_o)
+      2'b10: n6715_o = n6713_o;
+      2'b01: n6715_o = n6684_o;
+      default: n6715_o = n6714_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6716_o = {n6715_o, n6712_o, n6709_o, n6706_o, n6703_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6717_o = {amo_cmd, n6660_o, n6656_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6730_o = {4'b0000, 32'b00000000000000000000000000000000};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6731_o = {4'b0000, 1'b0, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:112:30  */
+  assign n6737_o = n6601_o[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:113:30  */
+  assign n6738_o = n6601_o[55];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:114:30  */
+  assign n6739_o = n6601_o[57];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:142:16  */
+  assign n6744_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:147:30  */
+  assign n6746_o = n6601_o[33:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:149:21  */
+  assign n6747_o = mar[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:74  */
+  assign n6749_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:54  */
+  assign n6750_o = ~n6749_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:98  */
+  assign n6751_o = n6619_o[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:79  */
+  assign n6752_o = n6750_o & n6751_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6758_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6759_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6760_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6761_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6762_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6763_o = {n6752_o, n6752_o, n6752_o, n6752_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6764_o = {n6758_o, n6759_o, n6760_o, n6761_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6765_o = {n6762_o, n6763_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6766_o = {n6764_o, n6765_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:125  */
+  assign n6768_o = n6619_o[7:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:108  */
+  assign n6769_o = {n6766_o, n6768_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:150:15  */
+  assign n6771_o = n6747_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:74  */
+  assign n6773_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:54  */
+  assign n6774_o = ~n6773_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:98  */
+  assign n6775_o = n6619_o[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:79  */
+  assign n6776_o = n6774_o & n6775_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6782_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6783_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  assign n6784_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6785_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:57  */
+  assign n6786_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:73  */
+  assign n6787_o = {n6776_o, n6776_o, n6776_o, n6776_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:109  */
+  assign n6788_o = {n6782_o, n6783_o, n6784_o, n6785_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:114  */
+  assign n6789_o = {n6786_o, n6787_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:129  */
+  assign n6790_o = {n6788_o, n6789_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:125  */
+  assign n6792_o = n6619_o[15:8];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:108  */
+  assign n6793_o = {n6790_o, n6792_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:151:15  */
+  assign n6795_o = n6747_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:74  */
+  assign n6797_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:54  */
+  assign n6798_o = ~n6797_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:98  */
+  assign n6799_o = n6619_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:79  */
+  assign n6800_o = n6798_o & n6799_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6806_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6807_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6808_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6809_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6810_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6811_o = {n6800_o, n6800_o, n6800_o, n6800_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6812_o = {n6806_o, n6807_o, n6808_o, n6809_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6813_o = {n6810_o, n6811_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6814_o = {n6812_o, n6813_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:125  */
+  assign n6816_o = n6619_o[23:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:108  */
+  assign n6817_o = {n6814_o, n6816_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:152:15  */
+  assign n6819_o = n6747_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:74  */
+  assign n6821_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:54  */
+  assign n6822_o = ~n6821_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:98  */
+  assign n6823_o = n6619_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:79  */
+  assign n6824_o = n6822_o & n6823_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:129  */
+  assign n6830_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:78  */
+  assign n6831_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:83  */
+  assign n6832_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:104  */
+  assign n6833_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6834_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6835_o = {n6824_o, n6824_o, n6824_o, n6824_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6836_o = {n6830_o, n6831_o, n6832_o, n6833_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6837_o = {n6834_o, n6835_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6838_o = {n6836_o, n6837_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:125  */
+  assign n6840_o = n6619_o[31:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:153:108  */
+  assign n6841_o = {n6838_o, n6840_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6842_o = {n6819_o, n6795_o, n6771_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:149:13  */
+  always @*
+    case (n6842_o)
+      3'b100: n6843_o = n6817_o;
+      3'b010: n6843_o = n6793_o;
+      3'b001: n6843_o = n6769_o;
+      default: n6843_o = n6841_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:148:11  */
+  assign n6845_o = n6746_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:156:20  */
+  assign n6846_o = mar[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:156:24  */
+  assign n6847_o = ~n6846_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:59  */
+  assign n6849_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:39  */
+  assign n6850_o = ~n6849_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:83  */
+  assign n6851_o = n6619_o[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:64  */
+  assign n6852_o = n6850_o & n6851_o;
+  assign n6858_o = {n6852_o, n6852_o, n6852_o, n6852_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6859_o = {n6852_o, n6852_o, n6852_o, n6852_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n6860_o = {n6852_o, n6852_o, n6852_o, n6852_o};
+  assign n6861_o = {n6852_o, n6852_o, n6852_o, n6852_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6862_o = {n6858_o, n6859_o, n6860_o, n6861_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:110  */
+  assign n6864_o = n6619_o[15:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:157:93  */
+  assign n6865_o = {n6862_o, n6864_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:59  */
+  assign n6867_o = n6601_o[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:39  */
+  assign n6868_o = ~n6867_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:83  */
+  assign n6869_o = n6619_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:64  */
+  assign n6870_o = n6868_o & n6869_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6876_o = {n6870_o, n6870_o, n6870_o, n6870_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6877_o = {n6870_o, n6870_o, n6870_o, n6870_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6878_o = {n6870_o, n6870_o, n6870_o, n6870_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6879_o = {n6870_o, n6870_o, n6870_o, n6870_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6880_o = {n6876_o, n6877_o, n6878_o, n6879_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:110  */
+  assign n6882_o = n6619_o[31:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:159:93  */
+  assign n6883_o = {n6880_o, n6882_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:156:13  */
+  assign n6884_o = n6847_o ? n6865_o : n6883_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:155:11  */
+  assign n6886_o = n6746_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:162:35  */
+  assign n6887_o = n6619_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6888_o = {n6886_o, n6845_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:147:9  */
+  always @*
+    case (n6888_o)
+      2'b10: n6889_o = n6884_o;
+      2'b01: n6889_o = n6843_o;
+      default: n6889_o = n6887_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:146:7  */
+  assign n6891_o = arbiter_req ? n6889_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:173:16  */
+  assign n6898_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:177:33  */
+  assign n6900_o = n6619_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:177:37  */
+  assign n6901_o = n6900_o | pmp_fault_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:178:23  */
+  assign n6902_o = ~arbiter_req;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:179:31  */
+  assign n6903_o = n6601_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:180:25  */
+  assign n6904_o = n6619_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:180:47  */
+  assign n6905_o = n6601_o[56];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:180:36  */
+  assign n6906_o = n6904_o | n6905_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:180:7  */
+  assign n6908_o = n6906_o ? 1'b0 : arbiter_req;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:178:7  */
+  assign n6909_o = n6902_o ? n6903_o : n6908_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:187:28  */
+  assign n6917_o = n6619_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:187:13  */
+  assign n6918_o = ~n6917_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:190:43  */
+  assign n6919_o = n6601_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:190:32  */
+  assign n6920_o = ~n6919_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:190:27  */
+  assign n6921_o = arbiter_req & n6920_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:190:51  */
+  assign n6922_o = n6921_o & misaligned;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:191:43  */
+  assign n6923_o = n6601_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:191:32  */
+  assign n6924_o = ~n6923_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:191:27  */
+  assign n6925_o = arbiter_req & n6924_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:191:51  */
+  assign n6926_o = n6925_o & arbiter_err;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:192:43  */
+  assign n6927_o = n6601_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:192:27  */
+  assign n6928_o = arbiter_req & n6927_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:192:51  */
+  assign n6929_o = n6928_o & misaligned;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:193:43  */
+  assign n6930_o = n6601_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:193:27  */
+  assign n6931_o = arbiter_req & n6930_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:193:51  */
+  assign n6932_o = n6931_o & arbiter_err;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:196:28  */
+  assign n6933_o = n6601_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:196:41  */
+  assign n6934_o = ~misaligned;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:196:36  */
+  assign n6935_o = n6933_o & n6934_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:196:62  */
+  assign n6936_o = ~pmp_fault_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:196:57  */
+  assign n6937_o = n6935_o & n6936_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  assign n6938_o = n6623_o ? addr_i : mar;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  always @(posedge clk_i or posedge n6621_o)
+    if (n6621_o)
+      n6939_q <= 32'b00000000000000000000000000000000;
+    else
+      n6939_q <= n6938_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  assign n6940_o = n6623_o ? n6635_o : misaligned;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:57:5  */
+  always @(posedge clk_i or posedge n6621_o)
+    if (n6621_o)
+      n6941_q <= 1'b0;
+    else
+      n6941_q <= n6940_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:176:5  */
+  always @(posedge clk_i or posedge n6898_o)
+    if (n6898_o)
+      n6942_q <= 1'b0;
+    else
+      n6942_q <= n6909_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:176:5  */
+  always @(posedge clk_i or posedge n6898_o)
+    if (n6898_o)
+      n6943_q <= 1'b0;
+    else
+      n6943_q <= n6901_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:144:5  */
+  always @(posedge clk_i or posedge n6744_o)
+    if (n6744_o)
+      n6944_q <= 32'b00000000000000000000000000000000;
+    else
+      n6944_q <= n6891_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:142:5  */
+  assign n6945_o = {n6932_o, n6929_o, n6926_o, n6922_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6946_o = n6955_o[76:71];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6947_o = n6654_o ? n6717_o : n6946_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  always @(posedge clk_i or posedge n6646_o)
+    if (n6646_o)
+      n6948_q <= n6731_o;
+    else
+      n6948_q <= n6947_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6949_o = n6955_o[69];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6950_o = n6654_o ? n6655_o : n6949_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  always @(posedge clk_i or posedge n6646_o)
+    if (n6646_o)
+      n6951_q <= 1'b0;
+    else
+      n6951_q <= n6950_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6952_o = n6955_o[67:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  assign n6953_o = n6654_o ? n6716_o : n6952_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:85:5  */
+  always @(posedge clk_i or posedge n6646_o)
+    if (n6646_o)
+      n6954_q <= n6730_o;
+    else
+      n6954_q <= n6953_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_lsu.vhd:78:5  */
+  assign n6955_o = {n6739_o, n6738_o, n6737_o, n6948_q, 1'b0, n6951_q, n6937_o, n6954_q, mar};
+endmodule
+
+module neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2
+  (input  clk_i,
+   input  rstn_i,
+   input  ctrl_i_rf_wb_en,
+   input  [4:0] ctrl_i_rf_rs1,
+   input  [4:0] ctrl_i_rf_rs2,
+   input  [4:0] ctrl_i_rf_rd,
+   input  ctrl_i_rf_zero_we,
+   input  [2:0] ctrl_i_alu_op,
+   input  ctrl_i_alu_sub,
+   input  ctrl_i_alu_opa_mux,
+   input  ctrl_i_alu_opb_mux,
+   input  ctrl_i_alu_unsigned,
+   input  ctrl_i_alu_cp_alu,
+   input  ctrl_i_alu_cp_cfu,
+   input  ctrl_i_alu_cp_fpu,
+   input  ctrl_i_lsu_req,
+   input  ctrl_i_lsu_rw,
+   input  ctrl_i_lsu_mo_we,
+   input  ctrl_i_lsu_fence,
+   input  ctrl_i_lsu_priv,
+   input  [2:0] ctrl_i_ir_funct3,
+   input  [11:0] ctrl_i_ir_funct12,
+   input  [6:0] ctrl_i_ir_opcode,
+   input  ctrl_i_cpu_priv,
+   input  ctrl_i_cpu_sleep,
+   input  ctrl_i_cpu_trap,
+   input  ctrl_i_cpu_debug,
+   input  csr_we_i,
+   input  [11:0] csr_addr_i,
+   input  [31:0] csr_wdata_i,
+   input  [31:0] rs1_i,
+   input  [31:0] rs2_i,
+   input  [31:0] rs3_i,
+   input  [31:0] pc_i,
+   input  [31:0] imm_i,
+   output [31:0] csr_rdata_o,
+   output [1:0] cmp_o,
+   output [31:0] res_o,
+   output [31:0] add_o,
+   output cp_done_o);
+  wire [57:0] n6428_o;
+  wire [32:0] cmp_rs1;
+  wire [32:0] cmp_rs2;
+  wire [1:0] cmp;
+  wire [31:0] opa;
+  wire [31:0] opb;
+  wire [32:0] opa_x;
+  wire [32:0] opb_x;
+  wire [32:0] addsub_res;
+  wire [31:0] cp_res;
+  wire [223:0] cp_result;
+  wire [6:0] cp_valid;
+  wire [4:0] cp_shamt;
+  wire [31:0] csr_rdata_fpu;
+  wire [31:0] csr_rdata_cfu;
+  wire n6434_o;
+  wire n6435_o;
+  wire n6436_o;
+  wire n6437_o;
+  wire [32:0] n6438_o;
+  wire n6439_o;
+  wire n6440_o;
+  wire n6441_o;
+  wire n6442_o;
+  wire [32:0] n6443_o;
+  wire n6445_o;
+  wire n6446_o;
+  wire n6449_o;
+  wire n6450_o;
+  wire n6452_o;
+  wire [31:0] n6453_o;
+  wire n6454_o;
+  wire [31:0] n6455_o;
+  wire n6456_o;
+  wire n6457_o;
+  wire n6458_o;
+  wire n6459_o;
+  wire [32:0] n6460_o;
+  wire n6461_o;
+  wire n6462_o;
+  wire n6463_o;
+  wire n6464_o;
+  wire [32:0] n6465_o;
+  wire [32:0] n6466_o;
+  wire n6467_o;
+  wire [32:0] n6468_o;
+  wire [32:0] n6469_o;
+  wire [31:0] n6470_o;
+  wire [2:0] n6472_o;
+  wire n6474_o;
+  wire [31:0] n6475_o;
+  wire n6477_o;
+  wire n6479_o;
+  wire n6480_o;
+  wire n6482_o;
+  wire n6484_o;
+  wire [31:0] n6485_o;
+  wire n6487_o;
+  wire [31:0] n6488_o;
+  wire n6490_o;
+  wire [31:0] n6491_o;
+  wire n6493_o;
+  wire [7:0] n6494_o;
+  wire n6496_o;
+  wire n6497_o;
+  wire n6498_o;
+  wire n6499_o;
+  wire n6500_o;
+  wire n6501_o;
+  reg n6503_o;
+  wire [30:0] n6505_o;
+  wire [30:0] n6506_o;
+  wire [30:0] n6507_o;
+  wire [30:0] n6508_o;
+  wire [30:0] n6509_o;
+  wire [30:0] n6510_o;
+  reg [30:0] n6513_o;
+  wire n6517_o;
+  wire n6518_o;
+  wire n6519_o;
+  wire n6520_o;
+  wire n6521_o;
+  wire n6522_o;
+  wire n6523_o;
+  wire n6524_o;
+  wire n6525_o;
+  wire n6526_o;
+  wire n6527_o;
+  wire n6528_o;
+  wire n6529_o;
+  wire [31:0] n6530_o;
+  wire [31:0] n6531_o;
+  wire [31:0] n6532_o;
+  wire [31:0] n6533_o;
+  wire [31:0] n6534_o;
+  wire [31:0] n6535_o;
+  wire [31:0] n6536_o;
+  wire [31:0] n6537_o;
+  wire [31:0] n6538_o;
+  wire [31:0] n6539_o;
+  wire [31:0] n6540_o;
+  wire [31:0] n6541_o;
+  wire [31:0] n6542_o;
+  wire [31:0] n6543_o;
+  wire [4:0] n6545_o;
+  wire [31:0] neorv32_cpu_cp_shifter_inst_res_o;
+  wire neorv32_cpu_cp_shifter_inst_valid_o;
+  wire n6546_o;
+  wire [4:0] n6547_o;
+  wire [4:0] n6548_o;
+  wire [4:0] n6549_o;
+  wire n6550_o;
+  wire [2:0] n6551_o;
+  wire n6552_o;
+  wire n6553_o;
+  wire n6554_o;
+  wire n6555_o;
+  wire n6556_o;
+  wire n6557_o;
+  wire n6558_o;
+  wire n6559_o;
+  wire n6560_o;
+  wire n6561_o;
+  wire n6562_o;
+  wire n6563_o;
+  wire [2:0] n6564_o;
+  wire [11:0] n6565_o;
+  wire [6:0] n6566_o;
+  wire n6567_o;
+  wire n6568_o;
+  wire n6569_o;
+  wire n6570_o;
+  wire [1:0] n6593_o;
+  wire [223:0] n6594_o;
+  wire [6:0] n6595_o;
+  wire [31:0] n6600_o;
+  assign csr_rdata_o = n6543_o;
+  assign cmp_o = cmp;
+  assign res_o = n6600_o;
+  assign add_o = n6470_o;
+  assign cp_done_o = n6529_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:87:7  */
+  assign n6428_o = {ctrl_i_cpu_debug, ctrl_i_cpu_trap, ctrl_i_cpu_sleep, ctrl_i_cpu_priv, ctrl_i_ir_opcode, ctrl_i_ir_funct12, ctrl_i_ir_funct3, ctrl_i_lsu_priv, ctrl_i_lsu_fence, ctrl_i_lsu_mo_we, ctrl_i_lsu_rw, ctrl_i_lsu_req, ctrl_i_alu_cp_fpu, ctrl_i_alu_cp_cfu, ctrl_i_alu_cp_alu, ctrl_i_alu_unsigned, ctrl_i_alu_opb_mux, ctrl_i_alu_opa_mux, ctrl_i_alu_sub, ctrl_i_alu_op, ctrl_i_rf_zero_we, ctrl_i_rf_rd, ctrl_i_rf_rs2, ctrl_i_rf_rs1, ctrl_i_rf_wb_en};
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:69:10  */
+  assign cmp_rs1 = n6438_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:70:10  */
+  assign cmp_rs2 = n6443_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:71:10  */
+  assign cmp = n6593_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:74:10  */
+  assign opa = n6453_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:74:17  */
+  assign opb = n6455_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:75:10  */
+  assign opa_x = n6460_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:75:17  */
+  assign opb_x = n6465_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:78:10  */
+  assign addsub_res = n6468_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:79:10  */
+  assign cp_res = n6542_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:83:10  */
+  assign cp_result = n6594_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:84:10  */
+  assign cp_valid = n6595_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:85:10  */
+  assign cp_shamt = n6545_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:97:10  */
+  assign csr_rdata_fpu = 32'b00000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:97:25  */
+  assign csr_rdata_cfu = 32'b00000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:103:20  */
+  assign n6434_o = rs1_i[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:103:49  */
+  assign n6435_o = n6428_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:103:38  */
+  assign n6436_o = ~n6435_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:103:33  */
+  assign n6437_o = n6434_o & n6436_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:103:64  */
+  assign n6438_o = {n6437_o, rs1_i};
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:104:20  */
+  assign n6439_o = rs2_i[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:104:49  */
+  assign n6440_o = n6428_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:104:38  */
+  assign n6441_o = ~n6440_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:104:33  */
+  assign n6442_o = n6439_o & n6441_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:104:64  */
+  assign n6443_o = {n6442_o, rs2_i};
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:106:39  */
+  assign n6445_o = rs1_i == rs2_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:106:27  */
+  assign n6446_o = n6445_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:107:49  */
+  assign n6449_o = $signed(cmp_rs1) < $signed(cmp_rs2);
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:107:27  */
+  assign n6450_o = n6449_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:113:29  */
+  assign n6452_o = n6428_o[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:113:16  */
+  assign n6453_o = n6452_o ? pc_i : rs1_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:114:29  */
+  assign n6454_o = n6428_o[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:114:16  */
+  assign n6455_o = n6454_o ? imm_i : rs2_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:119:16  */
+  assign n6456_o = opa[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:119:43  */
+  assign n6457_o = n6428_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:119:32  */
+  assign n6458_o = ~n6457_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:119:27  */
+  assign n6459_o = n6456_o & n6458_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:119:58  */
+  assign n6460_o = {n6459_o, opa};
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:120:16  */
+  assign n6461_o = opb[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:120:43  */
+  assign n6462_o = n6428_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:120:32  */
+  assign n6463_o = ~n6462_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:120:27  */
+  assign n6464_o = n6461_o & n6463_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:120:58  */
+  assign n6465_o = {n6464_o, opb};
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:122:51  */
+  assign n6466_o = opa_x - opb_x;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:122:83  */
+  assign n6467_o = n6428_o[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:122:70  */
+  assign n6468_o = n6467_o ? n6466_o : n6469_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:123:51  */
+  assign n6469_o = opa_x + opb_x;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:125:22  */
+  assign n6470_o = addsub_res[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:133:17  */
+  assign n6472_o = n6428_o[19:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:134:7  */
+  assign n6474_o = n6472_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:135:48  */
+  assign n6475_o = addsub_res[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:135:7  */
+  assign n6477_o = n6472_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:136:7  */
+  assign n6479_o = n6472_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:137:51  */
+  assign n6480_o = addsub_res[32];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:137:7  */
+  assign n6482_o = n6472_o == 3'b011;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:138:7  */
+  assign n6484_o = n6472_o == 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:139:42  */
+  assign n6485_o = opb ^ rs1_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:139:7  */
+  assign n6487_o = n6472_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:140:42  */
+  assign n6488_o = opb | rs1_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:140:7  */
+  assign n6490_o = n6472_o == 3'b110;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:141:42  */
+  assign n6491_o = opb & rs1_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:141:7  */
+  assign n6493_o = n6472_o == 3'b111;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6494_o = {n6493_o, n6490_o, n6487_o, n6484_o, n6482_o, n6479_o, n6477_o, n6474_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6496_o = n6475_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6497_o = cp_res[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6498_o = opb[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6499_o = n6485_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6500_o = n6488_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6501_o = n6491_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:133:5  */
+  always @*
+    case (n6494_o)
+      8'b10000000: n6503_o = n6501_o;
+      8'b01000000: n6503_o = n6500_o;
+      8'b00100000: n6503_o = n6499_o;
+      8'b00010000: n6503_o = n6498_o;
+      8'b00001000: n6503_o = n6480_o;
+      8'b00000100: n6503_o = n6497_o;
+      8'b00000010: n6503_o = n6496_o;
+      8'b00000001: n6503_o = 1'b0;
+      default: n6503_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6505_o = n6475_o[31:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6506_o = cp_res[31:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6507_o = opb[31:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6508_o = n6485_o[31:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6509_o = n6488_o[31:1];
+  assign n6510_o = n6491_o[31:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:133:5  */
+  always @*
+    case (n6494_o)
+      8'b10000000: n6513_o = n6510_o;
+      8'b01000000: n6513_o = n6509_o;
+      8'b00100000: n6513_o = n6508_o;
+      8'b00010000: n6513_o = n6507_o;
+      8'b00001000: n6513_o = 31'b0000000000000000000000000000000;
+      8'b00000100: n6513_o = n6506_o;
+      8'b00000010: n6513_o = n6505_o;
+      8'b00000001: n6513_o = 31'b0000000000000000000000000000000;
+      default: n6513_o = 31'b0000000000000000000000000000000;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:24  */
+  assign n6517_o = cp_valid[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:39  */
+  assign n6518_o = cp_valid[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:28  */
+  assign n6519_o = n6517_o | n6518_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:54  */
+  assign n6520_o = cp_valid[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:43  */
+  assign n6521_o = n6519_o | n6520_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:69  */
+  assign n6522_o = cp_valid[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:58  */
+  assign n6523_o = n6521_o | n6522_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:84  */
+  assign n6524_o = cp_valid[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:73  */
+  assign n6525_o = n6523_o | n6524_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:99  */
+  assign n6526_o = cp_valid[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:88  */
+  assign n6527_o = n6525_o | n6526_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:114  */
+  assign n6528_o = cp_valid[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:153:103  */
+  assign n6529_o = n6527_o | n6528_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:22  */
+  assign n6530_o = cp_result[223:192];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:38  */
+  assign n6531_o = cp_result[191:160];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:26  */
+  assign n6532_o = n6530_o | n6531_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:54  */
+  assign n6533_o = cp_result[159:128];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:42  */
+  assign n6534_o = n6532_o | n6533_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:70  */
+  assign n6535_o = cp_result[127:96];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:58  */
+  assign n6536_o = n6534_o | n6535_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:86  */
+  assign n6537_o = cp_result[95:64];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:74  */
+  assign n6538_o = n6536_o | n6537_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:102  */
+  assign n6539_o = cp_result[63:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:90  */
+  assign n6540_o = n6538_o | n6539_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:118  */
+  assign n6541_o = cp_result[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:157:106  */
+  assign n6542_o = n6540_o | n6541_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:161:32  */
+  assign n6543_o = csr_rdata_fpu | csr_rdata_cfu;
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:164:18  */
+  assign n6545_o = opb[4:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_alu.vhd:169:3  */
+  neorv32_cpu_cp_shifter_bf8b4530d8d246dd74ac53a13471bba17941dff7 neorv32_cpu_cp_shifter_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_i),
+    .ctrl_i_rf_wb_en(n6546_o),
+    .ctrl_i_rf_rs1(n6547_o),
+    .ctrl_i_rf_rs2(n6548_o),
+    .ctrl_i_rf_rd(n6549_o),
+    .ctrl_i_rf_zero_we(n6550_o),
+    .ctrl_i_alu_op(n6551_o),
+    .ctrl_i_alu_sub(n6552_o),
+    .ctrl_i_alu_opa_mux(n6553_o),
+    .ctrl_i_alu_opb_mux(n6554_o),
+    .ctrl_i_alu_unsigned(n6555_o),
+    .ctrl_i_alu_cp_alu(n6556_o),
+    .ctrl_i_alu_cp_cfu(n6557_o),
+    .ctrl_i_alu_cp_fpu(n6558_o),
+    .ctrl_i_lsu_req(n6559_o),
+    .ctrl_i_lsu_rw(n6560_o),
+    .ctrl_i_lsu_mo_we(n6561_o),
+    .ctrl_i_lsu_fence(n6562_o),
+    .ctrl_i_lsu_priv(n6563_o),
+    .ctrl_i_ir_funct3(n6564_o),
+    .ctrl_i_ir_funct12(n6565_o),
+    .ctrl_i_ir_opcode(n6566_o),
+    .ctrl_i_cpu_priv(n6567_o),
+    .ctrl_i_cpu_sleep(n6568_o),
+    .ctrl_i_cpu_trap(n6569_o),
+    .ctrl_i_cpu_debug(n6570_o),
+    .rs1_i(rs1_i),
+    .shamt_i(cp_shamt),
+    .res_o(neorv32_cpu_cp_shifter_inst_res_o),
+    .valid_o(neorv32_cpu_cp_shifter_inst_valid_o));
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6546_o = n6428_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6547_o = n6428_o[5:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6548_o = n6428_o[10:6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6549_o = n6428_o[15:11];
+  assign n6550_o = n6428_o[16];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6551_o = n6428_o[19:17];
+  assign n6552_o = n6428_o[20];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6553_o = n6428_o[21];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n6554_o = n6428_o[22];
+  assign n6555_o = n6428_o[23];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6556_o = n6428_o[24];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6557_o = n6428_o[25];
+  assign n6558_o = n6428_o[26];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n6559_o = n6428_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:57  */
+  assign n6560_o = n6428_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:73  */
+  assign n6561_o = n6428_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:109  */
+  assign n6562_o = n6428_o[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:114  */
+  assign n6563_o = n6428_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:129  */
+  assign n6564_o = n6428_o[34:32];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:78  */
+  assign n6565_o = n6428_o[46:35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:83  */
+  assign n6566_o = n6428_o[53:47];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:104  */
+  assign n6567_o = n6428_o[54];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6568_o = n6428_o[55];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6569_o = n6428_o[56];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n6570_o = n6428_o[57];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n6593_o = {n6450_o, n6446_o};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n6594_o = {neorv32_cpu_cp_shifter_inst_res_o, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000};
+  assign n6595_o = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, neorv32_cpu_cp_shifter_inst_valid_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2067:57  */
+  assign n6600_o = {n6513_o, n6503_o};
+endmodule
+
+module neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d
+  (input  clk_i,
+   input  rstn_i,
+   input  ctrl_i_rf_wb_en,
+   input  [4:0] ctrl_i_rf_rs1,
+   input  [4:0] ctrl_i_rf_rs2,
+   input  [4:0] ctrl_i_rf_rd,
+   input  ctrl_i_rf_zero_we,
+   input  [2:0] ctrl_i_alu_op,
+   input  ctrl_i_alu_sub,
+   input  ctrl_i_alu_opa_mux,
+   input  ctrl_i_alu_opb_mux,
+   input  ctrl_i_alu_unsigned,
+   input  ctrl_i_alu_cp_alu,
+   input  ctrl_i_alu_cp_cfu,
+   input  ctrl_i_alu_cp_fpu,
+   input  ctrl_i_lsu_req,
+   input  ctrl_i_lsu_rw,
+   input  ctrl_i_lsu_mo_we,
+   input  ctrl_i_lsu_fence,
+   input  ctrl_i_lsu_priv,
+   input  [2:0] ctrl_i_ir_funct3,
+   input  [11:0] ctrl_i_ir_funct12,
+   input  [6:0] ctrl_i_ir_opcode,
+   input  ctrl_i_cpu_priv,
+   input  ctrl_i_cpu_sleep,
+   input  ctrl_i_cpu_trap,
+   input  ctrl_i_cpu_debug,
+   input  [31:0] rd_i,
+   output [31:0] rs1_o,
+   output [31:0] rs2_o,
+   output [31:0] rs3_o);
+  wire [57:0] n6378_o;
+  wire rf_we;
+  wire rd_zero;
+  wire [4:0] opa_addr;
+  wire [4:0] n6383_o;
+  wire n6385_o;
+  wire n6386_o;
+  wire n6388_o;
+  wire n6389_o;
+  wire n6390_o;
+  wire n6391_o;
+  wire n6392_o;
+  wire n6394_o;
+  wire [4:0] n6395_o;
+  wire [4:0] n6396_o;
+  wire n6397_o;
+  wire [4:0] n6398_o;
+  wire [4:0] n6399_o;
+  wire [4:0] n6409_o;
+  localparam [31:0] n6417_o = 32'b00000000000000000000000000000000;
+  reg [31:0] n6424_data; // mem_rd
+  reg [31:0] n6426_data; // mem_rd
+  assign rs1_o = n6426_data;
+  assign rs2_o = n6424_data;
+  assign rs3_o = n6417_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:459:18  */
+  assign n6378_o = {ctrl_i_cpu_debug, ctrl_i_cpu_trap, ctrl_i_cpu_sleep, ctrl_i_cpu_priv, ctrl_i_ir_opcode, ctrl_i_ir_funct12, ctrl_i_ir_funct3, ctrl_i_lsu_priv, ctrl_i_lsu_fence, ctrl_i_lsu_mo_we, ctrl_i_lsu_rw, ctrl_i_lsu_req, ctrl_i_alu_cp_fpu, ctrl_i_alu_cp_cfu, ctrl_i_alu_cp_alu, ctrl_i_alu_unsigned, ctrl_i_alu_opb_mux, ctrl_i_alu_opa_mux, ctrl_i_alu_sub, ctrl_i_alu_op, ctrl_i_rf_zero_we, ctrl_i_rf_rd, ctrl_i_rf_rs2, ctrl_i_rf_rs1, ctrl_i_rf_wb_en};
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:62:10  */
+  assign rf_we = n6392_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:63:10  */
+  assign rd_zero = n6386_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:64:10  */
+  assign opa_addr = n6395_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:79:34  */
+  assign n6383_o = n6378_o[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:79:40  */
+  assign n6385_o = n6383_o == 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:79:21  */
+  assign n6386_o = n6385_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:80:25  */
+  assign n6388_o = n6378_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:80:39  */
+  assign n6389_o = ~rd_zero;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:80:34  */
+  assign n6390_o = n6388_o & n6389_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:80:63  */
+  assign n6391_o = n6378_o[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:80:53  */
+  assign n6392_o = n6390_o | n6391_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:81:38  */
+  assign n6394_o = n6378_o[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:81:25  */
+  assign n6395_o = n6394_o ? 5'b00000 : n6398_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:82:24  */
+  assign n6396_o = n6378_o[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:82:43  */
+  assign n6397_o = n6378_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:81:56  */
+  assign n6398_o = n6397_o ? n6396_o : n6399_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:83:24  */
+  assign n6399_o = n6378_o[5:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:92:60  */
+  assign n6409_o = n6378_o[10:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:48:5  */
+  reg [31:0] reg_file[31:0] ; // memory
+  always @(posedge clk_i)
+    if (1'b1)
+      n6424_data <= reg_file[n6409_o];
+  always @(posedge clk_i)
+    if (1'b1)
+      n6426_data <= reg_file[opa_addr];
+  always @(posedge clk_i)
+    if (rf_we)
+      reg_file[opa_addr] <= rd_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:47:5  */
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:92:26  */
+  /* ../neorv32/rtl/core/neorv32_cpu_regfile.vhd:89:20  */
+endmodule
+
+module neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0
+  (input  clk_i,
+   input  clk_aux_i,
+   input  rstn_i,
+   input  [31:0] ibus_rsp_i_data,
+   input  ibus_rsp_i_ack,
+   input  ibus_rsp_i_err,
+   input  pmp_fault_i,
+   input  alu_cp_done_i,
+   input  [1:0] alu_cmp_i,
+   input  [31:0] alu_add_i,
+   input  [31:0] rf_rs1_i,
+   input  [31:0] xcsr_rdata_i,
+   input  irq_dbg_i,
+   input  [2:0] irq_machine_i,
+   input  [15:0] irq_fast_i,
+   input  lsu_wait_i,
+   input  [31:0] lsu_mar_i,
+   input  [3:0] lsu_err_i,
+   output [31:0] fpmi_signals_fpmi_fetchedpc,
+   output [1:0] fpmi_signals_fetchstate,
+   output [31:0] fpmi_signals_fpmi_executedinstruction,
+   output [31:0] fpmi_signals_fpmi_executedpc,
+   output [3:0] fpmi_signals_executestate,
+   output [3:0] fpmi_signals_executestate_next,
+   output fpmi_signals_fpmi_exception,
+   output [6:0] fpmi_signals_fpmi_exception_cause,
+   output [31:0] fpmi_signals_fpmi_mtvec,
+   output fpmi_signals_fpmi_trap,
+   output ctrl_o_rf_wb_en,
+   output [4:0] ctrl_o_rf_rs1,
+   output [4:0] ctrl_o_rf_rs2,
+   output [4:0] ctrl_o_rf_rd,
+   output ctrl_o_rf_zero_we,
+   output [2:0] ctrl_o_alu_op,
+   output ctrl_o_alu_sub,
+   output ctrl_o_alu_opa_mux,
+   output ctrl_o_alu_opb_mux,
+   output ctrl_o_alu_unsigned,
+   output ctrl_o_alu_cp_alu,
+   output ctrl_o_alu_cp_cfu,
+   output ctrl_o_alu_cp_fpu,
+   output ctrl_o_lsu_req,
+   output ctrl_o_lsu_rw,
+   output ctrl_o_lsu_mo_we,
+   output ctrl_o_lsu_fence,
+   output ctrl_o_lsu_priv,
+   output [2:0] ctrl_o_ir_funct3,
+   output [11:0] ctrl_o_ir_funct12,
+   output [6:0] ctrl_o_ir_opcode,
+   output ctrl_o_cpu_priv,
+   output ctrl_o_cpu_sleep,
+   output ctrl_o_cpu_trap,
+   output ctrl_o_cpu_debug,
+   output [31:0] ibus_req_o_addr,
+   output [31:0] ibus_req_o_data,
+   output [3:0] ibus_req_o_ben,
+   output ibus_req_o_stb,
+   output ibus_req_o_rw,
+   output ibus_req_o_src,
+   output ibus_req_o_priv,
+   output ibus_req_o_amo,
+   output [3:0] ibus_req_o_amoop,
+   output ibus_req_o_fence,
+   output ibus_req_o_sleep,
+   output ibus_req_o_debug,
+   output [31:0] alu_imm_o,
+   output [31:0] pc_curr_o,
+   output [31:0] pc_next_o,
+   output [31:0] pc_ret_o,
+   output [31:0] csr_rdata_o,
+   output xcsr_we_o,
+   output xcsr_re_o,
+   output [11:0] xcsr_addr_o,
+   output [31:0] xcsr_wdata_o);
+  wire [31:0] n2403_o;
+  wire [1:0] n2404_o;
+  wire [31:0] n2405_o;
+  wire [31:0] n2406_o;
+  wire [3:0] n2407_o;
+  wire [3:0] n2408_o;
+  wire n2409_o;
+  wire [6:0] n2410_o;
+  wire [31:0] n2411_o;
+  wire n2412_o;
+  wire n2414_o;
+  wire [4:0] n2415_o;
+  wire [4:0] n2416_o;
+  wire [4:0] n2417_o;
+  wire n2418_o;
+  wire [2:0] n2419_o;
+  wire n2420_o;
+  wire n2421_o;
+  wire n2422_o;
+  wire n2423_o;
+  wire n2424_o;
+  wire n2425_o;
+  wire n2426_o;
+  wire n2427_o;
+  wire n2428_o;
+  wire n2429_o;
+  wire n2430_o;
+  wire n2431_o;
+  wire [2:0] n2432_o;
+  wire [11:0] n2433_o;
+  wire [6:0] n2434_o;
+  wire n2435_o;
+  wire n2436_o;
+  wire n2437_o;
+  wire n2438_o;
+  wire [31:0] n2440_o;
+  wire [31:0] n2441_o;
+  wire [3:0] n2442_o;
+  wire n2443_o;
+  wire n2444_o;
+  wire n2445_o;
+  wire n2446_o;
+  wire n2447_o;
+  wire [3:0] n2448_o;
+  wire n2449_o;
+  wire n2450_o;
+  wire n2451_o;
+  wire [33:0] n2452_o;
+  wire [37:0] fetch_engine;
+  wire [75:0] ipb;
+  wire [87:0] issue_engine;
+  wire [132:0] exe_engine;
+  wire [132:0] exe_engine_nxt;
+  wire branch_taken;
+  wire [6:0] opcode;
+  wire [9:0] monitor_cnt;
+  wire monitor_exc;
+  wire sleep_mode;
+  wire [106:0] trap_ctrl;
+  wire [57:0] ctrl;
+  wire [57:0] ctrl_nxt;
+  wire [489:0] csr;
+  wire [4:0] debug_ctrl;
+  wire illegal_cmd;
+  wire [2:0] csr_valid;
+  wire hw_trigger_fired;
+  wire [31:0] n2463_o;
+  wire [31:0] n2464_o;
+  wire [3:0] n2465_o;
+  wire n2468_o;
+  wire n2471_o;
+  wire n2474_o;
+  wire n2477_o;
+  wire n2480_o;
+  wire n2483_o;
+  wire n2486_o;
+  wire n2489_o;
+  wire n2492_o;
+  wire n2495_o;
+  wire n2498_o;
+  wire n2501_o;
+  wire [11:0] n2502_o;
+  reg [3:0] n2504_o;
+  wire [3:0] n2505_o;
+  wire n2508_o;
+  wire n2511_o;
+  wire n2514_o;
+  wire n2517_o;
+  wire n2520_o;
+  wire n2523_o;
+  wire n2526_o;
+  wire n2529_o;
+  wire n2532_o;
+  wire n2535_o;
+  wire n2538_o;
+  wire n2541_o;
+  wire [11:0] n2542_o;
+  reg [3:0] n2544_o;
+  wire [31:0] n2545_o;
+  wire [1:0] n2546_o;
+  wire n2549_o;
+  wire n2552_o;
+  wire n2555_o;
+  wire [2:0] n2556_o;
+  reg [1:0] n2558_o;
+  wire n2559_o;
+  wire n2560_o;
+  wire [6:0] n2561_o;
+  wire [31:0] n2562_o;
+  wire n2565_o;
+  wire [1:0] n2571_o;
+  wire n2572_o;
+  wire n2573_o;
+  wire n2574_o;
+  wire [1:0] n2575_o;
+  wire n2577_o;
+  wire n2579_o;
+  wire n2580_o;
+  wire n2581_o;
+  wire [1:0] n2583_o;
+  wire [1:0] n2584_o;
+  wire [1:0] n2585_o;
+  wire n2587_o;
+  wire n2588_o;
+  wire n2589_o;
+  wire n2590_o;
+  wire n2591_o;
+  wire [31:0] n2592_o;
+  wire [31:0] n2594_o;
+  wire [29:0] n2596_o;
+  wire n2597_o;
+  wire n2598_o;
+  wire n2599_o;
+  wire n2600_o;
+  wire [1:0] n2603_o;
+  wire [31:0] n2604_o;
+  wire [1:0] n2605_o;
+  wire [1:0] n2606_o;
+  wire [31:0] n2607_o;
+  wire [31:0] n2608_o;
+  wire n2610_o;
+  wire [30:0] n2612_o;
+  wire [31:0] n2614_o;
+  wire n2615_o;
+  wire [1:0] n2617_o;
+  reg [1:0] n2618_o;
+  reg n2619_o;
+  wire [31:0] n2620_o;
+  reg [31:0] n2621_o;
+  wire n2622_o;
+  reg n2623_o;
+  wire [34:0] n2624_o;
+  wire [34:0] n2629_o;
+  wire [29:0] n2633_o;
+  wire [31:0] n2635_o;
+  wire [1:0] n2637_o;
+  wire n2639_o;
+  wire [1:0] n2640_o;
+  wire n2642_o;
+  wire n2643_o;
+  wire n2644_o;
+  wire n2646_o;
+  wire n2647_o;
+  wire n2648_o;
+  wire n2649_o;
+  wire [15:0] n2650_o;
+  wire [16:0] n2651_o;
+  wire n2652_o;
+  wire [15:0] n2653_o;
+  wire [16:0] n2654_o;
+  wire [1:0] n2656_o;
+  wire n2658_o;
+  wire n2659_o;
+  wire n2660_o;
+  wire n2664_o;
+  wire n2665_o;
+  wire [1:0] n2668_o;
+  wire n2670_o;
+  wire n2671_o;
+  wire n2672_o;
+  wire n2673_o;
+  wire n2675_o;
+  wire n2682_o;
+  wire n2683_o;
+  wire prefetch_buffer_n1_prefetch_buffer_inst_half_o;
+  wire prefetch_buffer_n1_prefetch_buffer_inst_free_o;
+  wire [16:0] prefetch_buffer_n1_prefetch_buffer_inst_rdata_o;
+  wire prefetch_buffer_n1_prefetch_buffer_inst_avail_o;
+  wire n2684_o;
+  wire [16:0] n2685_o;
+  wire n2686_o;
+  wire n2688_o;
+  wire prefetch_buffer_n2_prefetch_buffer_inst_half_o;
+  wire prefetch_buffer_n2_prefetch_buffer_inst_free_o;
+  wire [16:0] prefetch_buffer_n2_prefetch_buffer_inst_rdata_o;
+  wire prefetch_buffer_n2_prefetch_buffer_inst_avail_o;
+  wire n2691_o;
+  wire [16:0] n2692_o;
+  wire n2693_o;
+  wire n2695_o;
+  wire n2703_o;
+  wire n2704_o;
+  wire [1:0] n2705_o;
+  wire n2706_o;
+  wire [1:0] n2708_o;
+  wire [15:0] n2709_o;
+  wire [15:0] n2710_o;
+  wire [31:0] n2711_o;
+  wire [33:0] n2712_o;
+  wire n2713_o;
+  wire n2714_o;
+  wire n2715_o;
+  wire n2716_o;
+  wire n2717_o;
+  wire n2718_o;
+  wire n2720_o;
+  wire [3:0] n2722_o;
+  wire n2724_o;
+  localparam [31:0] n2726_o = 32'b00000000000000000000000000000000;
+  wire [27:0] n2727_o;
+  wire n2729_o;
+  wire [3:0] n2735_o;
+  wire [3:0] n2736_o;
+  wire [3:0] n2737_o;
+  wire [3:0] n2738_o;
+  wire [3:0] n2739_o;
+  wire [15:0] n2740_o;
+  wire [4:0] n2741_o;
+  wire [20:0] n2742_o;
+  wire [5:0] n2744_o;
+  wire [26:0] n2745_o;
+  wire [4:0] n2746_o;
+  wire [31:0] n2747_o;
+  wire n2749_o;
+  wire n2751_o;
+  wire [3:0] n2757_o;
+  wire [3:0] n2758_o;
+  wire [3:0] n2759_o;
+  wire [3:0] n2760_o;
+  wire [3:0] n2761_o;
+  wire [15:0] n2762_o;
+  wire [19:0] n2763_o;
+  wire n2765_o;
+  wire [20:0] n2766_o;
+  wire [5:0] n2767_o;
+  wire [26:0] n2768_o;
+  wire [3:0] n2769_o;
+  wire [30:0] n2770_o;
+  wire [31:0] n2772_o;
+  wire n2774_o;
+  wire [19:0] n2775_o;
+  wire [31:0] n2777_o;
+  wire n2779_o;
+  wire n2781_o;
+  wire n2782_o;
+  wire n2784_o;
+  wire [3:0] n2790_o;
+  wire [3:0] n2791_o;
+  wire [3:0] n2792_o;
+  wire [11:0] n2793_o;
+  wire [7:0] n2795_o;
+  wire [19:0] n2796_o;
+  wire n2797_o;
+  wire [20:0] n2798_o;
+  wire [9:0] n2799_o;
+  wire [30:0] n2800_o;
+  wire [31:0] n2802_o;
+  wire n2804_o;
+  wire n2806_o;
+  wire n2808_o;
+  wire [3:0] n2814_o;
+  wire [3:0] n2815_o;
+  wire [3:0] n2816_o;
+  wire [3:0] n2817_o;
+  wire [3:0] n2818_o;
+  wire [15:0] n2819_o;
+  wire [4:0] n2820_o;
+  wire [20:0] n2821_o;
+  wire [9:0] n2823_o;
+  wire [30:0] n2824_o;
+  wire n2825_o;
+  wire [31:0] n2826_o;
+  wire [4:0] n2827_o;
+  reg [31:0] n2829_o;
+  wire [31:0] n2830_o;
+  wire [31:0] n2831_o;
+  wire n2837_o;
+  wire n2838_o;
+  wire n2839_o;
+  wire n2840_o;
+  wire n2841_o;
+  wire n2842_o;
+  wire n2843_o;
+  wire n2844_o;
+  wire n2845_o;
+  wire n2846_o;
+  wire n2847_o;
+  wire n2849_o;
+  wire n2852_o;
+  wire [132:0] n2862_o;
+  wire [30:0] n2867_o;
+  wire [31:0] n2869_o;
+  wire [30:0] n2870_o;
+  wire [31:0] n2872_o;
+  wire [30:0] n2873_o;
+  wire [31:0] n2875_o;
+  wire [4:0] n2876_o;
+  wire [6:0] n2878_o;
+  wire [2:0] n2882_o;
+  wire [6:0] n2883_o;
+  wire [3:0] n2884_o;
+  wire [31:0] n2885_o;
+  wire n2886_o;
+  wire [31:0] n2887_o;
+  wire [31:0] n2888_o;
+  wire n2900_o;
+  wire n2901_o;
+  wire n2902_o;
+  wire n2903_o;
+  localparam [57:0] n2904_o = 58'b0000000000000000000000000000000000000000000000000000000000;
+  wire n2909_o;
+  wire n2911_o;
+  wire n2912_o;
+  wire n2914_o;
+  wire n2915_o;
+  reg n2917_o;
+  wire n2922_o;
+  wire n2924_o;
+  wire n2925_o;
+  wire n2927_o;
+  wire n2928_o;
+  wire n2930_o;
+  wire n2931_o;
+  wire n2933_o;
+  wire n2934_o;
+  wire n2936_o;
+  wire n2937_o;
+  wire n2939_o;
+  wire n2940_o;
+  wire n2942_o;
+  wire n2943_o;
+  wire n2945_o;
+  wire n2946_o;
+  reg n2948_o;
+  wire n2949_o;
+  wire [3:0] n2952_o;
+  wire n2955_o;
+  wire n2956_o;
+  wire n2957_o;
+  wire n2959_o;
+  wire n2960_o;
+  wire n2961_o;
+  wire n2963_o;
+  wire n2964_o;
+  wire [31:0] n2965_o;
+  wire [30:0] n2966_o;
+  wire [31:0] n2968_o;
+  wire n2970_o;
+  wire [68:0] n2971_o;
+  wire [68:0] n2972_o;
+  wire [68:0] n2973_o;
+  wire n2974_o;
+  wire n2975_o;
+  wire [3:0] n2976_o;
+  wire [3:0] n2977_o;
+  wire [64:0] n2978_o;
+  wire [64:0] n2979_o;
+  wire [64:0] n2980_o;
+  wire n2981_o;
+  wire n2983_o;
+  wire n2986_o;
+  wire n2987_o;
+  wire n2988_o;
+  wire [24:0] n2989_o;
+  wire [4:0] n2990_o;
+  wire [29:0] n2991_o;
+  wire [31:0] n2993_o;
+  wire [29:0] n2994_o;
+  wire [31:0] n2996_o;
+  wire [31:0] n2997_o;
+  wire n2998_o;
+  wire [3:0] n3001_o;
+  wire n3002_o;
+  wire n3004_o;
+  wire [30:0] n3006_o;
+  wire [31:0] n3008_o;
+  wire n3012_o;
+  wire n3018_o;
+  wire [30:0] n3019_o;
+  wire [31:0] n3021_o;
+  wire n3024_o;
+  wire n3027_o;
+  wire n3029_o;
+  wire n3032_o;
+  wire n3035_o;
+  wire n3038_o;
+  wire [5:0] n3040_o;
+  reg [2:0] n3041_o;
+  wire [1:0] n3042_o;
+  wire n3044_o;
+  wire n3046_o;
+  wire n3047_o;
+  wire n3048_o;
+  wire n3049_o;
+  wire n3050_o;
+  wire n3051_o;
+  wire n3053_o;
+  wire n3054_o;
+  wire n3055_o;
+  wire n3056_o;
+  wire n3058_o;
+  wire n3059_o;
+  wire n3061_o;
+  wire n3062_o;
+  wire n3063_o;
+  wire n3065_o;
+  wire n3067_o;
+  wire n3068_o;
+  wire n3070_o;
+  wire n3072_o;
+  wire n3073_o;
+  wire n3074_o;
+  wire n3076_o;
+  wire n3078_o;
+  wire n3079_o;
+  wire n3080_o;
+  wire n3082_o;
+  wire n3084_o;
+  wire n3085_o;
+  wire n3086_o;
+  wire n3088_o;
+  wire n3090_o;
+  wire n3091_o;
+  wire n3092_o;
+  wire n3094_o;
+  wire n3096_o;
+  wire n3097_o;
+  wire n3098_o;
+  wire n3100_o;
+  wire n3102_o;
+  wire n3103_o;
+  wire n3104_o;
+  wire n3105_o;
+  wire n3106_o;
+  wire [3:0] n3111_o;
+  wire n3112_o;
+  wire n3113_o;
+  wire n3114_o;
+  wire n3115_o;
+  wire n3117_o;
+  wire n3119_o;
+  wire n3120_o;
+  wire n3125_o;
+  wire n3129_o;
+  wire n3132_o;
+  wire n3134_o;
+  wire n3135_o;
+  wire n3137_o;
+  wire n3138_o;
+  wire n3141_o;
+  wire n3143_o;
+  wire n3144_o;
+  wire n3146_o;
+  wire n3147_o;
+  wire n3151_o;
+  wire n3155_o;
+  wire n3159_o;
+  wire n3161_o;
+  wire n3162_o;
+  wire [7:0] n3164_o;
+  reg [3:0] n3165_o;
+  wire n3166_o;
+  reg n3167_o;
+  wire [2:0] n3168_o;
+  reg [2:0] n3169_o;
+  wire n3170_o;
+  reg n3171_o;
+  wire n3172_o;
+  reg n3173_o;
+  wire n3174_o;
+  reg n3175_o;
+  wire n3176_o;
+  reg n3177_o;
+  wire n3178_o;
+  reg n3179_o;
+  wire n3181_o;
+  wire n3183_o;
+  wire n3184_o;
+  wire [3:0] n3187_o;
+  wire n3188_o;
+  wire n3189_o;
+  wire n3191_o;
+  wire [30:0] n3192_o;
+  wire [31:0] n3194_o;
+  wire n3195_o;
+  wire n3196_o;
+  wire n3197_o;
+  wire n3198_o;
+  wire n3199_o;
+  wire n3202_o;
+  wire [30:0] n3204_o;
+  wire [31:0] n3206_o;
+  wire n3209_o;
+  wire [3:0] n3210_o;
+  wire [31:0] n3211_o;
+  wire n3212_o;
+  wire n3214_o;
+  wire n3217_o;
+  wire n3218_o;
+  wire n3219_o;
+  wire n3221_o;
+  wire n3222_o;
+  wire n3225_o;
+  wire n3226_o;
+  wire n3227_o;
+  wire n3228_o;
+  wire n3229_o;
+  wire n3230_o;
+  wire n3231_o;
+  wire n3232_o;
+  wire n3233_o;
+  wire n3234_o;
+  wire n3235_o;
+  wire n3236_o;
+  wire n3237_o;
+  wire n3238_o;
+  wire n3240_o;
+  wire n3242_o;
+  wire n3243_o;
+  wire [3:0] n3245_o;
+  wire n3247_o;
+  wire n3249_o;
+  wire n3250_o;
+  wire [3:0] n3252_o;
+  wire n3254_o;
+  wire n3257_o;
+  wire n3258_o;
+  wire n3259_o;
+  wire n3260_o;
+  wire [2:0] n3261_o;
+  wire n3264_o;
+  wire n3267_o;
+  wire n3270_o;
+  wire n3273_o;
+  wire [3:0] n3275_o;
+  reg [3:0] n3276_o;
+  reg n3277_o;
+  reg n3278_o;
+  wire [3:0] n3279_o;
+  wire [1:0] n3280_o;
+  wire [1:0] n3281_o;
+  wire [1:0] n3282_o;
+  wire n3284_o;
+  wire n3286_o;
+  wire n3287_o;
+  wire [4:0] n3288_o;
+  wire n3290_o;
+  wire n3291_o;
+  wire n3293_o;
+  wire [10:0] n3295_o;
+  reg n3296_o;
+  reg n3297_o;
+  reg [3:0] n3298_o;
+  wire [64:0] n3299_o;
+  reg [64:0] n3300_o;
+  reg [31:0] n3301_o;
+  reg [31:0] n3302_o;
+  reg n3303_o;
+  reg n3304_o;
+  reg n3305_o;
+  reg n3306_o;
+  wire [1:0] n3307_o;
+  reg [1:0] n3308_o;
+  wire n3309_o;
+  reg n3310_o;
+  wire n3311_o;
+  reg n3312_o;
+  wire [2:0] n3313_o;
+  reg [2:0] n3314_o;
+  wire n3315_o;
+  reg n3316_o;
+  reg n3317_o;
+  reg n3318_o;
+  wire n3319_o;
+  reg n3320_o;
+  wire n3321_o;
+  reg n3322_o;
+  wire n3323_o;
+  reg n3324_o;
+  wire n3325_o;
+  reg n3326_o;
+  wire n3327_o;
+  reg n3328_o;
+  wire [14:0] n3331_o;
+  wire [26:0] n3336_o;
+  wire n3337_o;
+  reg n3338_o;
+  wire n3340_o;
+  wire n3341_o;
+  wire n3342_o;
+  wire n3343_o;
+  wire [4:0] n3344_o;
+  wire [4:0] n3345_o;
+  wire [4:0] n3346_o;
+  wire n3347_o;
+  wire [2:0] n3348_o;
+  wire n3349_o;
+  wire n3350_o;
+  wire n3351_o;
+  wire n3352_o;
+  wire n3353_o;
+  wire n3354_o;
+  wire n3355_o;
+  wire n3356_o;
+  wire n3357_o;
+  wire [3:0] n3359_o;
+  wire n3361_o;
+  wire n3362_o;
+  wire n3364_o;
+  wire n3365_o;
+  wire n3366_o;
+  wire n3367_o;
+  wire n3368_o;
+  wire [2:0] n3369_o;
+  wire [11:0] n3370_o;
+  wire n3371_o;
+  wire n3372_o;
+  wire n3373_o;
+  wire n3375_o;
+  wire [3:0] n3377_o;
+  wire n3379_o;
+  wire [9:0] n3381_o;
+  wire [9:0] n3383_o;
+  wire n3388_o;
+  wire [11:0] n3391_o;
+  wire n3395_o;
+  wire n3397_o;
+  wire n3398_o;
+  wire n3400_o;
+  wire n3401_o;
+  wire n3403_o;
+  wire n3404_o;
+  wire n3408_o;
+  wire n3410_o;
+  wire n3411_o;
+  wire n3413_o;
+  wire n3414_o;
+  wire n3417_o;
+  wire n3419_o;
+  wire n3420_o;
+  wire n3422_o;
+  wire n3423_o;
+  wire n3425_o;
+  wire n3426_o;
+  wire n3428_o;
+  wire n3429_o;
+  wire n3431_o;
+  wire n3432_o;
+  wire n3434_o;
+  wire n3435_o;
+  wire n3437_o;
+  wire n3438_o;
+  wire n3440_o;
+  wire n3441_o;
+  wire n3443_o;
+  wire n3444_o;
+  wire n3446_o;
+  wire n3447_o;
+  wire n3449_o;
+  wire n3450_o;
+  wire n3452_o;
+  wire n3453_o;
+  wire n3455_o;
+  wire n3456_o;
+  wire n3458_o;
+  wire n3459_o;
+  wire n3461_o;
+  wire n3462_o;
+  wire n3464_o;
+  wire n3465_o;
+  wire n3467_o;
+  wire n3468_o;
+  wire n3472_o;
+  wire n3474_o;
+  wire n3475_o;
+  wire n3477_o;
+  wire n3478_o;
+  wire n3482_o;
+  wire n3484_o;
+  wire n3485_o;
+  wire n3487_o;
+  wire n3488_o;
+  wire n3490_o;
+  wire n3491_o;
+  wire n3493_o;
+  wire n3494_o;
+  wire n3496_o;
+  wire n3497_o;
+  wire n3499_o;
+  wire n3500_o;
+  wire n3502_o;
+  wire n3503_o;
+  wire n3505_o;
+  wire n3506_o;
+  wire n3508_o;
+  wire n3509_o;
+  wire n3511_o;
+  wire n3512_o;
+  wire n3514_o;
+  wire n3515_o;
+  wire n3517_o;
+  wire n3518_o;
+  wire n3520_o;
+  wire n3521_o;
+  wire n3523_o;
+  wire n3524_o;
+  wire n3526_o;
+  wire n3527_o;
+  wire n3529_o;
+  wire n3530_o;
+  wire n3532_o;
+  wire n3533_o;
+  wire n3535_o;
+  wire n3536_o;
+  wire n3538_o;
+  wire n3539_o;
+  wire n3543_o;
+  wire n3545_o;
+  wire n3546_o;
+  wire n3548_o;
+  wire n3549_o;
+  wire n3551_o;
+  wire n3552_o;
+  wire n3554_o;
+  wire n3555_o;
+  wire n3557_o;
+  wire n3558_o;
+  wire n3560_o;
+  wire n3561_o;
+  wire n3563_o;
+  wire n3564_o;
+  wire n3566_o;
+  wire n3567_o;
+  wire n3569_o;
+  wire n3570_o;
+  wire n3572_o;
+  wire n3573_o;
+  wire n3575_o;
+  wire n3576_o;
+  wire n3578_o;
+  wire n3579_o;
+  wire n3581_o;
+  wire n3582_o;
+  wire n3584_o;
+  wire n3585_o;
+  wire n3587_o;
+  wire n3588_o;
+  wire n3590_o;
+  wire n3591_o;
+  wire n3593_o;
+  wire n3594_o;
+  wire n3596_o;
+  wire n3597_o;
+  wire n3599_o;
+  wire n3600_o;
+  wire n3602_o;
+  wire n3603_o;
+  wire n3605_o;
+  wire n3606_o;
+  wire n3608_o;
+  wire n3609_o;
+  wire n3611_o;
+  wire n3612_o;
+  wire n3614_o;
+  wire n3615_o;
+  wire n3617_o;
+  wire n3618_o;
+  wire n3620_o;
+  wire n3621_o;
+  wire n3623_o;
+  wire n3624_o;
+  wire n3626_o;
+  wire n3627_o;
+  wire n3629_o;
+  wire n3630_o;
+  wire n3632_o;
+  wire n3633_o;
+  wire n3635_o;
+  wire n3636_o;
+  wire n3638_o;
+  wire n3639_o;
+  wire n3641_o;
+  wire n3642_o;
+  wire n3644_o;
+  wire n3645_o;
+  wire n3647_o;
+  wire n3648_o;
+  wire n3650_o;
+  wire n3651_o;
+  wire n3653_o;
+  wire n3654_o;
+  wire n3656_o;
+  wire n3657_o;
+  wire n3661_o;
+  wire n3663_o;
+  wire n3664_o;
+  wire n3666_o;
+  wire n3667_o;
+  wire n3669_o;
+  wire n3670_o;
+  wire n3672_o;
+  wire n3673_o;
+  wire n3675_o;
+  wire n3676_o;
+  wire n3678_o;
+  wire n3679_o;
+  wire n3681_o;
+  wire n3682_o;
+  wire n3686_o;
+  wire n3688_o;
+  wire n3689_o;
+  wire n3691_o;
+  wire n3692_o;
+  wire n3696_o;
+  wire n3698_o;
+  wire n3699_o;
+  wire n3701_o;
+  wire n3702_o;
+  wire n3704_o;
+  wire n3705_o;
+  wire [8:0] n3707_o;
+  reg n3708_o;
+  wire [1:0] n3709_o;
+  wire n3711_o;
+  wire [2:0] n3712_o;
+  wire n3714_o;
+  wire [2:0] n3715_o;
+  wire n3717_o;
+  wire n3718_o;
+  wire [4:0] n3719_o;
+  wire n3721_o;
+  wire n3722_o;
+  wire n3723_o;
+  wire n3726_o;
+  wire [1:0] n3730_o;
+  wire n3732_o;
+  wire n3733_o;
+  wire n3734_o;
+  wire n3735_o;
+  wire n3738_o;
+  wire [6:0] n3741_o;
+  wire n3743_o;
+  wire n3745_o;
+  wire n3746_o;
+  wire n3748_o;
+  wire n3749_o;
+  wire [2:0] n3750_o;
+  wire n3752_o;
+  wire n3755_o;
+  wire n3757_o;
+  wire [2:0] n3758_o;
+  wire n3760_o;
+  wire n3762_o;
+  wire n3763_o;
+  wire n3765_o;
+  wire n3766_o;
+  wire n3768_o;
+  wire n3769_o;
+  wire n3771_o;
+  wire n3772_o;
+  wire n3774_o;
+  wire n3775_o;
+  reg n3778_o;
+  wire n3780_o;
+  wire [2:0] n3781_o;
+  wire n3783_o;
+  wire n3785_o;
+  wire n3786_o;
+  wire n3788_o;
+  wire n3789_o;
+  wire n3791_o;
+  wire n3792_o;
+  wire n3794_o;
+  wire n3795_o;
+  reg n3798_o;
+  wire n3800_o;
+  wire [2:0] n3801_o;
+  wire n3803_o;
+  wire n3805_o;
+  wire n3806_o;
+  wire n3808_o;
+  wire n3809_o;
+  reg n3812_o;
+  wire n3814_o;
+  wire n3816_o;
+  wire n3818_o;
+  wire n3820_o;
+  wire n3821_o;
+  wire n3823_o;
+  wire n3824_o;
+  wire n3826_o;
+  wire n3827_o;
+  wire n3829_o;
+  wire n3830_o;
+  wire [1:0] n3831_o;
+  wire n3833_o;
+  wire n3836_o;
+  wire n3838_o;
+  wire [2:0] n3839_o;
+  wire n3841_o;
+  wire [4:0] n3842_o;
+  wire n3844_o;
+  wire [4:0] n3845_o;
+  wire n3847_o;
+  wire n3848_o;
+  wire [11:0] n3849_o;
+  wire n3851_o;
+  wire n3853_o;
+  wire n3854_o;
+  wire n3855_o;
+  wire n3856_o;
+  wire n3857_o;
+  wire n3859_o;
+  wire n3860_o;
+  wire n3861_o;
+  wire n3863_o;
+  wire n3864_o;
+  wire n3865_o;
+  wire n3866_o;
+  wire n3867_o;
+  wire n3869_o;
+  wire [4:0] n3870_o;
+  reg n3874_o;
+  wire n3876_o;
+  wire n3878_o;
+  wire [2:0] n3879_o;
+  wire n3881_o;
+  wire n3882_o;
+  wire n3885_o;
+  wire n3886_o;
+  wire n3888_o;
+  wire [8:0] n3889_o;
+  reg n3894_o;
+  wire [3:0] n3898_o;
+  wire n3900_o;
+  wire [3:0] n3901_o;
+  wire n3903_o;
+  wire n3904_o;
+  wire n3905_o;
+  wire n3906_o;
+  wire n3907_o;
+  wire n3910_o;
+  wire n3913_o;
+  wire n3914_o;
+  wire n3915_o;
+  wire n3916_o;
+  wire n3917_o;
+  wire n3918_o;
+  wire n3919_o;
+  wire n3920_o;
+  wire n3921_o;
+  wire n3922_o;
+  wire n3923_o;
+  wire n3924_o;
+  wire n3925_o;
+  wire n3926_o;
+  wire n3927_o;
+  wire n3928_o;
+  wire n3929_o;
+  wire n3930_o;
+  wire n3931_o;
+  wire n3932_o;
+  wire n3933_o;
+  wire n3934_o;
+  wire n3935_o;
+  wire n3936_o;
+  wire n3937_o;
+  wire n3938_o;
+  wire n3939_o;
+  wire n3940_o;
+  wire n3941_o;
+  wire n3942_o;
+  wire n3943_o;
+  wire n3944_o;
+  wire n3945_o;
+  wire n3946_o;
+  wire n3947_o;
+  wire n3948_o;
+  wire n3949_o;
+  wire n3950_o;
+  wire n3951_o;
+  wire n3952_o;
+  wire n3953_o;
+  wire n3954_o;
+  wire n3955_o;
+  wire n3956_o;
+  wire n3957_o;
+  wire n3958_o;
+  wire n3959_o;
+  wire n3960_o;
+  wire n3961_o;
+  wire n3962_o;
+  wire n3963_o;
+  wire n3964_o;
+  wire n3965_o;
+  wire n3966_o;
+  wire n3967_o;
+  wire n3968_o;
+  wire n3969_o;
+  wire n3970_o;
+  wire n3971_o;
+  wire n3972_o;
+  wire n3973_o;
+  wire n3974_o;
+  wire n3975_o;
+  wire n3976_o;
+  wire n3977_o;
+  wire n3978_o;
+  wire n3979_o;
+  wire n3980_o;
+  wire n3981_o;
+  wire n3982_o;
+  wire n3983_o;
+  wire [10:0] n3984_o;
+  wire n3990_o;
+  wire n3994_o;
+  wire n3995_o;
+  wire n3996_o;
+  wire n3999_o;
+  wire n4000_o;
+  wire n4001_o;
+  wire n4002_o;
+  wire n4003_o;
+  wire n4004_o;
+  wire n4005_o;
+  wire n4006_o;
+  wire n4007_o;
+  wire n4008_o;
+  wire n4009_o;
+  wire n4010_o;
+  wire n4011_o;
+  wire n4012_o;
+  wire n4013_o;
+  wire n4014_o;
+  wire n4015_o;
+  wire n4016_o;
+  wire n4017_o;
+  wire n4018_o;
+  wire n4019_o;
+  wire n4020_o;
+  wire n4021_o;
+  wire n4022_o;
+  wire n4023_o;
+  wire n4024_o;
+  wire n4025_o;
+  wire n4026_o;
+  wire n4027_o;
+  wire n4028_o;
+  wire n4029_o;
+  wire n4030_o;
+  wire n4031_o;
+  wire n4032_o;
+  wire n4033_o;
+  wire n4034_o;
+  wire n4035_o;
+  wire n4036_o;
+  wire n4037_o;
+  wire n4038_o;
+  wire n4039_o;
+  wire n4040_o;
+  wire n4041_o;
+  wire n4042_o;
+  wire n4043_o;
+  wire n4044_o;
+  wire n4045_o;
+  wire n4046_o;
+  wire n4047_o;
+  wire n4048_o;
+  wire n4049_o;
+  wire n4050_o;
+  wire n4051_o;
+  wire n4052_o;
+  wire n4053_o;
+  wire n4054_o;
+  wire n4055_o;
+  wire n4056_o;
+  wire n4057_o;
+  wire n4058_o;
+  wire n4059_o;
+  wire n4060_o;
+  wire n4061_o;
+  wire n4062_o;
+  wire n4063_o;
+  wire n4064_o;
+  wire n4065_o;
+  wire n4066_o;
+  wire n4067_o;
+  wire n4068_o;
+  wire n4069_o;
+  wire n4070_o;
+  wire n4071_o;
+  wire n4072_o;
+  wire n4073_o;
+  wire n4074_o;
+  wire n4075_o;
+  wire n4076_o;
+  wire n4077_o;
+  wire n4078_o;
+  wire n4079_o;
+  wire n4080_o;
+  wire n4081_o;
+  wire n4082_o;
+  wire n4083_o;
+  wire n4084_o;
+  wire n4085_o;
+  wire n4086_o;
+  wire n4087_o;
+  wire n4088_o;
+  wire n4089_o;
+  wire n4090_o;
+  wire n4091_o;
+  wire n4092_o;
+  wire n4093_o;
+  wire n4094_o;
+  wire n4095_o;
+  wire n4096_o;
+  wire n4097_o;
+  wire n4098_o;
+  wire n4099_o;
+  wire n4100_o;
+  wire n4101_o;
+  wire n4102_o;
+  wire n4103_o;
+  wire n4104_o;
+  wire n4105_o;
+  wire n4106_o;
+  wire n4107_o;
+  wire n4108_o;
+  wire n4109_o;
+  wire n4110_o;
+  wire n4111_o;
+  wire n4112_o;
+  wire n4113_o;
+  wire n4114_o;
+  wire n4115_o;
+  wire n4116_o;
+  wire n4117_o;
+  wire n4118_o;
+  wire n4119_o;
+  wire n4120_o;
+  wire n4121_o;
+  wire n4122_o;
+  wire n4123_o;
+  wire n4124_o;
+  wire n4125_o;
+  wire n4126_o;
+  wire n4127_o;
+  wire n4128_o;
+  wire n4129_o;
+  wire n4130_o;
+  wire n4131_o;
+  wire n4132_o;
+  wire n4133_o;
+  wire n4134_o;
+  wire n4135_o;
+  wire n4136_o;
+  wire n4137_o;
+  wire n4138_o;
+  wire n4139_o;
+  wire n4140_o;
+  wire n4141_o;
+  wire [41:0] n4142_o;
+  wire [41:0] n4145_o;
+  wire n4149_o;
+  wire n4153_o;
+  wire n4155_o;
+  wire n4157_o;
+  wire n4159_o;
+  wire n4161_o;
+  wire [1:0] n4167_o;
+  wire [6:0] n4170_o;
+  wire n4171_o;
+  wire n4173_o;
+  wire n4175_o;
+  wire n4177_o;
+  wire n4179_o;
+  wire n4181_o;
+  wire n4183_o;
+  wire n4185_o;
+  wire n4187_o;
+  wire n4189_o;
+  wire n4191_o;
+  wire n4193_o;
+  wire n4195_o;
+  wire n4197_o;
+  wire n4199_o;
+  wire n4201_o;
+  wire n4203_o;
+  wire n4205_o;
+  wire n4207_o;
+  wire n4209_o;
+  wire n4211_o;
+  wire n4213_o;
+  wire n4215_o;
+  wire n4217_o;
+  wire n4219_o;
+  wire n4221_o;
+  wire n4223_o;
+  wire n4225_o;
+  wire [6:0] n4227_o;
+  wire [6:0] n4228_o;
+  wire [6:0] n4229_o;
+  wire [6:0] n4230_o;
+  wire [6:0] n4231_o;
+  wire [6:0] n4232_o;
+  wire [6:0] n4233_o;
+  wire [6:0] n4234_o;
+  wire [6:0] n4235_o;
+  wire [6:0] n4236_o;
+  wire [6:0] n4237_o;
+  wire [6:0] n4238_o;
+  wire [6:0] n4239_o;
+  wire [6:0] n4240_o;
+  wire [6:0] n4241_o;
+  wire [6:0] n4242_o;
+  wire [6:0] n4243_o;
+  wire [6:0] n4244_o;
+  wire [6:0] n4245_o;
+  wire [6:0] n4246_o;
+  wire [6:0] n4247_o;
+  wire [6:0] n4248_o;
+  wire [6:0] n4249_o;
+  wire [6:0] n4250_o;
+  wire [6:0] n4251_o;
+  wire [6:0] n4252_o;
+  wire [6:0] n4253_o;
+  wire [6:0] n4254_o;
+  wire [6:0] n4255_o;
+  wire [6:0] n4256_o;
+  wire [6:0] n4257_o;
+  wire [6:0] n4258_o;
+  wire [31:0] n4263_o;
+  wire n4264_o;
+  wire [31:0] n4265_o;
+  wire [31:0] n4266_o;
+  wire n4268_o;
+  wire n4272_o;
+  wire n4273_o;
+  wire n4274_o;
+  wire [2:0] n4276_o;
+  wire n4282_o;
+  wire n4284_o;
+  wire n4286_o;
+  wire n4287_o;
+  wire n4288_o;
+  wire n4289_o;
+  wire n4290_o;
+  wire n4292_o;
+  wire n4293_o;
+  wire n4294_o;
+  wire n4296_o;
+  wire n4297_o;
+  wire n4298_o;
+  wire [3:0] n4299_o;
+  wire n4301_o;
+  wire n4303_o;
+  wire n4305_o;
+  wire n4306_o;
+  wire n4307_o;
+  wire [10:0] n4317_o;
+  wire n4323_o;
+  wire n4325_o;
+  wire n4327_o;
+  wire n4328_o;
+  wire n4329_o;
+  wire n4330_o;
+  wire n4331_o;
+  wire n4332_o;
+  wire n4333_o;
+  wire n4334_o;
+  wire n4335_o;
+  wire n4336_o;
+  wire n4337_o;
+  wire n4338_o;
+  wire n4339_o;
+  wire n4340_o;
+  wire n4341_o;
+  wire n4342_o;
+  wire n4343_o;
+  wire n4344_o;
+  wire n4345_o;
+  wire n4346_o;
+  wire n4347_o;
+  wire [3:0] n4350_o;
+  wire n4352_o;
+  wire [18:0] n4354_o;
+  wire n4360_o;
+  wire n4362_o;
+  wire n4364_o;
+  wire n4365_o;
+  wire n4366_o;
+  wire n4367_o;
+  wire n4368_o;
+  wire n4369_o;
+  wire n4370_o;
+  wire n4371_o;
+  wire n4372_o;
+  wire n4373_o;
+  wire n4374_o;
+  wire n4375_o;
+  wire n4376_o;
+  wire n4377_o;
+  wire n4378_o;
+  wire n4379_o;
+  wire n4380_o;
+  wire n4381_o;
+  wire n4382_o;
+  wire n4383_o;
+  wire n4384_o;
+  wire n4385_o;
+  wire n4386_o;
+  wire n4387_o;
+  wire n4388_o;
+  wire n4389_o;
+  wire n4390_o;
+  wire n4391_o;
+  wire n4392_o;
+  wire n4393_o;
+  wire n4394_o;
+  wire n4395_o;
+  wire n4396_o;
+  wire n4397_o;
+  wire n4398_o;
+  wire n4399_o;
+  wire n4400_o;
+  wire n4401_o;
+  wire n4402_o;
+  wire n4403_o;
+  wire n4404_o;
+  wire n4405_o;
+  wire n4406_o;
+  wire n4407_o;
+  wire n4408_o;
+  wire n4409_o;
+  wire n4410_o;
+  wire n4411_o;
+  wire n4412_o;
+  wire [3:0] n4415_o;
+  wire n4417_o;
+  wire [3:0] n4418_o;
+  wire n4420_o;
+  wire n4421_o;
+  wire n4422_o;
+  wire n4423_o;
+  wire n4424_o;
+  wire [3:0] n4427_o;
+  wire n4429_o;
+  wire n4430_o;
+  wire [3:0] n4431_o;
+  wire n4433_o;
+  wire n4434_o;
+  wire n4435_o;
+  wire n4436_o;
+  wire n4437_o;
+  wire n4438_o;
+  wire n4441_o;
+  wire [3:0] n4443_o;
+  wire n4445_o;
+  wire [1:0] n4446_o;
+  wire n4448_o;
+  wire n4449_o;
+  wire n4450_o;
+  wire n4451_o;
+  wire n4452_o;
+  wire n4455_o;
+  wire [20:0] n4461_o;
+  wire n4467_o;
+  wire n4469_o;
+  wire n4471_o;
+  wire n4472_o;
+  wire n4473_o;
+  wire n4474_o;
+  wire n4475_o;
+  wire n4476_o;
+  wire n4477_o;
+  wire n4478_o;
+  wire n4479_o;
+  wire n4480_o;
+  wire n4481_o;
+  wire n4482_o;
+  wire n4483_o;
+  wire n4484_o;
+  wire n4485_o;
+  wire n4486_o;
+  wire n4487_o;
+  wire n4488_o;
+  wire n4489_o;
+  wire n4490_o;
+  wire n4491_o;
+  wire n4492_o;
+  wire n4493_o;
+  wire n4494_o;
+  wire n4495_o;
+  wire n4496_o;
+  wire n4497_o;
+  wire n4498_o;
+  wire n4499_o;
+  wire n4500_o;
+  wire n4501_o;
+  wire n4502_o;
+  wire n4503_o;
+  wire n4504_o;
+  wire n4505_o;
+  wire n4506_o;
+  wire n4507_o;
+  wire n4508_o;
+  wire n4509_o;
+  wire n4510_o;
+  wire n4511_o;
+  wire n4512_o;
+  wire n4513_o;
+  wire n4514_o;
+  wire n4516_o;
+  wire n4520_o;
+  wire [11:0] n4521_o;
+  wire n4528_o;
+  wire n4529_o;
+  wire [31:0] n4530_o;
+  wire [4:0] n4531_o;
+  wire [31:0] n4533_o;
+  wire [1:0] n4534_o;
+  wire [31:0] n4535_o;
+  wire [31:0] n4536_o;
+  wire [31:0] n4537_o;
+  wire n4539_o;
+  wire [31:0] n4540_o;
+  wire [31:0] n4541_o;
+  wire [31:0] n4542_o;
+  wire [31:0] n4543_o;
+  wire n4545_o;
+  wire [31:0] n4546_o;
+  wire [1:0] n4547_o;
+  reg [31:0] n4548_o;
+  wire n4549_o;
+  wire [3:0] n4551_o;
+  wire n4553_o;
+  wire n4554_o;
+  wire [11:0] n4556_o;
+  wire [31:0] n4557_o;
+  wire n4559_o;
+  wire n4592_o;
+  wire n4593_o;
+  wire n4594_o;
+  wire n4595_o;
+  wire n4596_o;
+  wire [11:0] n4597_o;
+  wire n4599_o;
+  wire n4600_o;
+  wire n4601_o;
+  wire [1:0] n4602_o;
+  wire [1:0] n4603_o;
+  wire [1:0] n4604_o;
+  wire [11:0] n4605_o;
+  wire n4607_o;
+  wire n4608_o;
+  wire n4609_o;
+  wire n4610_o;
+  wire [15:0] n4611_o;
+  wire [18:0] n4612_o;
+  wire [18:0] n4613_o;
+  wire [18:0] n4614_o;
+  wire [11:0] n4615_o;
+  wire n4617_o;
+  wire [29:0] n4618_o;
+  wire [30:0] n4620_o;
+  wire n4621_o;
+  wire [31:0] n4622_o;
+  wire [31:0] n4623_o;
+  wire [31:0] n4624_o;
+  wire [11:0] n4628_o;
+  wire n4630_o;
+  wire [31:0] n4631_o;
+  wire [31:0] n4632_o;
+  wire [31:0] n4633_o;
+  wire [11:0] n4634_o;
+  wire n4636_o;
+  wire [30:0] n4637_o;
+  wire [31:0] n4639_o;
+  wire [29:0] n4641_o;
+  wire n4642_o;
+  wire [31:0] n4643_o;
+  wire [31:0] n4644_o;
+  wire [31:0] n4645_o;
+  wire [11:0] n4646_o;
+  wire n4648_o;
+  wire n4649_o;
+  wire [4:0] n4650_o;
+  wire [5:0] n4651_o;
+  wire [5:0] n4652_o;
+  wire [5:0] n4653_o;
+  wire n4672_o;
+  wire n4673_o;
+  wire [4:0] n4674_o;
+  wire [5:0] n4675_o;
+  wire [30:0] n4676_o;
+  wire [31:0] n4678_o;
+  wire n4679_o;
+  wire n4680_o;
+  wire n4681_o;
+  wire n4682_o;
+  wire [31:0] n4684_o;
+  wire n4685_o;
+  wire n4686_o;
+  wire [31:0] n4687_o;
+  wire [31:0] n4690_o;
+  wire n4693_o;
+  wire n4694_o;
+  wire n4695_o;
+  wire n4696_o;
+  wire [1:0] n4698_o;
+  wire [1:0] n4699_o;
+  wire [1:0] n4700_o;
+  wire [2:0] n4701_o;
+  wire [37:0] n4702_o;
+  wire [63:0] n4703_o;
+  wire [1:0] n4704_o;
+  wire [1:0] n4705_o;
+  wire n4706_o;
+  wire n4707_o;
+  wire n4708_o;
+  wire [37:0] n4711_o;
+  wire [37:0] n4712_o;
+  wire [63:0] n4713_o;
+  wire [63:0] n4714_o;
+  wire [2:0] n4715_o;
+  wire [69:0] n4716_o;
+  wire [1:0] n4717_o;
+  wire [1:0] n4718_o;
+  wire n4723_o;
+  wire [37:0] n4726_o;
+  wire [37:0] n4727_o;
+  wire [31:0] n4728_o;
+  wire [31:0] n4729_o;
+  wire [31:0] n4730_o;
+  wire [63:0] n4731_o;
+  wire [63:0] n4732_o;
+  wire n4734_o;
+  wire [24:0] n4759_o;
+  wire [190:0] n4760_o;
+  wire [66:0] n4761_o;
+  wire [24:0] n4772_o;
+  wire [190:0] n4773_o;
+  wire [66:0] n4774_o;
+  wire n4782_o;
+  wire n4783_o;
+  wire n4784_o;
+  wire n4786_o;
+  localparam [31:0] n4789_o = 32'b00000000000000000000000000000000;
+  wire [3:0] n4790_o;
+  wire n4792_o;
+  wire [11:0] n4793_o;
+  wire n4795_o;
+  wire n4797_o;
+  wire n4798_o;
+  wire n4800_o;
+  wire n4801_o;
+  wire n4803_o;
+  wire n4805_o;
+  wire n4806_o;
+  wire n4808_o;
+  wire n4809_o;
+  wire n4811_o;
+  wire n4812_o;
+  wire n4813_o;
+  wire n4814_o;
+  wire n4815_o;
+  wire n4816_o;
+  wire [1:0] n4817_o;
+  wire n4818_o;
+  wire n4819_o;
+  wire n4822_o;
+  wire n4824_o;
+  localparam [1:0] n4838_o = 2'b01;
+  wire n4840_o;
+  wire n4841_o;
+  wire n4842_o;
+  wire n4843_o;
+  wire [15:0] n4844_o;
+  wire n4846_o;
+  wire [31:0] n4847_o;
+  wire n4849_o;
+  wire n4851_o;
+  wire [31:0] n4852_o;
+  wire n4854_o;
+  wire [30:0] n4855_o;
+  wire [31:0] n4857_o;
+  wire n4859_o;
+  wire n4860_o;
+  wire [4:0] n4861_o;
+  wire n4863_o;
+  wire [31:0] n4864_o;
+  wire n4866_o;
+  wire n4867_o;
+  wire n4868_o;
+  wire n4869_o;
+  wire [15:0] n4870_o;
+  wire n4872_o;
+  wire [31:0] n4873_o;
+  wire n4875_o;
+  wire n4877_o;
+  wire n4879_o;
+  wire n4880_o;
+  wire n4882_o;
+  wire n4883_o;
+  wire n4885_o;
+  wire n4886_o;
+  wire n4888_o;
+  wire n4889_o;
+  wire n4891_o;
+  wire n4892_o;
+  wire n4894_o;
+  wire n4895_o;
+  wire n4897_o;
+  wire n4898_o;
+  wire n4900_o;
+  wire n4901_o;
+  wire n4903_o;
+  wire n4904_o;
+  wire n4906_o;
+  wire n4907_o;
+  wire n4909_o;
+  wire n4910_o;
+  wire n4912_o;
+  wire n4913_o;
+  wire n4915_o;
+  wire n4916_o;
+  wire n4918_o;
+  wire n4919_o;
+  wire n4921_o;
+  wire n4922_o;
+  wire n4924_o;
+  wire n4925_o;
+  wire n4927_o;
+  wire n4928_o;
+  wire n4930_o;
+  wire n4931_o;
+  wire n4933_o;
+  wire n4934_o;
+  wire n4936_o;
+  wire n4938_o;
+  wire n4940_o;
+  wire n4942_o;
+  wire n4944_o;
+  wire n4946_o;
+  wire n4948_o;
+  wire n4950_o;
+  wire n4952_o;
+  wire n4954_o;
+  wire n4956_o;
+  wire n4958_o;
+  wire n4960_o;
+  wire n4962_o;
+  wire n4964_o;
+  wire n4966_o;
+  wire n4967_o;
+  wire n4969_o;
+  wire n4971_o;
+  wire n4972_o;
+  wire n4974_o;
+  wire n4976_o;
+  wire n4978_o;
+  wire n4980_o;
+  wire n4982_o;
+  wire n4984_o;
+  wire n4986_o;
+  wire n4988_o;
+  wire n4990_o;
+  wire n4992_o;
+  wire n4994_o;
+  wire n4996_o;
+  wire n4998_o;
+  wire n5000_o;
+  wire n5002_o;
+  wire n5003_o;
+  wire n5005_o;
+  wire n5007_o;
+  wire n5008_o;
+  wire n5010_o;
+  wire n5012_o;
+  wire n5014_o;
+  wire n5016_o;
+  wire n5018_o;
+  wire n5020_o;
+  wire n5022_o;
+  wire n5024_o;
+  wire n5026_o;
+  wire n5028_o;
+  wire n5030_o;
+  wire n5032_o;
+  wire n5034_o;
+  localparam [31:0] n5035_o = 32'b00000000000000000000000000000000;
+  wire n5037_o;
+  localparam [4:0] n5038_o = 5'b10011;
+  wire n5040_o;
+  localparam [31:0] n5041_o = 32'b00000001000100000000100000000111;
+  wire n5043_o;
+  localparam [9:0] n5044_o = 10'b0000000000;
+  wire n5046_o;
+  wire n5048_o;
+  wire n5050_o;
+  wire n5052_o;
+  wire n5054_o;
+  wire n5056_o;
+  wire n5058_o;
+  wire n5122_o;
+  wire [68:0] n5123_o;
+  wire n5124_o;
+  wire n5125_o;
+  wire n5126_o;
+  wire n5127_o;
+  wire n5128_o;
+  wire n5129_o;
+  wire n5130_o;
+  wire n5131_o;
+  wire n5132_o;
+  wire n5133_o;
+  wire n5134_o;
+  wire n5135_o;
+  reg n5136_o;
+  wire n5137_o;
+  wire n5138_o;
+  wire n5139_o;
+  wire n5140_o;
+  wire n5141_o;
+  wire n5142_o;
+  wire n5143_o;
+  wire n5144_o;
+  wire n5145_o;
+  wire n5146_o;
+  wire n5147_o;
+  wire n5148_o;
+  reg n5149_o;
+  wire n5150_o;
+  wire n5151_o;
+  wire n5152_o;
+  wire n5153_o;
+  wire n5154_o;
+  wire n5155_o;
+  wire n5156_o;
+  wire n5157_o;
+  wire n5158_o;
+  wire n5159_o;
+  wire n5160_o;
+  wire n5161_o;
+  reg n5162_o;
+  wire n5163_o;
+  wire n5164_o;
+  wire n5165_o;
+  wire n5166_o;
+  wire n5167_o;
+  wire n5168_o;
+  wire n5169_o;
+  wire n5170_o;
+  wire n5171_o;
+  wire n5172_o;
+  wire n5173_o;
+  wire n5174_o;
+  reg n5175_o;
+  wire n5176_o;
+  wire n5177_o;
+  wire n5178_o;
+  wire n5179_o;
+  wire n5180_o;
+  wire n5181_o;
+  wire n5182_o;
+  wire n5183_o;
+  wire n5184_o;
+  wire n5185_o;
+  wire n5186_o;
+  wire n5187_o;
+  reg n5188_o;
+  wire n5189_o;
+  wire n5190_o;
+  wire n5191_o;
+  wire n5192_o;
+  wire n5193_o;
+  wire n5194_o;
+  wire n5195_o;
+  wire n5196_o;
+  wire n5197_o;
+  wire n5198_o;
+  reg n5199_o;
+  wire n5200_o;
+  wire n5201_o;
+  wire n5202_o;
+  wire n5203_o;
+  wire n5204_o;
+  wire n5205_o;
+  wire n5206_o;
+  wire n5207_o;
+  wire n5208_o;
+  wire n5209_o;
+  reg n5210_o;
+  wire n5211_o;
+  wire n5212_o;
+  wire n5213_o;
+  wire n5214_o;
+  wire n5215_o;
+  wire n5216_o;
+  wire n5217_o;
+  wire n5218_o;
+  wire n5219_o;
+  wire n5220_o;
+  reg n5221_o;
+  wire n5222_o;
+  wire n5223_o;
+  wire n5224_o;
+  wire n5225_o;
+  wire n5226_o;
+  wire n5227_o;
+  wire n5228_o;
+  wire n5229_o;
+  wire n5230_o;
+  wire n5231_o;
+  reg n5232_o;
+  wire n5233_o;
+  wire n5234_o;
+  wire n5235_o;
+  wire n5236_o;
+  wire n5237_o;
+  wire n5238_o;
+  wire n5239_o;
+  wire n5240_o;
+  wire n5241_o;
+  wire n5242_o;
+  reg n5243_o;
+  wire n5244_o;
+  wire n5245_o;
+  wire n5246_o;
+  wire n5247_o;
+  wire n5248_o;
+  wire n5249_o;
+  wire n5250_o;
+  wire n5251_o;
+  wire n5252_o;
+  reg n5253_o;
+  wire n5254_o;
+  wire n5255_o;
+  wire n5256_o;
+  wire n5257_o;
+  wire n5258_o;
+  wire n5259_o;
+  wire n5260_o;
+  wire n5261_o;
+  wire n5262_o;
+  wire n5263_o;
+  reg n5264_o;
+  wire n5265_o;
+  wire n5266_o;
+  wire n5267_o;
+  wire n5268_o;
+  wire n5269_o;
+  wire n5270_o;
+  wire n5271_o;
+  wire n5272_o;
+  wire n5273_o;
+  wire n5274_o;
+  reg n5275_o;
+  wire n5276_o;
+  wire n5277_o;
+  wire n5278_o;
+  wire n5279_o;
+  wire n5280_o;
+  wire n5281_o;
+  wire n5282_o;
+  wire n5283_o;
+  wire n5284_o;
+  reg n5285_o;
+  wire n5286_o;
+  wire n5287_o;
+  wire n5288_o;
+  wire n5289_o;
+  wire n5290_o;
+  wire n5291_o;
+  wire n5292_o;
+  wire n5293_o;
+  wire n5294_o;
+  reg n5295_o;
+  wire n5296_o;
+  wire n5297_o;
+  wire n5298_o;
+  wire n5299_o;
+  wire n5300_o;
+  wire n5301_o;
+  wire n5302_o;
+  wire n5303_o;
+  wire n5304_o;
+  reg n5305_o;
+  wire n5306_o;
+  wire n5307_o;
+  wire n5308_o;
+  wire n5309_o;
+  wire n5310_o;
+  wire n5311_o;
+  wire n5312_o;
+  wire n5313_o;
+  wire n5314_o;
+  wire n5315_o;
+  wire n5316_o;
+  reg n5317_o;
+  wire n5318_o;
+  wire n5319_o;
+  wire n5320_o;
+  wire n5321_o;
+  wire n5322_o;
+  wire n5323_o;
+  wire n5324_o;
+  wire n5325_o;
+  wire n5326_o;
+  wire n5327_o;
+  wire n5328_o;
+  reg n5329_o;
+  wire n5330_o;
+  wire n5331_o;
+  wire n5332_o;
+  wire n5333_o;
+  wire n5334_o;
+  wire n5335_o;
+  wire n5336_o;
+  wire n5337_o;
+  wire n5338_o;
+  wire n5339_o;
+  wire n5340_o;
+  reg n5341_o;
+  wire n5342_o;
+  wire n5343_o;
+  wire n5344_o;
+  wire n5345_o;
+  wire n5346_o;
+  wire n5347_o;
+  wire n5348_o;
+  wire n5349_o;
+  wire n5350_o;
+  wire n5351_o;
+  wire n5352_o;
+  reg n5353_o;
+  wire n5354_o;
+  wire n5355_o;
+  wire n5356_o;
+  wire n5357_o;
+  wire n5358_o;
+  wire n5359_o;
+  wire n5360_o;
+  wire n5361_o;
+  wire n5362_o;
+  wire n5363_o;
+  wire n5364_o;
+  reg n5365_o;
+  wire n5366_o;
+  wire n5367_o;
+  wire n5368_o;
+  wire n5369_o;
+  wire n5370_o;
+  wire n5371_o;
+  wire n5372_o;
+  wire n5373_o;
+  wire n5374_o;
+  wire n5375_o;
+  wire n5376_o;
+  reg n5377_o;
+  wire n5378_o;
+  wire n5379_o;
+  wire n5380_o;
+  wire n5381_o;
+  wire n5382_o;
+  wire n5383_o;
+  wire n5384_o;
+  wire n5385_o;
+  wire n5386_o;
+  wire n5387_o;
+  wire n5388_o;
+  reg n5389_o;
+  wire n5390_o;
+  wire n5391_o;
+  wire n5392_o;
+  wire n5393_o;
+  wire n5394_o;
+  wire n5395_o;
+  wire n5396_o;
+  wire n5397_o;
+  wire n5398_o;
+  wire n5399_o;
+  wire n5400_o;
+  reg n5401_o;
+  wire n5402_o;
+  wire n5403_o;
+  wire n5404_o;
+  wire n5405_o;
+  wire n5406_o;
+  wire n5407_o;
+  wire n5408_o;
+  wire n5409_o;
+  wire n5410_o;
+  wire n5411_o;
+  wire n5412_o;
+  reg n5413_o;
+  wire n5414_o;
+  wire n5415_o;
+  wire n5416_o;
+  wire n5417_o;
+  wire n5418_o;
+  wire n5419_o;
+  wire n5420_o;
+  wire n5421_o;
+  wire n5422_o;
+  wire n5423_o;
+  wire n5424_o;
+  reg n5425_o;
+  wire n5426_o;
+  wire n5427_o;
+  wire n5428_o;
+  wire n5429_o;
+  wire n5430_o;
+  wire n5431_o;
+  wire n5432_o;
+  wire n5433_o;
+  wire n5434_o;
+  wire n5435_o;
+  wire n5436_o;
+  reg n5437_o;
+  wire n5438_o;
+  wire n5439_o;
+  wire n5440_o;
+  wire n5441_o;
+  wire n5442_o;
+  wire n5443_o;
+  wire n5444_o;
+  wire n5445_o;
+  wire n5446_o;
+  wire n5447_o;
+  wire n5448_o;
+  reg n5449_o;
+  wire n5450_o;
+  wire n5451_o;
+  wire n5452_o;
+  wire n5453_o;
+  wire n5454_o;
+  wire n5455_o;
+  wire n5456_o;
+  wire n5457_o;
+  wire n5458_o;
+  wire n5459_o;
+  wire n5460_o;
+  reg n5461_o;
+  wire n5462_o;
+  wire n5463_o;
+  wire n5464_o;
+  wire n5465_o;
+  wire n5466_o;
+  wire n5467_o;
+  wire n5468_o;
+  wire n5469_o;
+  wire n5470_o;
+  wire n5471_o;
+  wire n5472_o;
+  reg n5473_o;
+  wire n5474_o;
+  wire n5475_o;
+  wire n5476_o;
+  wire n5477_o;
+  wire n5478_o;
+  wire n5479_o;
+  wire n5480_o;
+  wire n5481_o;
+  wire n5482_o;
+  wire n5483_o;
+  wire n5484_o;
+  wire n5485_o;
+  reg n5486_o;
+  wire n5487_o;
+  wire n5488_o;
+  wire n5489_o;
+  wire n5490_o;
+  wire n5491_o;
+  wire n5492_o;
+  wire n5493_o;
+  wire n5494_o;
+  wire n5495_o;
+  wire n5496_o;
+  wire n5497_o;
+  wire n5498_o;
+  reg n5499_o;
+  wire [31:0] n5500_o;
+  wire [31:0] n5501_o;
+  wire [31:0] n5506_o;
+  wire n6291_o;
+  wire n6294_o;
+  wire n6296_o;
+  wire [2:0] n6301_o;
+  wire n6305_o;
+  wire n6306_o;
+  wire n6307_o;
+  wire [1:0] n6308_o;
+  wire n6312_o;
+  wire n6320_o;
+  wire [3:0] n6322_o;
+  wire n6330_o;
+  reg n6333_q;
+  reg [34:0] n6334_q;
+  wire [37:0] n6335_o;
+  wire [75:0] n6336_o;
+  wire [87:0] n6337_o;
+  reg [132:0] n6338_q;
+  wire [132:0] n6339_o;
+  reg [9:0] n6340_q;
+  reg n6341_q;
+  reg n6342_q;
+  reg n6343_q;
+  reg [6:0] n6344_q;
+  reg [41:0] n6345_q;
+  reg [10:0] n6346_q;
+  wire [106:0] n6347_o;
+  reg [57:0] n6348_q;
+  wire [57:0] n6349_o;
+  reg [31:0] n6350_q;
+  reg [31:0] n6351_q;
+  reg [66:0] n6352_q;
+  reg [190:0] n6353_q;
+  reg [24:0] n6354_q;
+  reg n6355_q;
+  wire [11:0] n6356_o;
+  wire [11:0] n6357_o;
+  reg [11:0] n6358_q;
+  wire [489:0] n6359_o;
+  wire [4:0] n6372_o;
+  wire [2:0] n6373_o;
+  wire [146:0] n6374_o;
+  wire [57:0] n6375_o;
+  wire [79:0] n6376_o;
+  reg [31:0] n6377_q;
+  assign fpmi_signals_fpmi_fetchedpc = n2403_o;
+  assign fpmi_signals_fetchstate = n2404_o;
+  assign fpmi_signals_fpmi_executedinstruction = n2405_o;
+  assign fpmi_signals_fpmi_executedpc = n2406_o;
+  assign fpmi_signals_executestate = n2407_o;
+  assign fpmi_signals_executestate_next = n2408_o;
+  assign fpmi_signals_fpmi_exception = n2409_o;
+  assign fpmi_signals_fpmi_exception_cause = n2410_o;
+  assign fpmi_signals_fpmi_mtvec = n2411_o;
+  assign fpmi_signals_fpmi_trap = n2412_o;
+  assign ctrl_o_rf_wb_en = n2414_o;
+  assign ctrl_o_rf_rs1 = n2415_o;
+  assign ctrl_o_rf_rs2 = n2416_o;
+  assign ctrl_o_rf_rd = n2417_o;
+  assign ctrl_o_rf_zero_we = n2418_o;
+  assign ctrl_o_alu_op = n2419_o;
+  assign ctrl_o_alu_sub = n2420_o;
+  assign ctrl_o_alu_opa_mux = n2421_o;
+  assign ctrl_o_alu_opb_mux = n2422_o;
+  assign ctrl_o_alu_unsigned = n2423_o;
+  assign ctrl_o_alu_cp_alu = n2424_o;
+  assign ctrl_o_alu_cp_cfu = n2425_o;
+  assign ctrl_o_alu_cp_fpu = n2426_o;
+  assign ctrl_o_lsu_req = n2427_o;
+  assign ctrl_o_lsu_rw = n2428_o;
+  assign ctrl_o_lsu_mo_we = n2429_o;
+  assign ctrl_o_lsu_fence = n2430_o;
+  assign ctrl_o_lsu_priv = n2431_o;
+  assign ctrl_o_ir_funct3 = n2432_o;
+  assign ctrl_o_ir_funct12 = n2433_o;
+  assign ctrl_o_ir_opcode = n2434_o;
+  assign ctrl_o_cpu_priv = n2435_o;
+  assign ctrl_o_cpu_sleep = n2436_o;
+  assign ctrl_o_cpu_trap = n2437_o;
+  assign ctrl_o_cpu_debug = n2438_o;
+  assign ibus_req_o_addr = n2440_o;
+  assign ibus_req_o_data = n2441_o;
+  assign ibus_req_o_ben = n2442_o;
+  assign ibus_req_o_stb = n2443_o;
+  assign ibus_req_o_rw = n2444_o;
+  assign ibus_req_o_src = n2445_o;
+  assign ibus_req_o_priv = n2446_o;
+  assign ibus_req_o_amo = n2447_o;
+  assign ibus_req_o_amoop = n2448_o;
+  assign ibus_req_o_fence = n2449_o;
+  assign ibus_req_o_sleep = n2450_o;
+  assign ibus_req_o_debug = n2451_o;
+  assign alu_imm_o = n6377_q;
+  assign pc_curr_o = n2869_o;
+  assign pc_next_o = n2872_o;
+  assign pc_ret_o = n2875_o;
+  assign csr_rdata_o = n5506_o;
+  assign xcsr_we_o = n4549_o;
+  assign xcsr_re_o = n4554_o;
+  assign xcsr_addr_o = n4556_o;
+  assign xcsr_wdata_o = n4557_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:100:5  */
+  assign n2403_o = n6374_o[31:0];
+  assign n2404_o = n6374_o[33:32];
+  assign n2405_o = n6374_o[65:34];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:96:3  */
+  assign n2406_o = n6374_o[97:66];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:165:5  */
+  assign n2407_o = n6374_o[101:98];
+  assign n2408_o = n6374_o[105:102];
+  assign n2409_o = n6374_o[106];
+  assign n2410_o = n6374_o[113:107];
+  assign n2411_o = n6374_o[145:114];
+  assign n2412_o = n6374_o[146];
+  assign n2414_o = n6375_o[0];
+  assign n2415_o = n6375_o[5:1];
+  assign n2416_o = n6375_o[10:6];
+  assign n2417_o = n6375_o[15:11];
+  assign n2418_o = n6375_o[16];
+  assign n2419_o = n6375_o[19:17];
+  assign n2420_o = n6375_o[20];
+  assign n2421_o = n6375_o[21];
+  assign n2422_o = n6375_o[22];
+  assign n2423_o = n6375_o[23];
+  assign n2424_o = n6375_o[24];
+  assign n2425_o = n6375_o[25];
+  assign n2426_o = n6375_o[26];
+  assign n2427_o = n6375_o[27];
+  assign n2428_o = n6375_o[28];
+  assign n2429_o = n6375_o[29];
+  assign n2430_o = n6375_o[30];
+  assign n2431_o = n6375_o[31];
+  assign n2432_o = n6375_o[34:32];
+  assign n2433_o = n6375_o[46:35];
+  assign n2434_o = n6375_o[53:47];
+  assign n2435_o = n6375_o[54];
+  assign n2436_o = n6375_o[55];
+  assign n2437_o = n6375_o[56];
+  assign n2438_o = n6375_o[57];
+  assign n2440_o = n6376_o[31:0];
+  assign n2441_o = n6376_o[63:32];
+  assign n2442_o = n6376_o[67:64];
+  assign n2443_o = n6376_o[68];
+  assign n2444_o = n6376_o[69];
+  assign n2445_o = n6376_o[70];
+  assign n2446_o = n6376_o[71];
+  assign n2447_o = n6376_o[72];
+  assign n2448_o = n6376_o[76:73];
+  assign n2449_o = n6376_o[77];
+  assign n2450_o = n6376_o[78];
+  assign n2451_o = n6376_o[79];
+  assign n2452_o = {ibus_rsp_i_err, ibus_rsp_i_ack, ibus_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:133:10  */
+  assign fetch_engine = n6335_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:142:10  */
+  assign ipb = n6336_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:155:10  */
+  assign issue_engine = n6337_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:168:10  */
+  assign exe_engine = n6338_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:168:22  */
+  assign exe_engine_nxt = n6339_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:171:10  */
+  assign branch_taken = n2849_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:174:10  */
+  assign opcode = n2878_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:177:10  */
+  assign monitor_cnt = n6340_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:178:10  */
+  assign monitor_exc = n3388_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:181:10  */
+  assign sleep_mode = n6341_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:206:10  */
+  assign trap_ctrl = n6347_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:209:10  */
+  assign ctrl = n6348_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:209:16  */
+  assign ctrl_nxt = n6349_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:258:10  */
+  assign csr = n6359_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:288:10  */
+  assign debug_ctrl = n6372_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:291:10  */
+  assign illegal_cmd = n3894_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:294:10  */
+  assign csr_valid = n6373_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:297:28  */
+  assign hw_trigger_fired = 1'b0; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:304:57  */
+  assign n2463_o = exe_engine[35:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:305:48  */
+  assign n2464_o = exe_engine[68:37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:307:21  */
+  assign n2465_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:308:7  */
+  assign n2468_o = n2465_o == 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:309:7  */
+  assign n2471_o = n2465_o == 4'b0001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:310:7  */
+  assign n2474_o = n2465_o == 4'b0010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:311:7  */
+  assign n2477_o = n2465_o == 4'b0011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:312:7  */
+  assign n2480_o = n2465_o == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:313:7  */
+  assign n2483_o = n2465_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:314:7  */
+  assign n2486_o = n2465_o == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:315:7  */
+  assign n2489_o = n2465_o == 4'b0111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:316:7  */
+  assign n2492_o = n2465_o == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:317:7  */
+  assign n2495_o = n2465_o == 4'b1001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:318:7  */
+  assign n2498_o = n2465_o == 4'b1010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:319:7  */
+  assign n2501_o = n2465_o == 4'b1011;
+  assign n2502_o = {n2501_o, n2498_o, n2495_o, n2492_o, n2489_o, n2486_o, n2483_o, n2480_o, n2477_o, n2474_o, n2471_o, n2468_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:307:5  */
+  always @*
+    case (n2502_o)
+      12'b100000000000: n2504_o = 4'b1011;
+      12'b010000000000: n2504_o = 4'b1010;
+      12'b001000000000: n2504_o = 4'b1001;
+      12'b000100000000: n2504_o = 4'b1000;
+      12'b000010000000: n2504_o = 4'b0111;
+      12'b000001000000: n2504_o = 4'b0110;
+      12'b000000100000: n2504_o = 4'b0101;
+      12'b000000010000: n2504_o = 4'b0100;
+      12'b000000001000: n2504_o = 4'b0011;
+      12'b000000000100: n2504_o = 4'b0010;
+      12'b000000000010: n2504_o = 4'b0001;
+      12'b000000000001: n2504_o = 4'b0000;
+      default: n2504_o = 4'bX;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:322:25  */
+  assign n2505_o = exe_engine_nxt[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:323:7  */
+  assign n2508_o = n2505_o == 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:324:7  */
+  assign n2511_o = n2505_o == 4'b0001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:325:7  */
+  assign n2514_o = n2505_o == 4'b0010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:326:7  */
+  assign n2517_o = n2505_o == 4'b0011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:327:7  */
+  assign n2520_o = n2505_o == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:328:7  */
+  assign n2523_o = n2505_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:329:7  */
+  assign n2526_o = n2505_o == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:330:7  */
+  assign n2529_o = n2505_o == 4'b0111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:331:7  */
+  assign n2532_o = n2505_o == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:332:7  */
+  assign n2535_o = n2505_o == 4'b1001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:333:7  */
+  assign n2538_o = n2505_o == 4'b1010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:334:7  */
+  assign n2541_o = n2505_o == 4'b1011;
+  assign n2542_o = {n2541_o, n2538_o, n2535_o, n2532_o, n2529_o, n2526_o, n2523_o, n2520_o, n2517_o, n2514_o, n2511_o, n2508_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:322:5  */
+  always @*
+    case (n2542_o)
+      12'b100000000000: n2544_o = 4'b1011;
+      12'b010000000000: n2544_o = 4'b1010;
+      12'b001000000000: n2544_o = 4'b1001;
+      12'b000100000000: n2544_o = 4'b1000;
+      12'b000010000000: n2544_o = 4'b0111;
+      12'b000001000000: n2544_o = 4'b0110;
+      12'b000000100000: n2544_o = 4'b0101;
+      12'b000000010000: n2544_o = 4'b0100;
+      12'b000000001000: n2544_o = 4'b0011;
+      12'b000000000100: n2544_o = 4'b0010;
+      12'b000000000010: n2544_o = 4'b0001;
+      12'b000000000001: n2544_o = 4'b0000;
+      default: n2544_o = 4'bX;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:338:49  */
+  assign n2545_o = fetch_engine[34:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:340:23  */
+  assign n2546_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:341:7  */
+  assign n2549_o = n2546_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:342:7  */
+  assign n2552_o = n2546_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:343:7  */
+  assign n2555_o = n2546_o == 2'b10;
+  assign n2556_o = {n2555_o, n2552_o, n2549_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:340:5  */
+  always @*
+    case (n2556_o)
+      3'b100: n2558_o = 2'b10;
+      3'b010: n2558_o = 2'b01;
+      3'b001: n2558_o = 2'b00;
+      default: n2558_o = 2'bX;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:346:41  */
+  assign n2559_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:347:46  */
+  assign n2560_o = trap_ctrl[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:348:52  */
+  assign n2561_o = trap_ctrl[63:57];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:349:36  */
+  assign n2562_o = csr[205:174];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:363:16  */
+  assign n2565_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:369:25  */
+  assign n2571_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:373:48  */
+  assign n2572_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:373:72  */
+  assign n2573_o = fetch_engine[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:373:56  */
+  assign n2574_o = n2572_o | n2573_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:374:19  */
+  assign n2575_o = ipb[73:72];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:374:24  */
+  assign n2577_o = n2575_o == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:376:31  */
+  assign n2579_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:376:63  */
+  assign n2580_o = fetch_engine[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:376:46  */
+  assign n2581_o = n2579_o | n2580_o;
+  assign n2583_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:376:11  */
+  assign n2584_o = n2581_o ? 2'b00 : n2583_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:374:11  */
+  assign n2585_o = n2577_o ? 2'b10 : n2584_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:371:9  */
+  assign n2587_o = n2571_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:382:48  */
+  assign n2588_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:382:72  */
+  assign n2589_o = fetch_engine[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:382:56  */
+  assign n2590_o = n2588_o | n2589_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:383:28  */
+  assign n2591_o = fetch_engine[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:384:75  */
+  assign n2592_o = fetch_engine[34:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:384:79  */
+  assign n2594_o = n2592_o + 32'b00000000000000000000000000000100;
+  assign n2596_o = n2594_o[31:2];
+  assign n2597_o = n2594_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:386:30  */
+  assign n2598_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:386:62  */
+  assign n2599_o = fetch_engine[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:386:45  */
+  assign n2600_o = n2598_o | n2599_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:386:13  */
+  assign n2603_o = n2600_o ? 2'b00 : 2'b01;
+  assign n2604_o = {n2596_o, 1'b0, n2597_o};
+  assign n2605_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:383:11  */
+  assign n2606_o = n2591_o ? n2603_o : n2605_o;
+  assign n2607_o = fetch_engine[34:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:383:11  */
+  assign n2608_o = n2591_o ? n2604_o : n2607_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:380:9  */
+  assign n2610_o = n2571_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:396:49  */
+  assign n2612_o = exe_engine[100:70];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:396:67  */
+  assign n2614_o = {n2612_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:397:39  */
+  assign n2615_o = csr[135];
+  assign n2617_o = {n2610_o, n2587_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:369:7  */
+  always @*
+    case (n2617_o)
+      2'b10: n2618_o = n2606_o;
+      2'b01: n2618_o = n2585_o;
+      default: n2618_o = 2'b01;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:369:7  */
+  always @*
+    case (n2617_o)
+      2'b10: n2619_o = n2590_o;
+      2'b01: n2619_o = n2574_o;
+      default: n2619_o = 1'b0;
+    endcase
+  assign n2620_o = fetch_engine[34:3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:369:7  */
+  always @*
+    case (n2617_o)
+      2'b10: n2621_o = n2608_o;
+      2'b01: n2621_o = n2620_o;
+      default: n2621_o = n2614_o;
+    endcase
+  assign n2622_o = fetch_engine[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:369:7  */
+  always @*
+    case (n2617_o)
+      2'b10: n2623_o = n2622_o;
+      2'b01: n2623_o = n2622_o;
+      default: n2623_o = n2615_o;
+    endcase
+  assign n2624_o = {n2621_o, n2619_o, n2618_o};
+  assign n2629_o = {32'b00000000000000000000000000000000, 1'b1, 2'b00};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:405:37  */
+  assign n2633_o = fetch_engine[34:5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:405:55  */
+  assign n2635_o = {n2633_o, 2'b00};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:44  */
+  assign n2637_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:50  */
+  assign n2639_o = n2637_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:73  */
+  assign n2640_o = ipb[73:72];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:78  */
+  assign n2642_o = n2640_o == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:64  */
+  assign n2643_o = n2642_o & n2639_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:408:25  */
+  assign n2644_o = n2643_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:411:35  */
+  assign n2646_o = n2452_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:411:53  */
+  assign n2647_o = n2452_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:411:39  */
+  assign n2648_o = n2646_o | n2647_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:414:30  */
+  assign n2649_o = n2452_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:414:51  */
+  assign n2650_o = n2452_o[15:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:414:34  */
+  assign n2651_o = {n2649_o, n2650_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:415:30  */
+  assign n2652_o = n2452_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:415:51  */
+  assign n2653_o = n2452_o[31:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:415:34  */
+  assign n2654_o = {n2652_o, n2653_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:39  */
+  assign n2656_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:45  */
+  assign n2658_o = n2656_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:77  */
+  assign n2659_o = fetch_engine[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:59  */
+  assign n2660_o = n2659_o & n2658_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:89  */
+  assign n2664_o = 1'b1 & n2660_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:418:20  */
+  assign n2665_o = n2664_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:420:39  */
+  assign n2668_o = fetch_engine[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:420:45  */
+  assign n2670_o = n2668_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:420:77  */
+  assign n2671_o = fetch_engine[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:420:59  */
+  assign n2672_o = n2671_o & n2670_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:420:20  */
+  assign n2673_o = n2672_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:423:36  */
+  assign n2675_o = fetch_engine[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:430:28  */
+  assign n2682_o = ctrl[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:432:34  */
+  assign n2683_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:439:5  */
+  neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d prefetch_buffer_n1_prefetch_buffer_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_i),
+    .clear_i(n2684_o),
+    .wdata_i(n2685_o),
+    .we_i(n2686_o),
+    .re_i(n2688_o),
+    .half_o(),
+    .free_o(prefetch_buffer_n1_prefetch_buffer_inst_free_o),
+    .rdata_o(prefetch_buffer_n1_prefetch_buffer_inst_rdata_o),
+    .avail_o(prefetch_buffer_n1_prefetch_buffer_inst_avail_o));
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:451:31  */
+  assign n2684_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:454:27  */
+  assign n2685_o = ipb[33:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:455:24  */
+  assign n2686_o = ipb[68];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:458:24  */
+  assign n2688_o = ipb[70];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:439:5  */
+  neorv32_fifo_2_17_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d prefetch_buffer_n2_prefetch_buffer_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_i),
+    .clear_i(n2691_o),
+    .wdata_i(n2692_o),
+    .we_i(n2693_o),
+    .re_i(n2695_o),
+    .half_o(),
+    .free_o(prefetch_buffer_n2_prefetch_buffer_inst_free_o),
+    .rdata_o(prefetch_buffer_n2_prefetch_buffer_inst_rdata_o),
+    .avail_o(prefetch_buffer_n2_prefetch_buffer_inst_avail_o));
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:451:31  */
+  assign n2691_o = fetch_engine[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:454:27  */
+  assign n2692_o = ipb[16:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:455:24  */
+  assign n2693_o = ipb[69];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:458:24  */
+  assign n2695_o = ipb[71];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:539:51  */
+  assign n2703_o = ipb[74];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:539:51  */
+  assign n2704_o = ipb[74];
+  assign n2705_o = {n2703_o, n2704_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:49  */
+  assign n2706_o = ipb[67];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:35  */
+  assign n2708_o = {1'b0, n2706_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:69  */
+  assign n2709_o = ipb[49:34];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:97  */
+  assign n2710_o = ipb[66:51];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:83  */
+  assign n2711_o = {n2709_o, n2710_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:540:54  */
+  assign n2712_o = {n2708_o, n2711_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:544:34  */
+  assign n2713_o = issue_engine[85];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:544:55  */
+  assign n2714_o = issue_engine[87];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:544:38  */
+  assign n2715_o = n2713_o & n2714_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:545:34  */
+  assign n2716_o = issue_engine[86];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:545:55  */
+  assign n2717_o = issue_engine[87];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:545:38  */
+  assign n2718_o = n2716_o & n2717_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:556:16  */
+  assign n2720_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:559:22  */
+  assign n2722_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:559:28  */
+  assign n2724_o = n2722_o == 4'b0000;
+  assign n2727_o = n2726_o[31:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:569:51  */
+  assign n2729_o = exe_engine[35];
+  assign n2735_o = {n2729_o, n2729_o, n2729_o, n2729_o};
+  assign n2736_o = {n2729_o, n2729_o, n2729_o, n2729_o};
+  assign n2737_o = {n2729_o, n2729_o, n2729_o, n2729_o};
+  assign n2738_o = {n2729_o, n2729_o, n2729_o, n2729_o};
+  assign n2739_o = {n2729_o, n2729_o, n2729_o, n2729_o};
+  assign n2740_o = {n2735_o, n2736_o, n2737_o, n2738_o};
+  assign n2741_o = {n2739_o, n2729_o};
+  assign n2742_o = {n2740_o, n2741_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:569:76  */
+  assign n2744_o = exe_engine[34:29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:569:61  */
+  assign n2745_o = {n2742_o, n2744_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:569:106  */
+  assign n2746_o = exe_engine[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:569:91  */
+  assign n2747_o = {n2745_o, n2746_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:568:11  */
+  assign n2749_o = opcode == 7'b0100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:51  */
+  assign n2751_o = exe_engine[35];
+  assign n2757_o = {n2751_o, n2751_o, n2751_o, n2751_o};
+  assign n2758_o = {n2751_o, n2751_o, n2751_o, n2751_o};
+  assign n2759_o = {n2751_o, n2751_o, n2751_o, n2751_o};
+  assign n2760_o = {n2751_o, n2751_o, n2751_o, n2751_o};
+  assign n2761_o = {n2751_o, n2751_o, n2751_o, n2751_o};
+  assign n2762_o = {n2757_o, n2758_o, n2759_o, n2760_o};
+  assign n2763_o = {n2762_o, n2761_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:76  */
+  assign n2765_o = exe_engine[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:61  */
+  assign n2766_o = {n2763_o, n2765_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:95  */
+  assign n2767_o = exe_engine[34:29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:80  */
+  assign n2768_o = {n2766_o, n2767_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:125  */
+  assign n2769_o = exe_engine[15:12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:110  */
+  assign n2770_o = {n2768_o, n2769_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:571:139  */
+  assign n2772_o = {n2770_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:570:11  */
+  assign n2774_o = opcode == 7'b1100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:573:39  */
+  assign n2775_o = exe_engine[35:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:573:54  */
+  assign n2777_o = {n2775_o, 12'b000000000000};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:572:11  */
+  assign n2779_o = opcode == 7'b0110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:572:29  */
+  assign n2781_o = opcode == 7'b0010111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:572:29  */
+  assign n2782_o = n2779_o | n2781_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:51  */
+  assign n2784_o = exe_engine[35];
+  assign n2790_o = {n2784_o, n2784_o, n2784_o, n2784_o};
+  assign n2791_o = {n2784_o, n2784_o, n2784_o, n2784_o};
+  assign n2792_o = {n2784_o, n2784_o, n2784_o, n2784_o};
+  assign n2793_o = {n2790_o, n2791_o, n2792_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:76  */
+  assign n2795_o = exe_engine[23:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:61  */
+  assign n2796_o = {n2793_o, n2795_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:106  */
+  assign n2797_o = exe_engine[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:91  */
+  assign n2798_o = {n2796_o, n2797_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:126  */
+  assign n2799_o = exe_engine[34:25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:111  */
+  assign n2800_o = {n2798_o, n2799_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:575:141  */
+  assign n2802_o = {n2800_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:574:11  */
+  assign n2804_o = opcode == 7'b1101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:576:11  */
+  assign n2806_o = opcode == 7'b0101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:579:51  */
+  assign n2808_o = exe_engine[35];
+  assign n2814_o = {n2808_o, n2808_o, n2808_o, n2808_o};
+  assign n2815_o = {n2808_o, n2808_o, n2808_o, n2808_o};
+  assign n2816_o = {n2808_o, n2808_o, n2808_o, n2808_o};
+  assign n2817_o = {n2808_o, n2808_o, n2808_o, n2808_o};
+  assign n2818_o = {n2808_o, n2808_o, n2808_o, n2808_o};
+  assign n2819_o = {n2814_o, n2815_o, n2816_o, n2817_o};
+  assign n2820_o = {n2818_o, n2808_o};
+  assign n2821_o = {n2819_o, n2820_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:579:76  */
+  assign n2823_o = exe_engine[34:25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:579:61  */
+  assign n2824_o = {n2821_o, n2823_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:579:106  */
+  assign n2825_o = exe_engine[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:579:91  */
+  assign n2826_o = {n2824_o, n2825_o};
+  assign n2827_o = {n2806_o, n2804_o, n2782_o, n2774_o, n2749_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:567:9  */
+  always @*
+    case (n2827_o)
+      5'b10000: n2829_o = 32'b00000000000000000000000000000000;
+      5'b01000: n2829_o = n2802_o;
+      5'b00100: n2829_o = n2777_o;
+      5'b00010: n2829_o = n2772_o;
+      5'b00001: n2829_o = n2747_o;
+      default: n2829_o = n2826_o;
+    endcase
+  assign n2830_o = {n2727_o, 4'b0100};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:559:7  */
+  assign n2831_o = n2724_o ? n2830_o : n2829_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:590:22  */
+  assign n2837_o = exe_engine[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:590:45  */
+  assign n2838_o = ~n2837_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:591:24  */
+  assign n2839_o = exe_engine[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:591:45  */
+  assign n2840_o = ~n2839_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:592:34  */
+  assign n2841_o = alu_cmp_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:592:65  */
+  assign n2842_o = exe_engine[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:592:48  */
+  assign n2843_o = n2841_o ^ n2842_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:594:34  */
+  assign n2844_o = alu_cmp_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:594:64  */
+  assign n2845_o = exe_engine[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:594:47  */
+  assign n2846_o = n2844_o ^ n2845_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:591:7  */
+  assign n2847_o = n2840_o ? n2843_o : n2846_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:590:5  */
+  assign n2849_o = n2838_o ? n2847_o : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:606:16  */
+  assign n2852_o = ~rstn_i;
+  assign n2862_o = {32'b00000000000000000000000000000000, 32'b11111111111000000000000000000000, 32'b11111111111000000000000000000000, 1'b0, 32'b00000000000000000000000000000000, 4'b0011};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:621:29  */
+  assign n2867_o = exe_engine[68:38];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:621:47  */
+  assign n2869_o = {n2867_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:622:30  */
+  assign n2870_o = exe_engine[100:70];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:622:48  */
+  assign n2872_o = {n2870_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:623:29  */
+  assign n2873_o = exe_engine[132:102];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:623:47  */
+  assign n2875_o = {n2873_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:626:26  */
+  assign n2876_o = exe_engine[10:6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:626:75  */
+  assign n2878_o = {n2876_o, 2'b11};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:637:30  */
+  assign n2882_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:638:30  */
+  assign n2883_o = exe_engine[35:29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:641:40  */
+  assign n2884_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:642:40  */
+  assign n2885_o = exe_engine[35:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:643:40  */
+  assign n2886_o = exe_engine[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:644:40  */
+  assign n2887_o = exe_engine[68:37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:645:40  */
+  assign n2888_o = exe_engine[100:69];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:660:15  */
+  assign n2900_o = opcode[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:661:40  */
+  assign n2901_o = n2882_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:663:40  */
+  assign n2902_o = n2882_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:660:5  */
+  assign n2903_o = n2900_o ? n2901_o : n2902_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:668:7  */
+  assign n2909_o = opcode == 7'b0010111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:668:27  */
+  assign n2911_o = opcode == 7'b1101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:668:27  */
+  assign n2912_o = n2909_o | n2911_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:668:42  */
+  assign n2914_o = opcode == 7'b1100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:668:42  */
+  assign n2915_o = n2912_o | n2914_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:667:5  */
+  always @*
+    case (n2915_o)
+      1'b1: n2917_o = 1'b1;
+      default: n2917_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:7  */
+  assign n2922_o = opcode == 7'b0010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:26  */
+  assign n2924_o = opcode == 7'b0110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:26  */
+  assign n2925_o = n2922_o | n2924_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:41  */
+  assign n2927_o = opcode == 7'b0010111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:41  */
+  assign n2928_o = n2925_o | n2927_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:58  */
+  assign n2930_o = opcode == 7'b0000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:58  */
+  assign n2931_o = n2928_o | n2930_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:74  */
+  assign n2933_o = opcode == 7'b0100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:74  */
+  assign n2934_o = n2931_o | n2933_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:91  */
+  assign n2936_o = opcode == 7'b0101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:91  */
+  assign n2937_o = n2934_o | n2936_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:106  */
+  assign n2939_o = opcode == 7'b1100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:106  */
+  assign n2940_o = n2937_o | n2939_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:124  */
+  assign n2942_o = opcode == 7'b1101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:124  */
+  assign n2943_o = n2940_o | n2942_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:139  */
+  assign n2945_o = opcode == 7'b1100111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:676:139  */
+  assign n2946_o = n2943_o | n2945_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:675:5  */
+  always @*
+    case (n2946_o)
+      1'b1: n2948_o = 1'b1;
+      default: n2948_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:686:39  */
+  assign n2949_o = exe_engine[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:21  */
+  assign n2952_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:23  */
+  assign n2955_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:56  */
+  assign n2956_o = trap_ctrl[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:42  */
+  assign n2957_o = n2955_o | n2956_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:34  */
+  assign n2959_o = issue_engine[85];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:67  */
+  assign n2960_o = issue_engine[86];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:45  */
+  assign n2961_o = n2959_o | n2960_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:705:52  */
+  assign n2963_o = issue_engine[83];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:706:52  */
+  assign n2964_o = issue_engine[84];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:707:52  */
+  assign n2965_o = issue_engine[82:51];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:708:49  */
+  assign n2966_o = exe_engine[100:70];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:708:67  */
+  assign n2968_o = {n2966_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:9  */
+  assign n2970_o = n2961_o ? 1'b1 : 1'b0;
+  assign n2971_o = {n2968_o, n2964_o, n2965_o, 4'b0101};
+  assign n2972_o = {n2887_o, n2886_o, n2885_o, n2884_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:9  */
+  assign n2973_o = n2961_o ? n2971_o : n2972_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:703:9  */
+  assign n2974_o = n2961_o ? n2963_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:9  */
+  assign n2975_o = n2957_o ? 1'b0 : n2970_o;
+  assign n2976_o = n2973_o[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:9  */
+  assign n2977_o = n2957_o ? 4'b0001 : n2976_o;
+  assign n2978_o = n2973_o[68:4];
+  assign n2979_o = {n2887_o, n2886_o, n2885_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:9  */
+  assign n2980_o = n2957_o ? n2979_o : n2978_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:697:9  */
+  assign n2981_o = n2957_o ? 1'b0 : n2974_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:692:7  */
+  assign n2983_o = n2952_o == 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:719:24  */
+  assign n2986_o = csr[174];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:719:55  */
+  assign n2987_o = trap_ctrl[63];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:719:35  */
+  assign n2988_o = n2987_o & n2986_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:720:44  */
+  assign n2989_o = csr[205:181];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:720:79  */
+  assign n2990_o = trap_ctrl[61:57];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:720:62  */
+  assign n2991_o = {n2989_o, n2990_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:720:92  */
+  assign n2993_o = {n2991_o, 2'b00};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:722:44  */
+  assign n2994_o = csr[205:176];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:722:62  */
+  assign n2996_o = {n2994_o, 2'b00};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:719:11  */
+  assign n2997_o = n2988_o ? n2993_o : n2996_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:726:23  */
+  assign n2998_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:726:9  */
+  assign n3001_o = n2998_o ? 4'b0011 : n2884_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:726:9  */
+  assign n3002_o = n2998_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:712:7  */
+  assign n3004_o = n2952_o == 4'b0001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:736:41  */
+  assign n3006_o = csr[167:137];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:736:59  */
+  assign n3008_o = {n3006_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:731:7  */
+  assign n3012_o = n2952_o == 4'b0010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:741:7  */
+  assign n3018_o = n2952_o == 4'b0011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:749:40  */
+  assign n3019_o = alu_add_i[31:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:749:58  */
+  assign n3021_o = {n3019_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:760:15  */
+  assign n3024_o = n2882_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:761:15  */
+  assign n3027_o = n2882_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:762:15  */
+  assign n3029_o = n2882_o == 3'b011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:763:15  */
+  assign n3032_o = n2882_o == 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:764:15  */
+  assign n3035_o = n2882_o == 3'b110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:765:15  */
+  assign n3038_o = n2882_o == 3'b111;
+  assign n3040_o = {n3038_o, n3035_o, n3032_o, n3029_o, n3027_o, n3024_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:759:13  */
+  always @*
+    case (n3040_o)
+      6'b100000: n3041_o = 3'b111;
+      6'b010000: n3041_o = 3'b110;
+      6'b001000: n3041_o = 3'b101;
+      6'b000100: n3041_o = 3'b011;
+      6'b000010: n3041_o = 3'b011;
+      6'b000001: n3041_o = 3'b001;
+      default: n3041_o = 3'b000;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:770:25  */
+  assign n3042_o = n2882_o[2:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:770:38  */
+  assign n3044_o = n3042_o == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:771:27  */
+  assign n3046_o = n2882_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:771:55  */
+  assign n3047_o = opcode[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:771:44  */
+  assign n3048_o = n3047_o & n3046_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:771:84  */
+  assign n3049_o = exe_engine[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:771:66  */
+  assign n3050_o = n3049_o & n3048_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:770:66  */
+  assign n3051_o = n3044_o | n3050_o;
+  assign n3053_o = n2904_o[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:770:13  */
+  assign n3054_o = n3051_o ? 1'b1 : n3053_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:24  */
+  assign n3055_o = opcode[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:28  */
+  assign n3056_o = ~n3055_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:49  */
+  assign n3058_o = n2882_o != 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:35  */
+  assign n3059_o = n3058_o & n3056_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:80  */
+  assign n3061_o = n2882_o != 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:66  */
+  assign n3062_o = n3061_o & n3059_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:24  */
+  assign n3063_o = opcode[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:51  */
+  assign n3065_o = n2882_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:82  */
+  assign n3067_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:68  */
+  assign n3068_o = n3067_o & n3065_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:110  */
+  assign n3070_o = n2882_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:141  */
+  assign n3072_o = n2883_o == 7'b0100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:127  */
+  assign n3073_o = n3072_o & n3070_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:96  */
+  assign n3074_o = n3068_o | n3073_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:51  */
+  assign n3076_o = n2882_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:82  */
+  assign n3078_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:68  */
+  assign n3079_o = n3078_o & n3076_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:155  */
+  assign n3080_o = n3074_o | n3079_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:110  */
+  assign n3082_o = n2882_o == 3'b011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:141  */
+  assign n3084_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:127  */
+  assign n3085_o = n3084_o & n3082_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:96  */
+  assign n3086_o = n3080_o | n3085_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:51  */
+  assign n3088_o = n2882_o == 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:82  */
+  assign n3090_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:68  */
+  assign n3091_o = n3090_o & n3088_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:778:155  */
+  assign n3092_o = n3086_o | n3091_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:110  */
+  assign n3094_o = n2882_o == 3'b110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:141  */
+  assign n3096_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:127  */
+  assign n3097_o = n3096_o & n3094_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:96  */
+  assign n3098_o = n3092_o | n3097_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:780:51  */
+  assign n3100_o = n2882_o == 3'b111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:780:82  */
+  assign n3102_o = n2883_o == 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:780:68  */
+  assign n3103_o = n3102_o & n3100_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:779:155  */
+  assign n3104_o = n3098_o | n3103_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:777:35  */
+  assign n3105_o = n3104_o & n3063_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:97  */
+  assign n3106_o = n3062_o | n3105_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:13  */
+  assign n3111_o = n3106_o ? 4'b0000 : 4'b0110;
+  assign n3112_o = n2904_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:13  */
+  assign n3113_o = n3106_o ? 1'b1 : n3112_o;
+  assign n3114_o = n2904_o[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:776:13  */
+  assign n3115_o = n3106_o ? n3114_o : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:756:11  */
+  assign n3117_o = opcode == 7'b0110011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:756:29  */
+  assign n3119_o = opcode == 7'b0010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:756:29  */
+  assign n3120_o = n3117_o | n3119_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:789:11  */
+  assign n3125_o = opcode == 7'b0110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:795:11  */
+  assign n3129_o = opcode == 7'b0010111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:801:11  */
+  assign n3132_o = opcode == 7'b0000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:801:30  */
+  assign n3134_o = opcode == 7'b0100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:801:30  */
+  assign n3135_o = n3132_o | n3134_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:801:47  */
+  assign n3137_o = opcode == 7'b0101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:801:47  */
+  assign n3138_o = n3135_o | n3137_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:805:11  */
+  assign n3141_o = opcode == 7'b1100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:805:32  */
+  assign n3143_o = opcode == 7'b1101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:805:32  */
+  assign n3144_o = n3141_o | n3143_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:805:47  */
+  assign n3146_o = opcode == 7'b1100111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:805:47  */
+  assign n3147_o = n3144_o | n3146_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:809:11  */
+  assign n3151_o = opcode == 7'b0001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:814:11  */
+  assign n3155_o = opcode == 7'b1010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:819:11  */
+  assign n3159_o = opcode == 7'b0001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:819:31  */
+  assign n3161_o = opcode == 7'b0101011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:819:31  */
+  assign n3162_o = n3159_o | n3161_o;
+  assign n3164_o = {n3162_o, n3155_o, n3151_o, n3147_o, n3138_o, n3129_o, n3125_o, n3120_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3165_o = 4'b0110;
+      8'b01000000: n3165_o = 4'b0110;
+      8'b00100000: n3165_o = 4'b0011;
+      8'b00010000: n3165_o = 4'b0111;
+      8'b00001000: n3165_o = 4'b1010;
+      8'b00000100: n3165_o = 4'b0000;
+      8'b00000010: n3165_o = 4'b0000;
+      8'b00000001: n3165_o = n3111_o;
+      default: n3165_o = 4'b1001;
+    endcase
+  assign n3166_o = n2904_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3167_o = n3166_o;
+      8'b01000000: n3167_o = n3166_o;
+      8'b00100000: n3167_o = n3166_o;
+      8'b00010000: n3167_o = n3166_o;
+      8'b00001000: n3167_o = n3166_o;
+      8'b00000100: n3167_o = 1'b1;
+      8'b00000010: n3167_o = 1'b1;
+      8'b00000001: n3167_o = n3113_o;
+      default: n3167_o = n3166_o;
+    endcase
+  assign n3168_o = n2904_o[19:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3169_o = n3168_o;
+      8'b01000000: n3169_o = n3168_o;
+      8'b00100000: n3169_o = n3168_o;
+      8'b00010000: n3169_o = n3168_o;
+      8'b00001000: n3169_o = n3168_o;
+      8'b00000100: n3169_o = 3'b001;
+      8'b00000010: n3169_o = 3'b100;
+      8'b00000001: n3169_o = n3041_o;
+      default: n3169_o = n3168_o;
+    endcase
+  assign n3170_o = n2904_o[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3171_o = n3170_o;
+      8'b01000000: n3171_o = n3170_o;
+      8'b00100000: n3171_o = n3170_o;
+      8'b00010000: n3171_o = n3170_o;
+      8'b00001000: n3171_o = n3170_o;
+      8'b00000100: n3171_o = n3170_o;
+      8'b00000010: n3171_o = n3170_o;
+      8'b00000001: n3171_o = n3054_o;
+      default: n3171_o = n3170_o;
+    endcase
+  assign n3172_o = n2904_o[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3173_o = n3172_o;
+      8'b01000000: n3173_o = n3172_o;
+      8'b00100000: n3173_o = n3172_o;
+      8'b00010000: n3173_o = n3172_o;
+      8'b00001000: n3173_o = n3172_o;
+      8'b00000100: n3173_o = n3172_o;
+      8'b00000010: n3173_o = n3172_o;
+      8'b00000001: n3173_o = n3115_o;
+      default: n3173_o = n3172_o;
+    endcase
+  assign n3174_o = n2904_o[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3175_o = 1'b1;
+      8'b01000000: n3175_o = n3174_o;
+      8'b00100000: n3175_o = n3174_o;
+      8'b00010000: n3175_o = n3174_o;
+      8'b00001000: n3175_o = n3174_o;
+      8'b00000100: n3175_o = n3174_o;
+      8'b00000010: n3175_o = n3174_o;
+      8'b00000001: n3175_o = n3174_o;
+      default: n3175_o = n3174_o;
+    endcase
+  assign n3176_o = n2904_o[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3177_o = n3176_o;
+      8'b01000000: n3177_o = 1'b1;
+      8'b00100000: n3177_o = n3176_o;
+      8'b00010000: n3177_o = n3176_o;
+      8'b00001000: n3177_o = n3176_o;
+      8'b00000100: n3177_o = n3176_o;
+      8'b00000010: n3177_o = n3176_o;
+      8'b00000001: n3177_o = n3176_o;
+      default: n3177_o = n3176_o;
+    endcase
+  assign n3178_o = n2904_o[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:753:9  */
+  always @*
+    case (n3164_o)
+      8'b10000000: n3179_o = n3178_o;
+      8'b01000000: n3179_o = n3178_o;
+      8'b00100000: n3179_o = 1'b1;
+      8'b00010000: n3179_o = n3178_o;
+      8'b00001000: n3179_o = n3178_o;
+      8'b00000100: n3179_o = n3178_o;
+      8'b00000010: n3179_o = n3178_o;
+      8'b00000001: n3179_o = n3178_o;
+      default: n3179_o = n3178_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:747:7  */
+  assign n3181_o = n2952_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:832:55  */
+  assign n3183_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:832:34  */
+  assign n3184_o = alu_cp_done_i | n3183_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:832:9  */
+  assign n3187_o = n3184_o ? 4'b0000 : n2884_o;
+  assign n3188_o = n2904_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:832:9  */
+  assign n3189_o = n3184_o ? 1'b1 : n3188_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:829:7  */
+  assign n3191_o = n2952_o == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:839:44  */
+  assign n3192_o = exe_engine[100:70];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:839:62  */
+  assign n3194_o = {n3192_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:840:36  */
+  assign n3195_o = opcode[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:30  */
+  assign n3196_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:46  */
+  assign n3197_o = ~n3196_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:53  */
+  assign n3198_o = branch_taken & n3197_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:842:44  */
+  assign n3199_o = alu_add_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:842:48  */
+  assign n3202_o = n3199_o & 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:844:44  */
+  assign n3204_o = alu_add_i[31:1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:844:62  */
+  assign n3206_o = {n3204_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:9  */
+  assign n3209_o = n3198_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:9  */
+  assign n3210_o = n3198_o ? 4'b1000 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:9  */
+  assign n3211_o = n3198_o ? n3206_o : n2888_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:841:9  */
+  assign n3212_o = n3198_o ? n3202_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:837:7  */
+  assign n3214_o = n2952_o == 4'b0111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:850:7  */
+  assign n3217_o = n2952_o == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:856:30  */
+  assign n3218_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:856:46  */
+  assign n3219_o = ~n3218_o;
+  assign n3221_o = n2904_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:856:9  */
+  assign n3222_o = n3219_o ? 1'b1 : n3221_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:854:7  */
+  assign n3225_o = n2952_o == 4'b1010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:863:24  */
+  assign n3226_o = ~lsu_wait_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:864:30  */
+  assign n3227_o = trap_ctrl[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:863:31  */
+  assign n3228_o = n3226_o | n3227_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:864:74  */
+  assign n3229_o = trap_ctrl[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:864:53  */
+  assign n3230_o = n3228_o | n3229_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:865:30  */
+  assign n3231_o = trap_ctrl[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:864:97  */
+  assign n3232_o = n3230_o | n3231_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:865:74  */
+  assign n3233_o = trap_ctrl[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:865:53  */
+  assign n3234_o = n3232_o | n3233_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:866:30  */
+  assign n3235_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:865:97  */
+  assign n3236_o = n3234_o | n3235_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:867:76  */
+  assign n3237_o = opcode[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:867:80  */
+  assign n3238_o = ~n3237_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:867:66  */
+  assign n3240_o = 1'b0 | n3238_o;
+  assign n3242_o = n2904_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:863:9  */
+  assign n3243_o = n3247_o ? 1'b1 : n3242_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:863:9  */
+  assign n3245_o = n3236_o ? 4'b0000 : n2884_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:863:9  */
+  assign n3247_o = n3240_o & n3236_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:861:7  */
+  assign n3249_o = n2952_o == 4'b1011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:875:23  */
+  assign n3250_o = trap_ctrl[100];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:875:9  */
+  assign n3252_o = n3250_o ? 4'b0000 : n2884_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:873:7  */
+  assign n3254_o = n2952_o == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:22  */
+  assign n3257_o = n2882_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:60  */
+  assign n3258_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:76  */
+  assign n3259_o = ~n3258_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:38  */
+  assign n3260_o = n3259_o & n3257_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:883:29  */
+  assign n3261_o = exe_engine[26:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:884:13  */
+  assign n3264_o = n3261_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:885:13  */
+  assign n3267_o = n3261_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:886:13  */
+  assign n3270_o = n3261_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:887:13  */
+  assign n3273_o = n3261_o == 3'b101;
+  assign n3275_o = {n3273_o, n3270_o, n3267_o, n3264_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:883:11  */
+  always @*
+    case (n3275_o)
+      4'b1000: n3276_o = 4'b0100;
+      4'b0100: n3276_o = 4'b0010;
+      4'b0010: n3276_o = 4'b0000;
+      4'b0001: n3276_o = 4'b0000;
+      default: n3276_o = 4'b0000;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:883:11  */
+  always @*
+    case (n3275_o)
+      4'b1000: n3277_o = 1'b0;
+      4'b0100: n3277_o = 1'b0;
+      4'b0010: n3277_o = 1'b0;
+      4'b0001: n3277_o = 1'b1;
+      default: n3277_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:883:11  */
+  always @*
+    case (n3275_o)
+      4'b1000: n3278_o = 1'b0;
+      4'b0100: n3278_o = 1'b0;
+      4'b0010: n3278_o = 1'b1;
+      4'b0001: n3278_o = 1'b0;
+      default: n3278_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:9  */
+  assign n3279_o = n3260_o ? n3276_o : 4'b0000;
+  assign n3280_o = {n3278_o, n3277_o};
+  assign n3281_o = {1'b0, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:882:9  */
+  assign n3282_o = n3260_o ? n3280_o : n3281_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:22  */
+  assign n3284_o = n2882_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:53  */
+  assign n3286_o = n2882_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:40  */
+  assign n3287_o = n3284_o | n3286_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:89  */
+  assign n3288_o = exe_engine[23:19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:130  */
+  assign n3290_o = n3288_o != 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:72  */
+  assign n3291_o = n3287_o | n3290_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:892:9  */
+  assign n3293_o = n3291_o ? 1'b1 : 1'b0;
+  assign n3295_o = {n3254_o, n3249_o, n3225_o, n3217_o, n3214_o, n3191_o, n3181_o, n3018_o, n3012_o, n3004_o, n2983_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3296_o = 1'b0;
+      11'b01000000000: n3296_o = 1'b0;
+      11'b00100000000: n3296_o = 1'b0;
+      11'b00010000000: n3296_o = 1'b0;
+      11'b00001000000: n3296_o = n3209_o;
+      11'b00000100000: n3296_o = 1'b0;
+      11'b00000010000: n3296_o = 1'b0;
+      11'b00000001000: n3296_o = 1'b1;
+      11'b00000000100: n3296_o = 1'b0;
+      11'b00000000010: n3296_o = 1'b0;
+      11'b00000000001: n3296_o = 1'b0;
+      default: n3296_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3297_o = 1'b0;
+      11'b01000000000: n3297_o = 1'b0;
+      11'b00100000000: n3297_o = 1'b0;
+      11'b00010000000: n3297_o = 1'b0;
+      11'b00001000000: n3297_o = 1'b0;
+      11'b00000100000: n3297_o = 1'b0;
+      11'b00000010000: n3297_o = 1'b0;
+      11'b00000001000: n3297_o = 1'b0;
+      11'b00000000100: n3297_o = 1'b0;
+      11'b00000000010: n3297_o = 1'b0;
+      11'b00000000001: n3297_o = n2975_o;
+      default: n3297_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3298_o = n3252_o;
+      11'b01000000000: n3298_o = n3245_o;
+      11'b00100000000: n3298_o = 4'b1011;
+      11'b00010000000: n3298_o = 4'b0000;
+      11'b00001000000: n3298_o = n3210_o;
+      11'b00000100000: n3298_o = n3187_o;
+      11'b00000010000: n3298_o = n3165_o;
+      11'b00000001000: n3298_o = 4'b1000;
+      11'b00000000100: n3298_o = 4'b0011;
+      11'b00000000010: n3298_o = n3001_o;
+      11'b00000000001: n3298_o = n2977_o;
+      default: n3298_o = n3279_o;
+    endcase
+  assign n3299_o = {n2887_o, n2886_o, n2885_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3300_o = n3299_o;
+      11'b01000000000: n3300_o = n3299_o;
+      11'b00100000000: n3300_o = n3299_o;
+      11'b00010000000: n3300_o = n3299_o;
+      11'b00001000000: n3300_o = n3299_o;
+      11'b00000100000: n3300_o = n3299_o;
+      11'b00000010000: n3300_o = n3299_o;
+      11'b00000001000: n3300_o = n3299_o;
+      11'b00000000100: n3300_o = n3299_o;
+      11'b00000000010: n3300_o = n3299_o;
+      11'b00000000001: n3300_o = n2980_o;
+      default: n3300_o = n3299_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3301_o = n2888_o;
+      11'b01000000000: n3301_o = n2888_o;
+      11'b00100000000: n3301_o = n2888_o;
+      11'b00010000000: n3301_o = n2888_o;
+      11'b00001000000: n3301_o = n3211_o;
+      11'b00000100000: n3301_o = n2888_o;
+      11'b00000010000: n3301_o = n3021_o;
+      11'b00000001000: n3301_o = n2888_o;
+      11'b00000000100: n3301_o = n3008_o;
+      11'b00000000010: n3301_o = n2997_o;
+      11'b00000000001: n3301_o = n2888_o;
+      default: n3301_o = n2888_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b01000000000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00100000000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00010000000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00001000000: n3302_o = n3194_o;
+      11'b00000100000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00000010000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00000001000: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00000000100: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00000000010: n3302_o = 32'b00000000000000000000000000000000;
+      11'b00000000001: n3302_o = 32'b00000000000000000000000000000000;
+      default: n3302_o = 32'b00000000000000000000000000000000;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3303_o = 1'b0;
+      11'b01000000000: n3303_o = 1'b0;
+      11'b00100000000: n3303_o = 1'b0;
+      11'b00010000000: n3303_o = 1'b0;
+      11'b00001000000: n3303_o = 1'b0;
+      11'b00000100000: n3303_o = 1'b0;
+      11'b00000010000: n3303_o = 1'b0;
+      11'b00000001000: n3303_o = 1'b0;
+      11'b00000000100: n3303_o = 1'b0;
+      11'b00000000010: n3303_o = n3002_o;
+      11'b00000000001: n3303_o = 1'b0;
+      default: n3303_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3304_o = 1'b0;
+      11'b01000000000: n3304_o = 1'b0;
+      11'b00100000000: n3304_o = 1'b0;
+      11'b00010000000: n3304_o = 1'b0;
+      11'b00001000000: n3304_o = 1'b0;
+      11'b00000100000: n3304_o = 1'b0;
+      11'b00000010000: n3304_o = 1'b0;
+      11'b00000001000: n3304_o = 1'b0;
+      11'b00000000100: n3304_o = 1'b1;
+      11'b00000000010: n3304_o = 1'b0;
+      11'b00000000001: n3304_o = 1'b0;
+      default: n3304_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3305_o = 1'b0;
+      11'b01000000000: n3305_o = 1'b0;
+      11'b00100000000: n3305_o = 1'b0;
+      11'b00010000000: n3305_o = 1'b0;
+      11'b00001000000: n3305_o = 1'b0;
+      11'b00000100000: n3305_o = 1'b0;
+      11'b00000010000: n3305_o = pmp_fault_i;
+      11'b00000001000: n3305_o = 1'b0;
+      11'b00000000100: n3305_o = 1'b0;
+      11'b00000000010: n3305_o = 1'b0;
+      11'b00000000001: n3305_o = n2981_o;
+      default: n3305_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3306_o = 1'b0;
+      11'b01000000000: n3306_o = 1'b0;
+      11'b00100000000: n3306_o = 1'b0;
+      11'b00010000000: n3306_o = 1'b0;
+      11'b00001000000: n3306_o = n3212_o;
+      11'b00000100000: n3306_o = 1'b0;
+      11'b00000010000: n3306_o = 1'b0;
+      11'b00000001000: n3306_o = 1'b0;
+      11'b00000000100: n3306_o = 1'b0;
+      11'b00000000010: n3306_o = 1'b0;
+      11'b00000000001: n3306_o = 1'b0;
+      default: n3306_o = 1'b0;
+    endcase
+  assign n3307_o = {1'b0, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3308_o = n3307_o;
+      11'b01000000000: n3308_o = n3307_o;
+      11'b00100000000: n3308_o = n3307_o;
+      11'b00010000000: n3308_o = n3307_o;
+      11'b00001000000: n3308_o = n3307_o;
+      11'b00000100000: n3308_o = n3307_o;
+      11'b00000010000: n3308_o = n3307_o;
+      11'b00000001000: n3308_o = n3307_o;
+      11'b00000000100: n3308_o = n3307_o;
+      11'b00000000010: n3308_o = n3307_o;
+      11'b00000000001: n3308_o = n3307_o;
+      default: n3308_o = n3282_o;
+    endcase
+  assign n3309_o = n2904_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3310_o = n3309_o;
+      11'b01000000000: n3310_o = n3243_o;
+      11'b00100000000: n3310_o = n3309_o;
+      11'b00010000000: n3310_o = n3309_o;
+      11'b00001000000: n3310_o = n3195_o;
+      11'b00000100000: n3310_o = n3189_o;
+      11'b00000010000: n3310_o = n3167_o;
+      11'b00000001000: n3310_o = n3309_o;
+      11'b00000000100: n3310_o = n3309_o;
+      11'b00000000010: n3310_o = n3309_o;
+      11'b00000000001: n3310_o = n3309_o;
+      default: n3310_o = 1'b1;
+    endcase
+  assign n3311_o = n2904_o[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3312_o = n3311_o;
+      11'b01000000000: n3312_o = n3311_o;
+      11'b00100000000: n3312_o = n3311_o;
+      11'b00010000000: n3312_o = n3311_o;
+      11'b00001000000: n3312_o = n3311_o;
+      11'b00000100000: n3312_o = n3311_o;
+      11'b00000010000: n3312_o = n3311_o;
+      11'b00000001000: n3312_o = 1'b1;
+      11'b00000000100: n3312_o = n3311_o;
+      11'b00000000010: n3312_o = n3311_o;
+      11'b00000000001: n3312_o = n3311_o;
+      default: n3312_o = n3311_o;
+    endcase
+  assign n3313_o = n2904_o[19:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3314_o = n3313_o;
+      11'b01000000000: n3314_o = n3313_o;
+      11'b00100000000: n3314_o = n3313_o;
+      11'b00010000000: n3314_o = n3313_o;
+      11'b00001000000: n3314_o = n3313_o;
+      11'b00000100000: n3314_o = 3'b010;
+      11'b00000010000: n3314_o = n3169_o;
+      11'b00000001000: n3314_o = n3313_o;
+      11'b00000000100: n3314_o = n3313_o;
+      11'b00000000010: n3314_o = n3313_o;
+      11'b00000000001: n3314_o = n3313_o;
+      default: n3314_o = n3313_o;
+    endcase
+  assign n3315_o = n2904_o[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3316_o = n3315_o;
+      11'b01000000000: n3316_o = n3315_o;
+      11'b00100000000: n3316_o = n3315_o;
+      11'b00010000000: n3316_o = n3315_o;
+      11'b00001000000: n3316_o = n3315_o;
+      11'b00000100000: n3316_o = n3315_o;
+      11'b00000010000: n3316_o = n3171_o;
+      11'b00000001000: n3316_o = n3315_o;
+      11'b00000000100: n3316_o = n3315_o;
+      11'b00000000010: n3316_o = n3315_o;
+      11'b00000000001: n3316_o = n3315_o;
+      default: n3316_o = n3315_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3317_o = n2917_o;
+      11'b01000000000: n3317_o = n2917_o;
+      11'b00100000000: n3317_o = n2917_o;
+      11'b00010000000: n3317_o = n2917_o;
+      11'b00001000000: n3317_o = n2917_o;
+      11'b00000100000: n3317_o = n2917_o;
+      11'b00000010000: n3317_o = n2917_o;
+      11'b00000001000: n3317_o = n2917_o;
+      11'b00000000100: n3317_o = n2917_o;
+      11'b00000000010: n3317_o = n2917_o;
+      11'b00000000001: n3317_o = 1'b1;
+      default: n3317_o = n2917_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3318_o = n2948_o;
+      11'b01000000000: n3318_o = n2948_o;
+      11'b00100000000: n3318_o = n2948_o;
+      11'b00010000000: n3318_o = n2948_o;
+      11'b00001000000: n3318_o = n2948_o;
+      11'b00000100000: n3318_o = n2948_o;
+      11'b00000010000: n3318_o = n2948_o;
+      11'b00000001000: n3318_o = n2948_o;
+      11'b00000000100: n3318_o = n2948_o;
+      11'b00000000010: n3318_o = n2948_o;
+      11'b00000000001: n3318_o = 1'b1;
+      default: n3318_o = n2948_o;
+    endcase
+  assign n3319_o = n2904_o[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3320_o = n3319_o;
+      11'b01000000000: n3320_o = n3319_o;
+      11'b00100000000: n3320_o = n3319_o;
+      11'b00010000000: n3320_o = n3319_o;
+      11'b00001000000: n3320_o = n3319_o;
+      11'b00000100000: n3320_o = n3319_o;
+      11'b00000010000: n3320_o = n3173_o;
+      11'b00000001000: n3320_o = n3319_o;
+      11'b00000000100: n3320_o = n3319_o;
+      11'b00000000010: n3320_o = n3319_o;
+      11'b00000000001: n3320_o = n3319_o;
+      default: n3320_o = n3319_o;
+    endcase
+  assign n3321_o = n2904_o[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3322_o = n3321_o;
+      11'b01000000000: n3322_o = n3321_o;
+      11'b00100000000: n3322_o = n3321_o;
+      11'b00010000000: n3322_o = n3321_o;
+      11'b00001000000: n3322_o = n3321_o;
+      11'b00000100000: n3322_o = n3321_o;
+      11'b00000010000: n3322_o = n3175_o;
+      11'b00000001000: n3322_o = n3321_o;
+      11'b00000000100: n3322_o = n3321_o;
+      11'b00000000010: n3322_o = n3321_o;
+      11'b00000000001: n3322_o = n3321_o;
+      default: n3322_o = n3321_o;
+    endcase
+  assign n3323_o = n2904_o[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3324_o = n3323_o;
+      11'b01000000000: n3324_o = n3323_o;
+      11'b00100000000: n3324_o = n3323_o;
+      11'b00010000000: n3324_o = n3323_o;
+      11'b00001000000: n3324_o = n3323_o;
+      11'b00000100000: n3324_o = n3323_o;
+      11'b00000010000: n3324_o = n3177_o;
+      11'b00000001000: n3324_o = n3323_o;
+      11'b00000000100: n3324_o = n3323_o;
+      11'b00000000010: n3324_o = n3323_o;
+      11'b00000000001: n3324_o = n3323_o;
+      default: n3324_o = n3323_o;
+    endcase
+  assign n3325_o = n2904_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3326_o = n3325_o;
+      11'b01000000000: n3326_o = n3325_o;
+      11'b00100000000: n3326_o = n3222_o;
+      11'b00010000000: n3326_o = n3325_o;
+      11'b00001000000: n3326_o = n3325_o;
+      11'b00000100000: n3326_o = n3325_o;
+      11'b00000010000: n3326_o = n3325_o;
+      11'b00000001000: n3326_o = n3325_o;
+      11'b00000000100: n3326_o = n3325_o;
+      11'b00000000010: n3326_o = n3325_o;
+      11'b00000000001: n3326_o = n3325_o;
+      default: n3326_o = n3325_o;
+    endcase
+  assign n3327_o = n2904_o[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3328_o = n3327_o;
+      11'b01000000000: n3328_o = n3327_o;
+      11'b00100000000: n3328_o = n3327_o;
+      11'b00010000000: n3328_o = n3327_o;
+      11'b00001000000: n3328_o = n3327_o;
+      11'b00000100000: n3328_o = n3327_o;
+      11'b00000010000: n3328_o = n3179_o;
+      11'b00000001000: n3328_o = n3327_o;
+      11'b00000000100: n3328_o = n3327_o;
+      11'b00000000010: n3328_o = n3327_o;
+      11'b00000000001: n3328_o = n3327_o;
+      default: n3328_o = n3327_o;
+    endcase
+  assign n3331_o = n2904_o[15:1];
+  assign n3336_o = n2904_o[57:31];
+  assign n3337_o = n2904_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:690:5  */
+  always @*
+    case (n3295_o)
+      11'b10000000000: n3338_o = 1'b0;
+      11'b01000000000: n3338_o = 1'b0;
+      11'b00100000000: n3338_o = 1'b0;
+      11'b00010000000: n3338_o = 1'b0;
+      11'b00001000000: n3338_o = 1'b0;
+      11'b00000100000: n3338_o = 1'b0;
+      11'b00000010000: n3338_o = 1'b0;
+      11'b00000001000: n3338_o = 1'b0;
+      11'b00000000100: n3338_o = 1'b0;
+      11'b00000000010: n3338_o = 1'b0;
+      11'b00000000001: n3338_o = 1'b0;
+      default: n3338_o = n3293_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:906:31  */
+  assign n3340_o = ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:906:59  */
+  assign n3341_o = trap_ctrl[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:906:45  */
+  assign n3342_o = ~n3341_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:906:40  */
+  assign n3343_o = n3340_o & n3342_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:907:39  */
+  assign n3344_o = exe_engine[23:19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:908:39  */
+  assign n3345_o = exe_engine[28:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:909:39  */
+  assign n3346_o = exe_engine[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:910:31  */
+  assign n3347_o = ctrl[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:912:31  */
+  assign n3348_o = ctrl[19:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:913:31  */
+  assign n3349_o = ctrl[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:914:31  */
+  assign n3350_o = ctrl[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:915:31  */
+  assign n3351_o = ctrl[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:916:31  */
+  assign n3352_o = ctrl[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:917:31  */
+  assign n3353_o = ctrl[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:918:31  */
+  assign n3354_o = ctrl[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:919:31  */
+  assign n3355_o = ctrl[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:921:31  */
+  assign n3356_o = ctrl[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:922:31  */
+  assign n3357_o = ctrl[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:923:47  */
+  assign n3359_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:923:53  */
+  assign n3361_o = n3359_o == 4'b1010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:923:30  */
+  assign n3362_o = n3361_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:924:31  */
+  assign n3364_o = ctrl[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:925:30  */
+  assign n3365_o = csr[112];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:925:52  */
+  assign n3366_o = csr[113];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:925:42  */
+  assign n3367_o = n3366_o ? n3365_o : n3368_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:925:81  */
+  assign n3368_o = csr[135];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:927:39  */
+  assign n3369_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:928:39  */
+  assign n3370_o = exe_engine[35:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:931:30  */
+  assign n3371_o = csr[135];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:933:36  */
+  assign n3372_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:934:37  */
+  assign n3373_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:945:16  */
+  assign n3375_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:948:22  */
+  assign n3377_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:948:28  */
+  assign n3379_o = n3377_o == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:949:64  */
+  assign n3381_o = monitor_cnt + 10'b0000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:948:7  */
+  assign n3383_o = n3379_o ? n3381_o : 10'b0000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:957:29  */
+  assign n3388_o = monitor_cnt[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:966:32  */
+  assign n3391_o = exe_engine[35:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:7  */
+  assign n3395_o = n3391_o == 12'b100000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:26  */
+  assign n3397_o = n3391_o == 12'b100000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:26  */
+  assign n3398_o = n3395_o | n3397_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:42  */
+  assign n3400_o = n3391_o == 12'b100000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:42  */
+  assign n3401_o = n3398_o | n3400_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:58  */
+  assign n3403_o = n3391_o == 12'b100000000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:974:58  */
+  assign n3404_o = n3401_o | n3403_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:978:7  */
+  assign n3408_o = n3391_o == 12'b000000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:978:25  */
+  assign n3410_o = n3391_o == 12'b000000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:978:25  */
+  assign n3411_o = n3408_o | n3410_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:978:37  */
+  assign n3413_o = n3391_o == 12'b000000000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:978:37  */
+  assign n3414_o = n3411_o | n3413_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:7  */
+  assign n3417_o = n3391_o == 12'b001100000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:28  */
+  assign n3419_o = n3391_o == 12'b001100010000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:28  */
+  assign n3420_o = n3417_o | n3419_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:45  */
+  assign n3422_o = n3391_o == 12'b001100000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:45  */
+  assign n3423_o = n3420_o | n3422_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:60  */
+  assign n3425_o = n3391_o == 12'b001100000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:60  */
+  assign n3426_o = n3423_o | n3425_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:76  */
+  assign n3428_o = n3391_o == 12'b001100000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:76  */
+  assign n3429_o = n3426_o | n3428_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:95  */
+  assign n3431_o = n3391_o == 12'b001101000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:95  */
+  assign n3432_o = n3429_o | n3431_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:117  */
+  assign n3434_o = n3391_o == 12'b001101000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:982:117  */
+  assign n3435_o = n3432_o | n3434_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:28  */
+  assign n3437_o = n3391_o == 12'b001101000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:28  */
+  assign n3438_o = n3435_o | n3437_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:45  */
+  assign n3440_o = n3391_o == 12'b001101000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:45  */
+  assign n3441_o = n3438_o | n3440_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:60  */
+  assign n3443_o = n3391_o == 12'b001101000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:60  */
+  assign n3444_o = n3441_o | n3443_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:76  */
+  assign n3446_o = n3391_o == 12'b001101001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:76  */
+  assign n3447_o = n3444_o | n3446_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:95  */
+  assign n3449_o = n3391_o == 12'b001100100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:95  */
+  assign n3450_o = n3447_o | n3449_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:117  */
+  assign n3452_o = n3391_o == 12'b111100010001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:983:117  */
+  assign n3453_o = n3450_o | n3452_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:28  */
+  assign n3455_o = n3391_o == 12'b111100010010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:28  */
+  assign n3456_o = n3453_o | n3455_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:45  */
+  assign n3458_o = n3391_o == 12'b111100010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:45  */
+  assign n3459_o = n3456_o | n3458_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:60  */
+  assign n3461_o = n3391_o == 12'b111100010100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:60  */
+  assign n3462_o = n3459_o | n3461_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:76  */
+  assign n3464_o = n3391_o == 12'b111100010101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:76  */
+  assign n3465_o = n3462_o | n3464_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:95  */
+  assign n3467_o = n3391_o == 12'b111111000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:984:95  */
+  assign n3468_o = n3465_o | n3467_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:988:7  */
+  assign n3472_o = n3391_o == 12'b001100000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:988:29  */
+  assign n3474_o = n3391_o == 12'b001100001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:988:29  */
+  assign n3475_o = n3472_o | n3474_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:988:45  */
+  assign n3477_o = n3391_o == 12'b001100011010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:988:45  */
+  assign n3478_o = n3475_o | n3477_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:7  */
+  assign n3482_o = n3391_o == 12'b001110100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:28  */
+  assign n3484_o = n3391_o == 12'b001110100001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:28  */
+  assign n3485_o = n3482_o | n3484_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:46  */
+  assign n3487_o = n3391_o == 12'b001110100010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:46  */
+  assign n3488_o = n3485_o | n3487_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:64  */
+  assign n3490_o = n3391_o == 12'b001110100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:64  */
+  assign n3491_o = n3488_o | n3490_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:82  */
+  assign n3493_o = n3391_o == 12'b001110110000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:992:82  */
+  assign n3494_o = n3491_o | n3493_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:28  */
+  assign n3496_o = n3391_o == 12'b001110110001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:28  */
+  assign n3497_o = n3494_o | n3496_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:46  */
+  assign n3499_o = n3391_o == 12'b001110110010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:46  */
+  assign n3500_o = n3497_o | n3499_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:64  */
+  assign n3502_o = n3391_o == 12'b001110110011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:64  */
+  assign n3503_o = n3500_o | n3502_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:82  */
+  assign n3505_o = n3391_o == 12'b001110110100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:993:82  */
+  assign n3506_o = n3503_o | n3505_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:28  */
+  assign n3508_o = n3391_o == 12'b001110110101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:28  */
+  assign n3509_o = n3506_o | n3508_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:46  */
+  assign n3511_o = n3391_o == 12'b001110110110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:46  */
+  assign n3512_o = n3509_o | n3511_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:64  */
+  assign n3514_o = n3391_o == 12'b001110110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:64  */
+  assign n3515_o = n3512_o | n3514_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:82  */
+  assign n3517_o = n3391_o == 12'b001110111000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:994:82  */
+  assign n3518_o = n3515_o | n3517_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:28  */
+  assign n3520_o = n3391_o == 12'b001110111001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:28  */
+  assign n3521_o = n3518_o | n3520_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:46  */
+  assign n3523_o = n3391_o == 12'b001110111010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:46  */
+  assign n3524_o = n3521_o | n3523_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:64  */
+  assign n3526_o = n3391_o == 12'b001110111011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:64  */
+  assign n3527_o = n3524_o | n3526_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:82  */
+  assign n3529_o = n3391_o == 12'b001110111100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:995:82  */
+  assign n3530_o = n3527_o | n3529_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:28  */
+  assign n3532_o = n3391_o == 12'b001110111101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:28  */
+  assign n3533_o = n3530_o | n3532_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:46  */
+  assign n3535_o = n3391_o == 12'b001110111110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:46  */
+  assign n3536_o = n3533_o | n3535_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:64  */
+  assign n3538_o = n3391_o == 12'b001110111111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:996:64  */
+  assign n3539_o = n3536_o | n3538_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:7  */
+  assign n3543_o = n3391_o == 12'b101100000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:33  */
+  assign n3545_o = n3391_o == 12'b101100000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:33  */
+  assign n3546_o = n3543_o | n3545_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:56  */
+  assign n3548_o = n3391_o == 12'b101100000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:56  */
+  assign n3549_o = n3546_o | n3548_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:79  */
+  assign n3551_o = n3391_o == 12'b101100000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:79  */
+  assign n3552_o = n3549_o | n3551_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:102  */
+  assign n3554_o = n3391_o == 12'b101100000111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:102  */
+  assign n3555_o = n3552_o | n3554_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:125  */
+  assign n3557_o = n3391_o == 12'b101100001000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1000:125  */
+  assign n3558_o = n3555_o | n3557_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:33  */
+  assign n3560_o = n3391_o == 12'b101100001001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:33  */
+  assign n3561_o = n3558_o | n3560_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:56  */
+  assign n3563_o = n3391_o == 12'b101100001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:56  */
+  assign n3564_o = n3561_o | n3563_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:79  */
+  assign n3566_o = n3391_o == 12'b101100001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:79  */
+  assign n3567_o = n3564_o | n3566_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:102  */
+  assign n3569_o = n3391_o == 12'b101100001100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:102  */
+  assign n3570_o = n3567_o | n3569_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:125  */
+  assign n3572_o = n3391_o == 12'b101100001101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1001:125  */
+  assign n3573_o = n3570_o | n3572_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:33  */
+  assign n3575_o = n3391_o == 12'b101100001110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:33  */
+  assign n3576_o = n3573_o | n3575_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:56  */
+  assign n3578_o = n3391_o == 12'b101100001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:56  */
+  assign n3579_o = n3576_o | n3578_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:79  */
+  assign n3581_o = n3391_o == 12'b101110000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1002:79  */
+  assign n3582_o = n3579_o | n3581_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:33  */
+  assign n3584_o = n3391_o == 12'b101110000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:33  */
+  assign n3585_o = n3582_o | n3584_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:56  */
+  assign n3587_o = n3391_o == 12'b101110000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:56  */
+  assign n3588_o = n3585_o | n3587_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:79  */
+  assign n3590_o = n3391_o == 12'b101110000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:79  */
+  assign n3591_o = n3588_o | n3590_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:102  */
+  assign n3593_o = n3391_o == 12'b101110000111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:102  */
+  assign n3594_o = n3591_o | n3593_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:125  */
+  assign n3596_o = n3391_o == 12'b101110001000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1003:125  */
+  assign n3597_o = n3594_o | n3596_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:33  */
+  assign n3599_o = n3391_o == 12'b101110001001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:33  */
+  assign n3600_o = n3597_o | n3599_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:56  */
+  assign n3602_o = n3391_o == 12'b101110001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:56  */
+  assign n3603_o = n3600_o | n3602_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:79  */
+  assign n3605_o = n3391_o == 12'b101110001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:79  */
+  assign n3606_o = n3603_o | n3605_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:102  */
+  assign n3608_o = n3391_o == 12'b101110001100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:102  */
+  assign n3609_o = n3606_o | n3608_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:125  */
+  assign n3611_o = n3391_o == 12'b101110001101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1004:125  */
+  assign n3612_o = n3609_o | n3611_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:33  */
+  assign n3614_o = n3391_o == 12'b101110001110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:33  */
+  assign n3615_o = n3612_o | n3614_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:56  */
+  assign n3617_o = n3391_o == 12'b101110001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:56  */
+  assign n3618_o = n3615_o | n3617_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:79  */
+  assign n3620_o = n3391_o == 12'b001100100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1005:79  */
+  assign n3621_o = n3618_o | n3620_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:33  */
+  assign n3623_o = n3391_o == 12'b001100100100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:33  */
+  assign n3624_o = n3621_o | n3623_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:56  */
+  assign n3626_o = n3391_o == 12'b001100100101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:56  */
+  assign n3627_o = n3624_o | n3626_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:79  */
+  assign n3629_o = n3391_o == 12'b001100100110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:79  */
+  assign n3630_o = n3627_o | n3629_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:102  */
+  assign n3632_o = n3391_o == 12'b001100100111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:102  */
+  assign n3633_o = n3630_o | n3632_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:125  */
+  assign n3635_o = n3391_o == 12'b001100101000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1006:125  */
+  assign n3636_o = n3633_o | n3635_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:33  */
+  assign n3638_o = n3391_o == 12'b001100101001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:33  */
+  assign n3639_o = n3636_o | n3638_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:56  */
+  assign n3641_o = n3391_o == 12'b001100101010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:56  */
+  assign n3642_o = n3639_o | n3641_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:79  */
+  assign n3644_o = n3391_o == 12'b001100101011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:79  */
+  assign n3645_o = n3642_o | n3644_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:102  */
+  assign n3647_o = n3391_o == 12'b001100101100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:102  */
+  assign n3648_o = n3645_o | n3647_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:125  */
+  assign n3650_o = n3391_o == 12'b001100101101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1007:125  */
+  assign n3651_o = n3648_o | n3650_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1008:33  */
+  assign n3653_o = n3391_o == 12'b001100101110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1008:33  */
+  assign n3654_o = n3651_o | n3653_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1008:56  */
+  assign n3656_o = n3391_o == 12'b001100101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1008:56  */
+  assign n3657_o = n3654_o | n3656_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:7  */
+  assign n3661_o = n3391_o == 12'b110000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:24  */
+  assign n3663_o = n3391_o == 12'b101100000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:24  */
+  assign n3664_o = n3661_o | n3663_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:39  */
+  assign n3666_o = n3391_o == 12'b110000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:39  */
+  assign n3667_o = n3664_o | n3666_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:55  */
+  assign n3669_o = n3391_o == 12'b101100000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:55  */
+  assign n3670_o = n3667_o | n3669_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:72  */
+  assign n3672_o = n3391_o == 12'b110010000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:72  */
+  assign n3673_o = n3670_o | n3672_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:87  */
+  assign n3675_o = n3391_o == 12'b101110000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:87  */
+  assign n3676_o = n3673_o | n3675_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:103  */
+  assign n3678_o = n3391_o == 12'b110010000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:103  */
+  assign n3679_o = n3676_o | n3678_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:120  */
+  assign n3681_o = n3391_o == 12'b101110000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1012:120  */
+  assign n3682_o = n3679_o | n3681_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1016:7  */
+  assign n3686_o = n3391_o == 12'b011110110000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1016:23  */
+  assign n3688_o = n3391_o == 12'b011110110001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1016:23  */
+  assign n3689_o = n3686_o | n3688_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1016:35  */
+  assign n3691_o = n3391_o == 12'b011110110010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1016:35  */
+  assign n3692_o = n3689_o | n3691_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:7  */
+  assign n3696_o = n3391_o == 12'b011110100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:26  */
+  assign n3698_o = n3391_o == 12'b011110100001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:26  */
+  assign n3699_o = n3696_o | n3698_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:41  */
+  assign n3701_o = n3391_o == 12'b011110100010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:41  */
+  assign n3702_o = n3699_o | n3701_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:56  */
+  assign n3704_o = n3391_o == 12'b011110100100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1020:56  */
+  assign n3705_o = n3702_o | n3704_o;
+  assign n3707_o = {n3705_o, n3692_o, n3682_o, n3657_o, n3539_o, n3478_o, n3468_o, n3414_o, n3404_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:971:5  */
+  always @*
+    case (n3707_o)
+      9'b100000000: n3708_o = 1'b0;
+      9'b010000000: n3708_o = 1'b0;
+      9'b001000000: n3708_o = 1'b0;
+      9'b000100000: n3708_o = 1'b0;
+      9'b000010000: n3708_o = 1'b1;
+      9'b000001000: n3708_o = 1'b0;
+      9'b000000100: n3708_o = 1'b1;
+      9'b000000010: n3708_o = 1'b0;
+      9'b000000001: n3708_o = 1'b0;
+      default: n3708_o = 1'b0;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1032:19  */
+  assign n3709_o = n3391_o[11:10];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1032:34  */
+  assign n3711_o = n3709_o == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1033:23  */
+  assign n3712_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1033:70  */
+  assign n3714_o = n3712_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1034:23  */
+  assign n3715_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1034:70  */
+  assign n3717_o = n3715_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1033:89  */
+  assign n3718_o = n3714_o | n3717_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1035:23  */
+  assign n3719_o = exe_engine[23:19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1035:64  */
+  assign n3721_o = n3719_o != 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1034:89  */
+  assign n3722_o = n3718_o | n3721_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1032:42  */
+  assign n3723_o = n3722_o & n3711_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1032:5  */
+  assign n3726_o = n3723_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:22  */
+  assign n3730_o = n3391_o[9:8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:35  */
+  assign n3732_o = n3730_o != 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:53  */
+  assign n3733_o = csr[135];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:67  */
+  assign n3734_o = ~n3733_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:44  */
+  assign n3735_o = n3734_o & n3732_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1052:5  */
+  assign n3738_o = n3735_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1066:23  */
+  assign n3741_o = exe_engine[10:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1068:7  */
+  assign n3743_o = n3741_o == 7'b0110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1068:25  */
+  assign n3745_o = n3741_o == 7'b0010111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1068:25  */
+  assign n3746_o = n3743_o | n3745_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1068:42  */
+  assign n3748_o = n3741_o == 7'b1101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1068:42  */
+  assign n3749_o = n3746_o | n3748_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1072:26  */
+  assign n3750_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1072:73  */
+  assign n3752_o = n3750_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1072:9  */
+  assign n3755_o = n3752_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1071:7  */
+  assign n3757_o = n3741_o == 7'b1100111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1077:27  */
+  assign n3758_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:11  */
+  assign n3760_o = n3758_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:29  */
+  assign n3762_o = n3758_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:29  */
+  assign n3763_o = n3760_o | n3762_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:44  */
+  assign n3765_o = n3758_o == 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:44  */
+  assign n3766_o = n3763_o | n3765_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:59  */
+  assign n3768_o = n3758_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:59  */
+  assign n3769_o = n3766_o | n3768_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:74  */
+  assign n3771_o = n3758_o == 3'b110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:74  */
+  assign n3772_o = n3769_o | n3771_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:90  */
+  assign n3774_o = n3758_o == 3'b111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1078:90  */
+  assign n3775_o = n3772_o | n3774_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1077:9  */
+  always @*
+    case (n3775_o)
+      1'b1: n3778_o = 1'b0;
+      default: n3778_o = 1'b1;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1076:7  */
+  assign n3780_o = n3741_o == 7'b1100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1083:27  */
+  assign n3781_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:11  */
+  assign n3783_o = n3781_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:28  */
+  assign n3785_o = n3781_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:28  */
+  assign n3786_o = n3783_o | n3785_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:42  */
+  assign n3788_o = n3781_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:42  */
+  assign n3789_o = n3786_o | n3788_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:56  */
+  assign n3791_o = n3781_o == 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:56  */
+  assign n3792_o = n3789_o | n3791_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:71  */
+  assign n3794_o = n3781_o == 3'b101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1084:71  */
+  assign n3795_o = n3792_o | n3794_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1083:9  */
+  always @*
+    case (n3795_o)
+      1'b1: n3798_o = 1'b0;
+      default: n3798_o = 1'b1;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1082:7  */
+  assign n3800_o = n3741_o == 7'b0000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1089:27  */
+  assign n3801_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1090:11  */
+  assign n3803_o = n3801_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1090:28  */
+  assign n3805_o = n3801_o == 3'b001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1090:28  */
+  assign n3806_o = n3803_o | n3805_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1090:42  */
+  assign n3808_o = n3801_o == 3'b010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1090:42  */
+  assign n3809_o = n3806_o | n3808_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1089:9  */
+  always @*
+    case (n3809_o)
+      1'b1: n3812_o = 1'b0;
+      default: n3812_o = 1'b1;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1088:7  */
+  assign n3814_o = n3741_o == 7'b0100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1094:7  */
+  assign n3816_o = n3741_o == 7'b0101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:7  */
+  assign n3818_o = n3741_o == 7'b0110011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:25  */
+  assign n3820_o = n3741_o == 7'b0010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:25  */
+  assign n3821_o = n3818_o | n3820_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:41  */
+  assign n3823_o = n3741_o == 7'b1010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:41  */
+  assign n3824_o = n3821_o | n3823_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:56  */
+  assign n3826_o = n3741_o == 7'b0001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:56  */
+  assign n3827_o = n3824_o | n3826_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:73  */
+  assign n3829_o = n3741_o == 7'b0101011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1102:73  */
+  assign n3830_o = n3827_o | n3829_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1106:26  */
+  assign n3831_o = exe_engine[18:17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1106:75  */
+  assign n3833_o = n3831_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1106:9  */
+  assign n3836_o = n3833_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1105:7  */
+  assign n3838_o = n3741_o == 7'b0001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1111:26  */
+  assign n3839_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1111:73  */
+  assign n3841_o = n3839_o == 3'b000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:28  */
+  assign n3842_o = exe_engine[23:19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:69  */
+  assign n3844_o = n3842_o == 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:98  */
+  assign n3845_o = exe_engine[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:137  */
+  assign n3847_o = n3845_o == 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:80  */
+  assign n3848_o = n3847_o & n3844_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1113:31  */
+  assign n3849_o = exe_engine[35:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1114:15  */
+  assign n3851_o = n3849_o == 12'b000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1115:15  */
+  assign n3853_o = n3849_o == 12'b000000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1116:64  */
+  assign n3854_o = csr[134];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1116:56  */
+  assign n3855_o = ~n3854_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1116:89  */
+  assign n3856_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1116:75  */
+  assign n3857_o = n3855_o | n3856_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1116:15  */
+  assign n3859_o = n3849_o == 12'b001100000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1117:70  */
+  assign n3860_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1117:55  */
+  assign n3861_o = ~n3860_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1117:15  */
+  assign n3863_o = n3849_o == 12'b011110110010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1118:64  */
+  assign n3864_o = csr[134];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1118:56  */
+  assign n3865_o = ~n3864_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1118:83  */
+  assign n3866_o = csr[114];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1118:75  */
+  assign n3867_o = n3865_o & n3866_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1118:15  */
+  assign n3869_o = n3849_o == 12'b000100000101;
+  assign n3870_o = {n3869_o, n3863_o, n3859_o, n3853_o, n3851_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1113:13  */
+  always @*
+    case (n3870_o)
+      5'b10000: n3874_o = n3867_o;
+      5'b01000: n3874_o = n3861_o;
+      5'b00100: n3874_o = n3857_o;
+      5'b00010: n3874_o = 1'b0;
+      5'b00001: n3874_o = 1'b0;
+      default: n3874_o = 1'b1;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1112:11  */
+  assign n3876_o = n3848_o ? n3874_o : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1122:26  */
+  assign n3878_o = csr_valid == 3'b111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1122:53  */
+  assign n3879_o = exe_engine[18:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1122:100  */
+  assign n3881_o = n3879_o != 3'b100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1122:35  */
+  assign n3882_o = n3881_o & n3878_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1122:9  */
+  assign n3885_o = n3882_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1111:9  */
+  assign n3886_o = n3841_o ? n3876_o : n3885_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1110:7  */
+  assign n3888_o = n3741_o == 7'b1110011;
+  assign n3889_o = {n3888_o, n3838_o, n3830_o, n3816_o, n3814_o, n3800_o, n3780_o, n3757_o, n3749_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1066:5  */
+  always @*
+    case (n3889_o)
+      9'b100000000: n3894_o = n3886_o;
+      9'b010000000: n3894_o = n3836_o;
+      9'b001000000: n3894_o = 1'b0;
+      9'b000100000: n3894_o = 1'b1;
+      9'b000010000: n3894_o = n3812_o;
+      9'b000001000: n3894_o = n3798_o;
+      9'b000000100: n3894_o = n3778_o;
+      9'b000000010: n3894_o = n3755_o;
+      9'b000000001: n3894_o = 1'b0;
+      default: n3894_o = 1'b1;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:47  */
+  assign n3898_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:53  */
+  assign n3900_o = n3898_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:82  */
+  assign n3901_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:88  */
+  assign n3903_o = n3901_o == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:67  */
+  assign n3904_o = n3900_o | n3903_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1136:55  */
+  assign n3905_o = monitor_exc | illegal_cmd;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:104  */
+  assign n3906_o = n3905_o & n3904_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1135:29  */
+  assign n3907_o = n3906_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1147:16  */
+  assign n3910_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:60  */
+  assign n3913_o = trap_ctrl[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:87  */
+  assign n3914_o = lsu_err_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:75  */
+  assign n3915_o = n3913_o | n3914_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:117  */
+  assign n3916_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:103  */
+  assign n3917_o = ~n3916_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1159:98  */
+  assign n3918_o = n3915_o & n3917_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:60  */
+  assign n3919_o = trap_ctrl[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:87  */
+  assign n3920_o = lsu_err_i[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:75  */
+  assign n3921_o = n3919_o | n3920_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:117  */
+  assign n3922_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:103  */
+  assign n3923_o = ~n3922_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1160:98  */
+  assign n3924_o = n3921_o & n3923_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:60  */
+  assign n3925_o = trap_ctrl[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:88  */
+  assign n3926_o = trap_ctrl[102];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:75  */
+  assign n3927_o = n3925_o | n3926_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:117  */
+  assign n3928_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:103  */
+  assign n3929_o = ~n3928_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1161:98  */
+  assign n3930_o = n3927_o & n3929_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:61  */
+  assign n3931_o = trap_ctrl[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:89  */
+  assign n3932_o = lsu_err_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:77  */
+  assign n3933_o = n3931_o | n3932_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:119  */
+  assign n3934_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:105  */
+  assign n3935_o = ~n3934_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1164:100  */
+  assign n3936_o = n3933_o & n3935_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:61  */
+  assign n3937_o = trap_ctrl[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:89  */
+  assign n3938_o = lsu_err_i[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:77  */
+  assign n3939_o = n3937_o | n3938_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:119  */
+  assign n3940_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:105  */
+  assign n3941_o = ~n3940_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1165:100  */
+  assign n3942_o = n3939_o & n3941_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:61  */
+  assign n3943_o = trap_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:90  */
+  assign n3944_o = trap_ctrl[101];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:77  */
+  assign n3945_o = n3943_o | n3944_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:119  */
+  assign n3946_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:105  */
+  assign n3947_o = ~n3946_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1166:100  */
+  assign n3948_o = n3945_o & n3947_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:61  */
+  assign n3949_o = trap_ctrl[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:90  */
+  assign n3950_o = trap_ctrl[104];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:77  */
+  assign n3951_o = n3949_o | n3950_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:119  */
+  assign n3952_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:105  */
+  assign n3953_o = ~n3952_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1169:100  */
+  assign n3954_o = n3951_o & n3953_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:61  */
+  assign n3955_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:90  */
+  assign n3956_o = trap_ctrl[103];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:77  */
+  assign n3957_o = n3955_o | n3956_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:119  */
+  assign n3958_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:105  */
+  assign n3959_o = ~n3958_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1170:100  */
+  assign n3960_o = n3957_o & n3959_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:62  */
+  assign n3961_o = trap_ctrl[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:90  */
+  assign n3962_o = trap_ctrl[105];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:77  */
+  assign n3963_o = n3961_o | n3962_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:111  */
+  assign n3964_o = trap_ctrl[106];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:131  */
+  assign n3965_o = csr[424];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:123  */
+  assign n3966_o = ~n3965_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:118  */
+  assign n3967_o = n3964_o & n3966_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:97  */
+  assign n3968_o = n3963_o | n3967_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:167  */
+  assign n3969_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:153  */
+  assign n3970_o = ~n3969_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1179:148  */
+  assign n3971_o = n3968_o & n3970_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:62  */
+  assign n3972_o = trap_ctrl[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:93  */
+  assign n3973_o = debug_ctrl[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:79  */
+  assign n3974_o = n3972_o | n3973_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:124  */
+  assign n3975_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:110  */
+  assign n3976_o = ~n3975_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1183:105  */
+  assign n3977_o = n3974_o & n3976_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:62  */
+  assign n3978_o = trap_ctrl[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:93  */
+  assign n3979_o = debug_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:79  */
+  assign n3980_o = n3978_o | n3979_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:124  */
+  assign n3981_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:110  */
+  assign n3982_o = ~n3981_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1184:105  */
+  assign n3983_o = n3980_o & n3982_o;
+  assign n3984_o = {n3983_o, n3977_o, n3936_o, n3942_o, n3918_o, n3924_o, n3971_o, n3954_o, n3930_o, n3960_o, n3948_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1193:16  */
+  assign n3990_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1204:56  */
+  assign n3994_o = irq_machine_i[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1205:56  */
+  assign n3995_o = irq_machine_i[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1206:56  */
+  assign n3996_o = irq_machine_i[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:61  */
+  assign n3999_o = trap_ctrl[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:85  */
+  assign n4000_o = csr[115];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:77  */
+  assign n4001_o = n3999_o & n4000_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:108  */
+  assign n4002_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:141  */
+  assign n4003_o = trap_ctrl[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:120  */
+  assign n4004_o = n4002_o & n4003_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1222:94  */
+  assign n4005_o = n4001_o | n4004_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:61  */
+  assign n4006_o = trap_ctrl[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:85  */
+  assign n4007_o = csr[116];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:77  */
+  assign n4008_o = n4006_o & n4007_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:108  */
+  assign n4009_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:141  */
+  assign n4010_o = trap_ctrl[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:120  */
+  assign n4011_o = n4009_o & n4010_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1223:94  */
+  assign n4012_o = n4008_o | n4011_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:61  */
+  assign n4013_o = trap_ctrl[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:85  */
+  assign n4014_o = csr[117];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:77  */
+  assign n4015_o = n4013_o & n4014_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:108  */
+  assign n4016_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:141  */
+  assign n4017_o = trap_ctrl[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:120  */
+  assign n4018_o = n4016_o & n4017_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1224:94  */
+  assign n4019_o = n4015_o | n4018_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4020_o = trap_ctrl[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4021_o = csr[118];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4022_o = n4020_o & n4021_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4023_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4024_o = trap_ctrl[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4025_o = n4023_o & n4024_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4026_o = n4022_o | n4025_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4027_o = trap_ctrl[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4028_o = csr[119];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4029_o = n4027_o & n4028_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4030_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4031_o = trap_ctrl[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4032_o = n4030_o & n4031_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4033_o = n4029_o | n4032_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4034_o = trap_ctrl[17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4035_o = csr[120];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4036_o = n4034_o & n4035_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4037_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4038_o = trap_ctrl[38];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4039_o = n4037_o & n4038_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4040_o = n4036_o | n4039_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4041_o = trap_ctrl[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4042_o = csr[121];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4043_o = n4041_o & n4042_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4044_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4045_o = trap_ctrl[39];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4046_o = n4044_o & n4045_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4047_o = n4043_o | n4046_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4048_o = trap_ctrl[19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4049_o = csr[122];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4050_o = n4048_o & n4049_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4051_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4052_o = trap_ctrl[40];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4053_o = n4051_o & n4052_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4054_o = n4050_o | n4053_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4055_o = trap_ctrl[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4056_o = csr[123];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4057_o = n4055_o & n4056_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4058_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4059_o = trap_ctrl[41];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4060_o = n4058_o & n4059_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4061_o = n4057_o | n4060_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4062_o = trap_ctrl[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4063_o = csr[124];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4064_o = n4062_o & n4063_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4065_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4066_o = trap_ctrl[42];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4067_o = n4065_o & n4066_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4068_o = n4064_o | n4067_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4069_o = trap_ctrl[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4070_o = csr[125];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4071_o = n4069_o & n4070_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4072_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4073_o = trap_ctrl[43];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4074_o = n4072_o & n4073_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4075_o = n4071_o | n4074_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4076_o = trap_ctrl[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4077_o = csr[126];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4078_o = n4076_o & n4077_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4079_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4080_o = trap_ctrl[44];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4081_o = n4079_o & n4080_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4082_o = n4078_o | n4081_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4083_o = trap_ctrl[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4084_o = csr[127];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4085_o = n4083_o & n4084_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4086_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4087_o = trap_ctrl[45];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4088_o = n4086_o & n4087_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4089_o = n4085_o | n4088_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4090_o = trap_ctrl[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4091_o = csr[128];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4092_o = n4090_o & n4091_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4093_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4094_o = trap_ctrl[46];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4095_o = n4093_o & n4094_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4096_o = n4092_o | n4095_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4097_o = trap_ctrl[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4098_o = csr[129];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4099_o = n4097_o & n4098_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4100_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4101_o = trap_ctrl[47];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4102_o = n4100_o & n4101_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4103_o = n4099_o | n4102_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4104_o = trap_ctrl[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4105_o = csr[130];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4106_o = n4104_o & n4105_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4107_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4108_o = trap_ctrl[48];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4109_o = n4107_o & n4108_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4110_o = n4106_o | n4109_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4111_o = trap_ctrl[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4112_o = csr[131];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4113_o = n4111_o & n4112_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4114_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4115_o = trap_ctrl[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4116_o = n4114_o & n4115_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4117_o = n4113_o | n4116_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4118_o = trap_ctrl[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4119_o = csr[132];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4120_o = n4118_o & n4119_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4121_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4122_o = trap_ctrl[50];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4123_o = n4121_o & n4122_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4124_o = n4120_o | n4123_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:64  */
+  assign n4125_o = trap_ctrl[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:97  */
+  assign n4126_o = csr[133];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:81  */
+  assign n4127_o = n4125_o & n4126_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:116  */
+  assign n4128_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:149  */
+  assign n4129_o = trap_ctrl[51];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:128  */
+  assign n4130_o = n4128_o & n4129_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1228:102  */
+  assign n4131_o = n4127_o | n4130_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1232:54  */
+  assign n4132_o = debug_ctrl[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1232:78  */
+  assign n4133_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1232:111  */
+  assign n4134_o = trap_ctrl[52];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1232:90  */
+  assign n4135_o = n4133_o & n4134_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1232:64  */
+  assign n4136_o = n4132_o | n4135_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1233:54  */
+  assign n4137_o = debug_ctrl[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1233:78  */
+  assign n4138_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1233:111  */
+  assign n4139_o = trap_ctrl[53];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1233:90  */
+  assign n4140_o = n4138_o & n4139_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1233:64  */
+  assign n4141_o = n4137_o | n4140_o;
+  assign n4142_o = {n4141_o, n4136_o, n4131_o, n4124_o, n4117_o, n4110_o, n4103_o, n4096_o, n4089_o, n4082_o, n4075_o, n4068_o, n4061_o, n4054_o, n4047_o, n4040_o, n4033_o, n4026_o, n4012_o, n4019_o, n4005_o, 1'b0, 1'b0, irq_fast_i, n3995_o, n3996_o, n3994_o};
+  assign n4145_o = {21'b000000000000000000000, 21'b000000000000000000000};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1242:16  */
+  assign n4149_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1247:31  */
+  assign n4153_o = trap_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1248:31  */
+  assign n4155_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1249:31  */
+  assign n4157_o = trap_ctrl[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1250:31  */
+  assign n4159_o = trap_ctrl[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1250:120  */
+  assign n4161_o = csr[134];
+  assign n4167_o = {n4161_o, n4161_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1250:102  */
+  assign n4170_o = {5'b00010, n4167_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1251:31  */
+  assign n4171_o = trap_ctrl[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1252:31  */
+  assign n4173_o = trap_ctrl[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1253:31  */
+  assign n4175_o = trap_ctrl[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1254:31  */
+  assign n4177_o = trap_ctrl[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1255:31  */
+  assign n4179_o = trap_ctrl[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1257:31  */
+  assign n4181_o = trap_ctrl[52];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1258:31  */
+  assign n4183_o = trap_ctrl[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1259:31  */
+  assign n4185_o = trap_ctrl[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1260:31  */
+  assign n4187_o = trap_ctrl[53];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1262:31  */
+  assign n4189_o = trap_ctrl[36];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1263:31  */
+  assign n4191_o = trap_ctrl[37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1264:31  */
+  assign n4193_o = trap_ctrl[38];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1265:31  */
+  assign n4195_o = trap_ctrl[39];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1266:31  */
+  assign n4197_o = trap_ctrl[40];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1267:31  */
+  assign n4199_o = trap_ctrl[41];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1268:31  */
+  assign n4201_o = trap_ctrl[42];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1269:31  */
+  assign n4203_o = trap_ctrl[43];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1270:31  */
+  assign n4205_o = trap_ctrl[44];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1271:31  */
+  assign n4207_o = trap_ctrl[45];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1272:31  */
+  assign n4209_o = trap_ctrl[46];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1273:31  */
+  assign n4211_o = trap_ctrl[47];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1274:31  */
+  assign n4213_o = trap_ctrl[48];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1275:31  */
+  assign n4215_o = trap_ctrl[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1276:31  */
+  assign n4217_o = trap_ctrl[50];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1277:31  */
+  assign n4219_o = trap_ctrl[51];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1279:31  */
+  assign n4221_o = trap_ctrl[35];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1280:31  */
+  assign n4223_o = trap_ctrl[33];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1281:31  */
+  assign n4225_o = trap_ctrl[34];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1281:7  */
+  assign n4227_o = n4225_o ? 7'b1000111 : 7'b0000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1280:7  */
+  assign n4228_o = n4223_o ? 7'b1000011 : n4227_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1279:7  */
+  assign n4229_o = n4221_o ? 7'b1001011 : n4228_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1277:7  */
+  assign n4230_o = n4219_o ? 7'b1011111 : n4229_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1276:7  */
+  assign n4231_o = n4217_o ? 7'b1011110 : n4230_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1275:7  */
+  assign n4232_o = n4215_o ? 7'b1011101 : n4231_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1274:7  */
+  assign n4233_o = n4213_o ? 7'b1011100 : n4232_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1273:7  */
+  assign n4234_o = n4211_o ? 7'b1011011 : n4233_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1272:7  */
+  assign n4235_o = n4209_o ? 7'b1011010 : n4234_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1271:7  */
+  assign n4236_o = n4207_o ? 7'b1011001 : n4235_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1270:7  */
+  assign n4237_o = n4205_o ? 7'b1011000 : n4236_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1269:7  */
+  assign n4238_o = n4203_o ? 7'b1010111 : n4237_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1268:7  */
+  assign n4239_o = n4201_o ? 7'b1010110 : n4238_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1267:7  */
+  assign n4240_o = n4199_o ? 7'b1010101 : n4239_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1266:7  */
+  assign n4241_o = n4197_o ? 7'b1010100 : n4240_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1265:7  */
+  assign n4242_o = n4195_o ? 7'b1010011 : n4241_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1264:7  */
+  assign n4243_o = n4193_o ? 7'b1010010 : n4242_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1263:7  */
+  assign n4244_o = n4191_o ? 7'b1010001 : n4243_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1262:7  */
+  assign n4245_o = n4189_o ? 7'b1010000 : n4244_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1260:7  */
+  assign n4246_o = n4187_o ? 7'b1100100 : n4245_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1259:7  */
+  assign n4247_o = n4185_o ? 7'b0100001 : n4246_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1258:7  */
+  assign n4248_o = n4183_o ? 7'b0100010 : n4247_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1257:7  */
+  assign n4249_o = n4181_o ? 7'b1100011 : n4248_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1255:7  */
+  assign n4250_o = n4179_o ? 7'b0000101 : n4249_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1254:7  */
+  assign n4251_o = n4177_o ? 7'b0000111 : n4250_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1253:7  */
+  assign n4252_o = n4175_o ? 7'b0000100 : n4251_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1252:7  */
+  assign n4253_o = n4173_o ? 7'b0000110 : n4252_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1251:7  */
+  assign n4254_o = n4171_o ? 7'b0000011 : n4253_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1250:7  */
+  assign n4255_o = n4159_o ? n4170_o : n4254_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1249:7  */
+  assign n4256_o = n4157_o ? 7'b0000000 : n4255_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1248:7  */
+  assign n4257_o = n4155_o ? 7'b0000010 : n4256_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1247:7  */
+  assign n4258_o = n4153_o ? 7'b0000001 : n4257_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1287:31  */
+  assign n4263_o = exe_engine[100:69];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1287:56  */
+  assign n4264_o = trap_ctrl[63];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1287:35  */
+  assign n4265_o = n4264_o ? n4263_o : n4266_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1287:102  */
+  assign n4266_o = exe_engine[68:37];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1294:16  */
+  assign n4268_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1299:21  */
+  assign n4272_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1299:33  */
+  assign n4273_o = ~n4272_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1300:23  */
+  assign n4274_o = trap_ctrl[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1300:65  */
+  assign n4276_o = trap_ctrl[56:54];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4282_o = n4276_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4284_o = 1'b0 | n4282_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4286_o = n4276_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4287_o = n4284_o | n4286_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4288_o = n4276_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4289_o = n4287_o | n4288_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1300:39  */
+  assign n4290_o = n4274_o | n4289_o;
+  assign n4292_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1300:9  */
+  assign n4293_o = n4290_o ? 1'b1 : n4292_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1304:23  */
+  assign n4294_o = trap_ctrl[97];
+  assign n4296_o = trap_ctrl[96];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1304:9  */
+  assign n4297_o = n4294_o ? 1'b0 : n4296_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1299:7  */
+  assign n4298_o = n4273_o ? n4293_o : n4297_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1309:22  */
+  assign n4299_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1309:28  */
+  assign n4301_o = n4299_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1311:24  */
+  assign n4303_o = trap_ctrl[97];
+  assign n4305_o = trap_ctrl[98];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1311:7  */
+  assign n4306_o = n4303_o ? 1'b1 : n4305_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1309:7  */
+  assign n4307_o = n4301_o ? 1'b0 : n4306_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1318:57  */
+  assign n4317_o = trap_ctrl[10:0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4323_o = n4317_o[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4325_o = 1'b0 | n4323_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4327_o = n4317_o[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4328_o = n4325_o | n4327_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4329_o = n4317_o[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4330_o = n4328_o | n4329_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4331_o = n4317_o[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4332_o = n4330_o | n4331_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4333_o = n4317_o[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4334_o = n4332_o | n4333_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4335_o = n4317_o[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4336_o = n4334_o | n4335_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4337_o = n4317_o[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4338_o = n4336_o | n4337_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4339_o = n4317_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4340_o = n4338_o | n4339_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4341_o = n4317_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4342_o = n4340_o | n4341_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4343_o = n4317_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4344_o = n4342_o | n4343_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4345_o = n4317_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4346_o = n4344_o | n4345_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1318:29  */
+  assign n4347_o = n4346_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1322:17  */
+  assign n4350_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1322:23  */
+  assign n4352_o = n4350_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1323:35  */
+  assign n4354_o = trap_ctrl[51:33];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4360_o = n4354_o[18];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4362_o = 1'b0 | n4360_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4364_o = n4354_o[17];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4365_o = n4362_o | n4364_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4366_o = n4354_o[16];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4367_o = n4365_o | n4366_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4368_o = n4354_o[15];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4369_o = n4367_o | n4368_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4370_o = n4354_o[14];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4371_o = n4369_o | n4370_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4372_o = n4354_o[13];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4373_o = n4371_o | n4372_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4374_o = n4354_o[12];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4375_o = n4373_o | n4374_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4376_o = n4354_o[11];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4377_o = n4375_o | n4376_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4378_o = n4354_o[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4379_o = n4377_o | n4378_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4380_o = n4354_o[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4381_o = n4379_o | n4380_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4382_o = n4354_o[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4383_o = n4381_o | n4382_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4384_o = n4354_o[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4385_o = n4383_o | n4384_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4386_o = n4354_o[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4387_o = n4385_o | n4386_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4388_o = n4354_o[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4389_o = n4387_o | n4388_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4390_o = n4354_o[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4391_o = n4389_o | n4390_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4392_o = n4354_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4393_o = n4391_o | n4392_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4394_o = n4354_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4395_o = n4393_o | n4394_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4396_o = n4354_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4397_o = n4395_o | n4396_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4398_o = n4354_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4399_o = n4397_o | n4398_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1322:37  */
+  assign n4400_o = n4399_o & n4352_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1324:11  */
+  assign n4401_o = csr[110];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1324:38  */
+  assign n4402_o = csr[134];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1324:48  */
+  assign n4403_o = ~n4402_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1324:30  */
+  assign n4404_o = n4401_o | n4403_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1323:80  */
+  assign n4405_o = n4404_o & n4400_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1325:17  */
+  assign n4406_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1325:21  */
+  assign n4407_o = ~n4406_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1324:66  */
+  assign n4408_o = n4407_o & n4405_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1325:37  */
+  assign n4409_o = csr[322];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1325:47  */
+  assign n4410_o = ~n4409_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1325:28  */
+  assign n4411_o = n4410_o & n4408_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1321:32  */
+  assign n4412_o = n4411_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:18  */
+  assign n4415_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:24  */
+  assign n4417_o = n4415_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:53  */
+  assign n4418_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:59  */
+  assign n4420_o = n4418_o == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:38  */
+  assign n4421_o = n4417_o | n4420_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1330:23  */
+  assign n4422_o = trap_ctrl[52];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1329:75  */
+  assign n4423_o = n4422_o & n4421_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1328:32  */
+  assign n4424_o = n4423_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1334:18  */
+  assign n4427_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1334:24  */
+  assign n4429_o = n4427_o == 4'b0101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1335:18  */
+  assign n4430_o = trap_ctrl[98];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1335:53  */
+  assign n4431_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1335:59  */
+  assign n4433_o = n4431_o == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1335:37  */
+  assign n4434_o = n4433_o & n4430_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1334:38  */
+  assign n4435_o = n4429_o | n4434_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1336:23  */
+  assign n4436_o = trap_ctrl[53];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1335:76  */
+  assign n4437_o = n4436_o & n4435_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1333:32  */
+  assign n4438_o = n4437_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1343:16  */
+  assign n4441_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1346:22  */
+  assign n4443_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1346:28  */
+  assign n4445_o = n4443_o == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1347:15  */
+  assign n4446_o = ipb[73:72];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1347:20  */
+  assign n4448_o = n4446_o != 2'b11;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1346:40  */
+  assign n4449_o = n4448_o & n4445_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1348:21  */
+  assign n4450_o = trap_ctrl[100];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1348:28  */
+  assign n4451_o = ~n4450_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1347:29  */
+  assign n4452_o = n4451_o & n4449_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1346:7  */
+  assign n4455_o = n4452_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1357:45  */
+  assign n4461_o = trap_ctrl[53:33];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4467_o = n4461_o[20];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4469_o = 1'b0 | n4467_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4471_o = n4461_o[19];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4472_o = n4469_o | n4471_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4473_o = n4461_o[18];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4474_o = n4472_o | n4473_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4475_o = n4461_o[17];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4476_o = n4474_o | n4475_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4477_o = n4461_o[16];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4478_o = n4476_o | n4477_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4479_o = n4461_o[15];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4480_o = n4478_o | n4479_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4481_o = n4461_o[14];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4482_o = n4480_o | n4481_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4483_o = n4461_o[13];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4484_o = n4482_o | n4483_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4485_o = n4461_o[12];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4486_o = n4484_o | n4485_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4487_o = n4461_o[11];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4488_o = n4486_o | n4487_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4489_o = n4461_o[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4490_o = n4488_o | n4489_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4491_o = n4461_o[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4492_o = n4490_o | n4491_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4493_o = n4461_o[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4494_o = n4492_o | n4493_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4495_o = n4461_o[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4496_o = n4494_o | n4495_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4497_o = n4461_o[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4498_o = n4496_o | n4497_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4499_o = n4461_o[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4500_o = n4498_o | n4499_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4501_o = n4461_o[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4502_o = n4500_o | n4501_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4503_o = n4461_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4504_o = n4502_o | n4503_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4505_o = n4461_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4506_o = n4504_o | n4505_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4507_o = n4461_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4508_o = n4506_o | n4507_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n4509_o = n4461_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n4510_o = n4508_o | n4509_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1357:68  */
+  assign n4511_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1357:54  */
+  assign n4512_o = n4510_o | n4511_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1357:79  */
+  assign n4513_o = csr[322];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1357:72  */
+  assign n4514_o = n4512_o | n4513_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1368:16  */
+  assign n4516_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1371:18  */
+  assign n4520_o = opcode == 7'b1110011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1372:34  */
+  assign n4521_o = exe_engine[35:24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1380:46  */
+  assign n4528_o = exe_engine[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1380:67  */
+  assign n4529_o = ~n4528_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1380:27  */
+  assign n4530_o = n4529_o ? rf_rs1_i : n4533_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1380:113  */
+  assign n4531_o = exe_engine[23:19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1380:98  */
+  assign n4533_o = {27'b000000000000000000000000000, n4531_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1383:21  */
+  assign n4534_o = exe_engine[17:16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1384:9  */
+  assign n4535_o = csr[109:78];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1384:28  */
+  assign n4536_o = csr[45:14];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1384:15  */
+  assign n4537_o = n4535_o | n4536_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1384:37  */
+  assign n4539_o = n4534_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1385:9  */
+  assign n4540_o = csr[109:78];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1385:28  */
+  assign n4541_o = csr[45:14];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1385:20  */
+  assign n4542_o = ~n4541_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1385:15  */
+  assign n4543_o = n4540_o & n4542_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1385:37  */
+  assign n4545_o = n4534_o == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1386:9  */
+  assign n4546_o = csr[45:14];
+  assign n4547_o = {n4545_o, n4539_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1383:3  */
+  always @*
+    case (n4547_o)
+      2'b10: n4548_o = n4543_o;
+      2'b01: n4548_o = n4537_o;
+      default: n4548_o = n4546_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1391:23  */
+  assign n4549_o = csr[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1392:40  */
+  assign n4551_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1392:46  */
+  assign n4553_o = n4551_o == 4'b1001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1392:23  */
+  assign n4554_o = n4553_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1393:23  */
+  assign n4556_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1394:23  */
+  assign n4557_o = csr[77:46];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1401:16  */
+  assign n4559_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1436:21  */
+  assign n4592_o = csr[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1436:54  */
+  assign n4593_o = trap_ctrl[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1436:33  */
+  assign n4594_o = ~n4593_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1436:28  */
+  assign n4595_o = n4592_o & n4594_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:15  */
+  assign n4596_o = csr[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1448:17  */
+  assign n4597_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1448:22  */
+  assign n4599_o = n4597_o == 12'b001100000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1449:40  */
+  assign n4600_o = csr[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1450:40  */
+  assign n4601_o = csr[53];
+  assign n4602_o = {n4601_o, n4600_o};
+  assign n4603_o = csr[111:110];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1448:9  */
+  assign n4604_o = n4599_o ? n4602_o : n4603_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1459:17  */
+  assign n4605_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1459:22  */
+  assign n4607_o = n4605_o == 12'b001100000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1460:36  */
+  assign n4608_o = csr[49];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1461:36  */
+  assign n4609_o = csr[53];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1462:36  */
+  assign n4610_o = csr[57];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1463:36  */
+  assign n4611_o = csr[77:62];
+  assign n4612_o = {n4611_o, n4609_o, n4610_o, n4608_o};
+  assign n4613_o = csr[133:115];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4614_o = n4723_o ? n4612_o : n4613_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1467:17  */
+  assign n4615_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1467:22  */
+  assign n4617_o = n4615_o == 12'b001100000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1468:33  */
+  assign n4618_o = csr[77:48];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1468:51  */
+  assign n4620_o = {n4618_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1468:68  */
+  assign n4621_o = csr[46];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1468:57  */
+  assign n4622_o = {n4620_o, n4621_o};
+  assign n4623_o = csr[205:174];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1467:9  */
+  assign n4624_o = n4617_o ? n4622_o : n4623_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1482:17  */
+  assign n4628_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1482:22  */
+  assign n4630_o = n4628_o == 12'b001101000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1483:31  */
+  assign n4631_o = csr[77:46];
+  assign n4632_o = csr[301:270];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4633_o = n4734_o ? n4631_o : n4632_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1487:17  */
+  assign n4634_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1487:22  */
+  assign n4636_o = n4634_o == 12'b001101000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1488:32  */
+  assign n4637_o = csr[77:47];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1488:50  */
+  assign n4639_o = {n4637_o, 1'b0};
+  assign n4641_o = n4639_o[31:2];
+  assign n4642_o = n4639_o[0];
+  assign n4643_o = {n4641_o, 1'b0, n4642_o};
+  assign n4644_o = csr[167:136];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1487:9  */
+  assign n4645_o = n4636_o ? n4643_o : n4644_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1495:17  */
+  assign n4646_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1495:22  */
+  assign n4648_o = n4646_o == 12'b001101000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1496:34  */
+  assign n4649_o = csr[77];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1496:50  */
+  assign n4650_o = csr[50:46];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1496:39  */
+  assign n4651_o = {n4649_o, n4650_o};
+  assign n4652_o = csr[173:168];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1495:9  */
+  assign n4653_o = n4648_o ? n4651_o : n4652_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1566:24  */
+  assign n4672_o = trap_ctrl[97];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1570:40  */
+  assign n4673_o = trap_ctrl[63];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1570:80  */
+  assign n4674_o = trap_ctrl[61:57];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1570:63  */
+  assign n4675_o = {n4673_o, n4674_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1571:38  */
+  assign n4676_o = trap_ctrl[95:65];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1571:56  */
+  assign n4678_o = {n4676_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1573:30  */
+  assign n4679_o = trap_ctrl[63];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1573:34  */
+  assign n4680_o = ~n4679_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1573:61  */
+  assign n4681_o = trap_ctrl[59];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1573:41  */
+  assign n4682_o = n4681_o & n4680_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1573:11  */
+  assign n4684_o = n4682_o ? lsu_mar_i : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1579:30  */
+  assign n4685_o = trap_ctrl[63];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1579:34  */
+  assign n4686_o = ~n4685_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1580:38  */
+  assign n4687_o = exe_engine[35:4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1579:11  */
+  assign n4690_o = n4686_o ? n4687_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1590:35  */
+  assign n4693_o = csr[110];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1591:35  */
+  assign n4694_o = csr[134];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1604:24  */
+  assign n4695_o = trap_ctrl[99];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1623:35  */
+  assign n4696_o = csr[111];
+  assign n4698_o = {1'b1, n4696_o};
+  assign n4699_o = csr[111:110];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1604:7  */
+  assign n4700_o = n4695_o ? n4698_o : n4699_o;
+  assign n4701_o = {n4694_o, n4693_o, 1'b0};
+  assign n4702_o = {n4675_o, n4678_o};
+  assign n4703_o = {n4690_o, n4684_o};
+  assign n4704_o = n4701_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1566:7  */
+  assign n4705_o = n4672_o ? n4704_o : n4700_o;
+  assign n4706_o = n4701_o[2];
+  assign n4707_o = csr[112];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1566:7  */
+  assign n4708_o = n4672_o ? n4706_o : n4707_o;
+  assign n4711_o = csr[173:136];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1566:7  */
+  assign n4712_o = n4672_o ? n4702_o : n4711_o;
+  assign n4713_o = csr[269:206];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1566:7  */
+  assign n4714_o = n4672_o ? n4703_o : n4713_o;
+  assign n4715_o = {n4708_o, n4705_o};
+  assign n4716_o = {n4624_o, n4653_o, n4645_o};
+  assign n4717_o = n4715_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4718_o = n4596_o ? n4604_o : n4717_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4723_o = n4607_o & n4596_o;
+  assign n4726_o = n4716_o[37:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4727_o = n4596_o ? n4726_o : n4712_o;
+  assign n4728_o = n4716_o[69:38];
+  assign n4729_o = csr[205:174];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4730_o = n4596_o ? n4728_o : n4729_o;
+  assign n4731_o = csr[269:206];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4732_o = n4596_o ? n4731_o : n4714_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1441:7  */
+  assign n4734_o = n4630_o & n4596_o;
+  assign n4759_o = {1'b1, n4614_o, 1'b0, 1'b0, 1'b1, n4718_o};
+  assign n4760_o = {3'b000, 1'b1, 1'b0, 1'b0, 1'b0, 13'b0000000000000, 3'b000, 1'b0, 1'b0, n4633_o, n4732_o, n4730_o, n4727_o};
+  assign n4761_o = {1'b0, 1'b0, 1'b0, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000};
+  assign n4772_o = {1'b1, 16'b0000000000000000, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b1, 1'b0, 1'b0};
+  assign n4773_o = {3'b000, 1'b0, 1'b0, 1'b0, 1'b0, 16'b0000000000000000, 1'b0, 1'b0, 32'b00011001100010000000011100000100, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000, 6'b000000, 32'b11111111111000000000000000000000};
+  assign n4774_o = {1'b0, 1'b0, 1'b0, 32'b00000000000000000000000000000000, 32'b00000000000000000000000000000000};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1687:55  */
+  assign n4782_o = debug_ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1687:38  */
+  assign n4783_o = n4782_o ? 1'b1 : n4784_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1687:75  */
+  assign n4784_o = csr[134];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1694:16  */
+  assign n4786_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1698:22  */
+  assign n4790_o = exe_engine[3:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1698:28  */
+  assign n4792_o = n4790_o == 4'b1001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:18  */
+  assign n4793_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1704:11  */
+  assign n4795_o = n4793_o == 12'b000000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1704:29  */
+  assign n4797_o = n4793_o == 12'b000000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1704:29  */
+  assign n4798_o = n4795_o | n4797_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1704:41  */
+  assign n4800_o = n4793_o == 12'b000000000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1704:41  */
+  assign n4801_o = n4798_o | n4800_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:11  */
+  assign n4803_o = n4793_o == 12'b100000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:30  */
+  assign n4805_o = n4793_o == 12'b100000000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:30  */
+  assign n4806_o = n4803_o | n4805_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:46  */
+  assign n4808_o = n4793_o == 12'b100000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:46  */
+  assign n4809_o = n4806_o | n4808_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:62  */
+  assign n4811_o = n4793_o == 12'b100000000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1712:62  */
+  assign n4812_o = n4809_o | n4811_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1721:34  */
+  assign n4813_o = csr[110];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1722:34  */
+  assign n4814_o = csr[111];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1723:55  */
+  assign n4815_o = csr[112];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1723:55  */
+  assign n4816_o = csr[112];
+  assign n4817_o = {n4815_o, n4816_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1724:34  */
+  assign n4818_o = csr[113];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1725:34  */
+  assign n4819_o = csr[114];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1725:45  */
+  assign n4822_o = n4819_o & 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1720:11  */
+  assign n4824_o = n4793_o == 12'b001100000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1729:11  */
+  assign n4840_o = n4793_o == 12'b001100000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1740:34  */
+  assign n4841_o = csr[115];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1741:34  */
+  assign n4842_o = csr[117];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1742:34  */
+  assign n4843_o = csr[116];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1743:44  */
+  assign n4844_o = csr[133:118];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1739:11  */
+  assign n4846_o = n4793_o == 12'b001100000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1746:30  */
+  assign n4847_o = csr[205:174];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1745:11  */
+  assign n4849_o = n4793_o == 12'b001100000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1748:11  */
+  assign n4851_o = n4793_o == 12'b001100000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1764:30  */
+  assign n4852_o = csr[301:270];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1763:11  */
+  assign n4854_o = n4793_o == 12'b001101000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1767:34  */
+  assign n4855_o = csr[167:137];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1767:52  */
+  assign n4857_o = {n4855_o, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1766:11  */
+  assign n4859_o = n4793_o == 12'b001101000001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1770:48  */
+  assign n4860_o = csr[173];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1771:48  */
+  assign n4861_o = csr[172:168];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1769:11  */
+  assign n4863_o = n4793_o == 12'b001101000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1774:30  */
+  assign n4864_o = csr[237:206];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1773:11  */
+  assign n4866_o = n4793_o == 12'b001101000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1777:57  */
+  assign n4867_o = trap_ctrl[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1778:57  */
+  assign n4868_o = trap_ctrl[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1779:57  */
+  assign n4869_o = trap_ctrl[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1780:57  */
+  assign n4870_o = trap_ctrl[30:15];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1776:11  */
+  assign n4872_o = n4793_o == 12'b001101000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1783:30  */
+  assign n4873_o = csr[269:238];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1782:11  */
+  assign n4875_o = n4793_o == 12'b001101001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:11  */
+  assign n4877_o = n4793_o == 12'b001110100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:32  */
+  assign n4879_o = n4793_o == 12'b001110100001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:32  */
+  assign n4880_o = n4877_o | n4879_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:50  */
+  assign n4882_o = n4793_o == 12'b001110100010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:50  */
+  assign n4883_o = n4880_o | n4882_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:68  */
+  assign n4885_o = n4793_o == 12'b001110100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:68  */
+  assign n4886_o = n4883_o | n4885_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:86  */
+  assign n4888_o = n4793_o == 12'b001110110000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1788:86  */
+  assign n4889_o = n4886_o | n4888_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:32  */
+  assign n4891_o = n4793_o == 12'b001110110001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:32  */
+  assign n4892_o = n4889_o | n4891_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:50  */
+  assign n4894_o = n4793_o == 12'b001110110010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:50  */
+  assign n4895_o = n4892_o | n4894_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:68  */
+  assign n4897_o = n4793_o == 12'b001110110011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:68  */
+  assign n4898_o = n4895_o | n4897_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:86  */
+  assign n4900_o = n4793_o == 12'b001110110100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1789:86  */
+  assign n4901_o = n4898_o | n4900_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:32  */
+  assign n4903_o = n4793_o == 12'b001110110101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:32  */
+  assign n4904_o = n4901_o | n4903_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:50  */
+  assign n4906_o = n4793_o == 12'b001110110110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:50  */
+  assign n4907_o = n4904_o | n4906_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:68  */
+  assign n4909_o = n4793_o == 12'b001110110111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:68  */
+  assign n4910_o = n4907_o | n4909_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:86  */
+  assign n4912_o = n4793_o == 12'b001110111000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1790:86  */
+  assign n4913_o = n4910_o | n4912_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:32  */
+  assign n4915_o = n4793_o == 12'b001110111001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:32  */
+  assign n4916_o = n4913_o | n4915_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:50  */
+  assign n4918_o = n4793_o == 12'b001110111010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:50  */
+  assign n4919_o = n4916_o | n4918_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:68  */
+  assign n4921_o = n4793_o == 12'b001110111011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:68  */
+  assign n4922_o = n4919_o | n4921_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:86  */
+  assign n4924_o = n4793_o == 12'b001110111100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1791:86  */
+  assign n4925_o = n4922_o | n4924_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:32  */
+  assign n4927_o = n4793_o == 12'b001110111101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:32  */
+  assign n4928_o = n4925_o | n4927_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:50  */
+  assign n4930_o = n4793_o == 12'b001110111110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:50  */
+  assign n4931_o = n4928_o | n4930_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:68  */
+  assign n4933_o = n4793_o == 12'b001110111111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1792:68  */
+  assign n4934_o = n4931_o | n4933_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1800:11  */
+  assign n4936_o = n4793_o == 12'b001100100000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1812:11  */
+  assign n4938_o = n4793_o == 12'b001100100011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1813:11  */
+  assign n4940_o = n4793_o == 12'b001100100100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1814:11  */
+  assign n4942_o = n4793_o == 12'b001100100101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1815:11  */
+  assign n4944_o = n4793_o == 12'b001100100110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1816:11  */
+  assign n4946_o = n4793_o == 12'b001100100111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1817:11  */
+  assign n4948_o = n4793_o == 12'b001100101000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1818:11  */
+  assign n4950_o = n4793_o == 12'b001100101001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1819:11  */
+  assign n4952_o = n4793_o == 12'b001100101010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1820:11  */
+  assign n4954_o = n4793_o == 12'b001100101011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1821:11  */
+  assign n4956_o = n4793_o == 12'b001100101100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1822:11  */
+  assign n4958_o = n4793_o == 12'b001100101101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1823:11  */
+  assign n4960_o = n4793_o == 12'b001100101110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1824:11  */
+  assign n4962_o = n4793_o == 12'b001100101111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1830:11  */
+  assign n4964_o = n4793_o == 12'b101100000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1830:31  */
+  assign n4966_o = n4793_o == 12'b110000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1830:31  */
+  assign n4967_o = n4964_o | n4966_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1831:11  */
+  assign n4969_o = n4793_o == 12'b101100000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1831:31  */
+  assign n4971_o = n4793_o == 12'b110000000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1831:31  */
+  assign n4972_o = n4969_o | n4971_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1832:11  */
+  assign n4974_o = n4793_o == 12'b101100000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1833:11  */
+  assign n4976_o = n4793_o == 12'b101100000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1834:11  */
+  assign n4978_o = n4793_o == 12'b101100000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1835:11  */
+  assign n4980_o = n4793_o == 12'b101100000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1836:11  */
+  assign n4982_o = n4793_o == 12'b101100000111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1837:11  */
+  assign n4984_o = n4793_o == 12'b101100001000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1838:11  */
+  assign n4986_o = n4793_o == 12'b101100001001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1839:11  */
+  assign n4988_o = n4793_o == 12'b101100001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1840:11  */
+  assign n4990_o = n4793_o == 12'b101100001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1841:11  */
+  assign n4992_o = n4793_o == 12'b101100001100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1842:11  */
+  assign n4994_o = n4793_o == 12'b101100001101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1843:11  */
+  assign n4996_o = n4793_o == 12'b101100001110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1844:11  */
+  assign n4998_o = n4793_o == 12'b101100001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1847:11  */
+  assign n5000_o = n4793_o == 12'b101110000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1847:32  */
+  assign n5002_o = n4793_o == 12'b110010000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1847:32  */
+  assign n5003_o = n5000_o | n5002_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1848:11  */
+  assign n5005_o = n4793_o == 12'b101110000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1848:32  */
+  assign n5007_o = n4793_o == 12'b110010000010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1848:32  */
+  assign n5008_o = n5005_o | n5007_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1849:11  */
+  assign n5010_o = n4793_o == 12'b101110000011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1850:11  */
+  assign n5012_o = n4793_o == 12'b101110000100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1851:11  */
+  assign n5014_o = n4793_o == 12'b101110000101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1852:11  */
+  assign n5016_o = n4793_o == 12'b101110000110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1853:11  */
+  assign n5018_o = n4793_o == 12'b101110000111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1854:11  */
+  assign n5020_o = n4793_o == 12'b101110001000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1855:11  */
+  assign n5022_o = n4793_o == 12'b101110001001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1856:11  */
+  assign n5024_o = n4793_o == 12'b101110001010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1857:11  */
+  assign n5026_o = n4793_o == 12'b101110001011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1858:11  */
+  assign n5028_o = n4793_o == 12'b101110001100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1859:11  */
+  assign n5030_o = n4793_o == 12'b101110001101;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1860:11  */
+  assign n5032_o = n4793_o == 12'b101110001110;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1861:11  */
+  assign n5034_o = n4793_o == 12'b101110001111;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1866:11  */
+  assign n5037_o = n4793_o == 12'b111100010001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1867:11  */
+  assign n5040_o = n4793_o == 12'b111100010010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1868:11  */
+  assign n5043_o = n4793_o == 12'b111100010011;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1869:11  */
+  assign n5046_o = n4793_o == 12'b111100010100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1875:11  */
+  assign n5048_o = n4793_o == 12'b011110110000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1876:11  */
+  assign n5050_o = n4793_o == 12'b011110110001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1877:11  */
+  assign n5052_o = n4793_o == 12'b011110110010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1883:11  */
+  assign n5054_o = n4793_o == 12'b011110100001;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1884:11  */
+  assign n5056_o = n4793_o == 12'b011110100010;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1885:11  */
+  assign n5058_o = n4793_o == 12'b011110100100;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1891:11  */
+  assign n5122_o = n4793_o == 12'b111111000000;
+  assign n5123_o = {n5122_o, n5058_o, n5056_o, n5054_o, n5052_o, n5050_o, n5048_o, n5046_o, n5043_o, n5040_o, n5037_o, n5034_o, n5032_o, n5030_o, n5028_o, n5026_o, n5024_o, n5022_o, n5020_o, n5018_o, n5016_o, n5014_o, n5012_o, n5010_o, n5008_o, n5003_o, n4998_o, n4996_o, n4994_o, n4992_o, n4990_o, n4988_o, n4986_o, n4984_o, n4982_o, n4980_o, n4978_o, n4976_o, n4974_o, n4972_o, n4967_o, n4962_o, n4960_o, n4958_o, n4956_o, n4954_o, n4952_o, n4950_o, n4948_o, n4946_o, n4944_o, n4942_o, n4940_o, n4938_o, n4936_o, n4934_o, n4875_o, n4872_o, n4866_o, n4863_o, n4859_o, n4854_o, n4851_o, n4849_o, n4846_o, n4840_o, n4824_o, n4812_o, n4801_o};
+  assign n5124_o = n4847_o[0];
+  assign n5125_o = n4852_o[0];
+  assign n5126_o = n4857_o[0];
+  assign n5127_o = n4861_o[0];
+  assign n5128_o = n4864_o[0];
+  assign n5129_o = n4873_o[0];
+  assign n5130_o = xcsr_rdata_i[0];
+  assign n5131_o = n5035_o[0];
+  assign n5132_o = n5038_o[0];
+  assign n5133_o = n5041_o[0];
+  assign n5134_o = n5044_o[0];
+  assign n5135_o = n4789_o[0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5136_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5136_o = n5134_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5136_o = n5133_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5136_o = n5132_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5136_o = n5131_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5136_o = n5130_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5136_o = n5129_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5136_o = n5128_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5136_o = n5127_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5136_o = n5126_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5136_o = n5125_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5136_o = n5124_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5136_o = n5135_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5136_o = n5135_o;
+      default: n5136_o = n5135_o;
+    endcase
+  assign n5137_o = n4847_o[1];
+  assign n5138_o = n4852_o[1];
+  assign n5139_o = n4857_o[1];
+  assign n5140_o = n4861_o[1];
+  assign n5141_o = n4864_o[1];
+  assign n5142_o = n4873_o[1];
+  assign n5143_o = xcsr_rdata_i[1];
+  assign n5144_o = n5035_o[1];
+  assign n5145_o = n5038_o[1];
+  assign n5146_o = n5041_o[1];
+  assign n5147_o = n5044_o[1];
+  assign n5148_o = n4789_o[1];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5149_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5149_o = n5147_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5149_o = n5146_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5149_o = n5145_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5149_o = n5144_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5149_o = n5143_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5149_o = n5142_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5149_o = n5141_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5149_o = n5140_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5149_o = n5139_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5149_o = n5138_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5149_o = n5137_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5149_o = 1'b0;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5149_o = n5148_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5149_o = n5148_o;
+      default: n5149_o = n5148_o;
+    endcase
+  assign n5150_o = n4847_o[2];
+  assign n5151_o = n4852_o[2];
+  assign n5152_o = n4857_o[2];
+  assign n5153_o = n4861_o[2];
+  assign n5154_o = n4864_o[2];
+  assign n5155_o = n4873_o[2];
+  assign n5156_o = xcsr_rdata_i[2];
+  assign n5157_o = n5035_o[2];
+  assign n5158_o = n5038_o[2];
+  assign n5159_o = n5041_o[2];
+  assign n5160_o = n5044_o[2];
+  assign n5161_o = n4789_o[2];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5162_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5162_o = n5160_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5162_o = n5159_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5162_o = n5158_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5162_o = n5157_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5162_o = n5156_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5162_o = n5155_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5162_o = n5154_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5162_o = n5153_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5162_o = n5152_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5162_o = n5151_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5162_o = n5150_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5162_o = 1'b0;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5162_o = n5161_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5162_o = n5161_o;
+      default: n5162_o = n5161_o;
+    endcase
+  assign n5163_o = n4847_o[3];
+  assign n5164_o = n4852_o[3];
+  assign n5165_o = n4857_o[3];
+  assign n5166_o = n4861_o[3];
+  assign n5167_o = n4864_o[3];
+  assign n5168_o = n4873_o[3];
+  assign n5169_o = xcsr_rdata_i[3];
+  assign n5170_o = n5035_o[3];
+  assign n5171_o = n5038_o[3];
+  assign n5172_o = n5041_o[3];
+  assign n5173_o = n5044_o[3];
+  assign n5174_o = n4789_o[3];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5175_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5175_o = n5173_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5175_o = n5172_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5175_o = n5171_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5175_o = n5170_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5175_o = n5169_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5175_o = n5168_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5175_o = n4867_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5175_o = n5167_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5175_o = n5166_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5175_o = n5165_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5175_o = n5164_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5175_o = n5163_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5175_o = n4841_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5175_o = n4813_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5175_o = n5174_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5175_o = n5174_o;
+      default: n5175_o = n5174_o;
+    endcase
+  assign n5176_o = n4847_o[4];
+  assign n5177_o = n4852_o[4];
+  assign n5178_o = n4857_o[4];
+  assign n5179_o = n4861_o[4];
+  assign n5180_o = n4864_o[4];
+  assign n5181_o = n4873_o[4];
+  assign n5182_o = xcsr_rdata_i[4];
+  assign n5183_o = n5035_o[4];
+  assign n5184_o = n5038_o[4];
+  assign n5185_o = n5041_o[4];
+  assign n5186_o = n5044_o[4];
+  assign n5187_o = n4789_o[4];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5188_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5188_o = n5186_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5188_o = n5185_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5188_o = n5184_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5188_o = n5183_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5188_o = n5182_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5188_o = n5181_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5188_o = n5180_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5188_o = n5179_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5188_o = n5178_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5188_o = n5177_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5188_o = n5176_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5188_o = 1'b0;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5188_o = n5187_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5188_o = n5187_o;
+      default: n5188_o = n5187_o;
+    endcase
+  assign n5189_o = n4847_o[5];
+  assign n5190_o = n4852_o[5];
+  assign n5191_o = n4857_o[5];
+  assign n5192_o = n4864_o[5];
+  assign n5193_o = n4873_o[5];
+  assign n5194_o = xcsr_rdata_i[5];
+  assign n5195_o = n5035_o[5];
+  assign n5196_o = n5041_o[5];
+  assign n5197_o = n5044_o[5];
+  assign n5198_o = n4789_o[5];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5199_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5199_o = n5197_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5199_o = n5196_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5199_o = n5195_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5199_o = n5194_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5199_o = n5193_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5199_o = n5192_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5199_o = n5191_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5199_o = n5190_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5199_o = n5189_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5199_o = n5198_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5199_o = n5198_o;
+      default: n5199_o = n5198_o;
+    endcase
+  assign n5200_o = n4847_o[6];
+  assign n5201_o = n4852_o[6];
+  assign n5202_o = n4857_o[6];
+  assign n5203_o = n4864_o[6];
+  assign n5204_o = n4873_o[6];
+  assign n5205_o = xcsr_rdata_i[6];
+  assign n5206_o = n5035_o[6];
+  assign n5207_o = n5041_o[6];
+  assign n5208_o = n5044_o[6];
+  assign n5209_o = n4789_o[6];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5210_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5210_o = n5208_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5210_o = n5207_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5210_o = n5206_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5210_o = n5205_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5210_o = n5204_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5210_o = n5203_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5210_o = n5202_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5210_o = n5201_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5210_o = n5200_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5210_o = n5209_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5210_o = n5209_o;
+      default: n5210_o = n5209_o;
+    endcase
+  assign n5211_o = n4847_o[7];
+  assign n5212_o = n4852_o[7];
+  assign n5213_o = n4857_o[7];
+  assign n5214_o = n4864_o[7];
+  assign n5215_o = n4873_o[7];
+  assign n5216_o = xcsr_rdata_i[7];
+  assign n5217_o = n5035_o[7];
+  assign n5218_o = n5041_o[7];
+  assign n5219_o = n5044_o[7];
+  assign n5220_o = n4789_o[7];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5221_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5221_o = n5219_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5221_o = n5218_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5221_o = n5217_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5221_o = n5216_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5221_o = n5215_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5221_o = n4868_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5221_o = n5214_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5221_o = n5213_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5221_o = n5212_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5221_o = n5211_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5221_o = n4842_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5221_o = n4814_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5221_o = n5220_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5221_o = n5220_o;
+      default: n5221_o = n5220_o;
+    endcase
+  assign n5222_o = n4847_o[8];
+  assign n5223_o = n4852_o[8];
+  assign n5224_o = n4857_o[8];
+  assign n5225_o = n4864_o[8];
+  assign n5226_o = n4873_o[8];
+  assign n5227_o = xcsr_rdata_i[8];
+  assign n5228_o = n5035_o[8];
+  assign n5229_o = n5041_o[8];
+  assign n5230_o = n5044_o[8];
+  assign n5231_o = n4789_o[8];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5232_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5232_o = n5230_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5232_o = n5229_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5232_o = n5228_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5232_o = n5227_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5232_o = n5226_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5232_o = n5225_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5232_o = n5224_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5232_o = n5223_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5232_o = n5222_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5232_o = 1'b1;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5232_o = n5231_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5232_o = n5231_o;
+      default: n5232_o = n5231_o;
+    endcase
+  assign n5233_o = n4847_o[9];
+  assign n5234_o = n4852_o[9];
+  assign n5235_o = n4857_o[9];
+  assign n5236_o = n4864_o[9];
+  assign n5237_o = n4873_o[9];
+  assign n5238_o = xcsr_rdata_i[9];
+  assign n5239_o = n5035_o[9];
+  assign n5240_o = n5041_o[9];
+  assign n5241_o = n5044_o[9];
+  assign n5242_o = n4789_o[9];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5243_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5243_o = n5241_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5243_o = n5240_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5243_o = n5239_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5243_o = n5238_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5243_o = n5237_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5243_o = n5236_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5243_o = n5235_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5243_o = n5234_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5243_o = n5233_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5243_o = n5242_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5243_o = n5242_o;
+      default: n5243_o = n5242_o;
+    endcase
+  assign n5244_o = n4847_o[10];
+  assign n5245_o = n4852_o[10];
+  assign n5246_o = n4857_o[10];
+  assign n5247_o = n4864_o[10];
+  assign n5248_o = n4873_o[10];
+  assign n5249_o = xcsr_rdata_i[10];
+  assign n5250_o = n5035_o[10];
+  assign n5251_o = n5041_o[10];
+  assign n5252_o = n4789_o[10];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5253_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5253_o = n5251_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5253_o = n5250_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5253_o = n5249_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5253_o = n5248_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5253_o = n5247_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5253_o = n5246_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5253_o = n5245_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5253_o = n5244_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5253_o = n5252_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5253_o = n5252_o;
+      default: n5253_o = n5252_o;
+    endcase
+  assign n5254_o = n4817_o[0];
+  assign n5255_o = n4847_o[11];
+  assign n5256_o = n4852_o[11];
+  assign n5257_o = n4857_o[11];
+  assign n5258_o = n4864_o[11];
+  assign n5259_o = n4873_o[11];
+  assign n5260_o = xcsr_rdata_i[11];
+  assign n5261_o = n5035_o[11];
+  assign n5262_o = n5041_o[11];
+  assign n5263_o = n4789_o[11];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5264_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5264_o = n5262_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5264_o = n5261_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5264_o = n5260_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5264_o = n5259_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5264_o = n4869_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5264_o = n5258_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5264_o = n5257_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5264_o = n5256_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5264_o = n5255_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5264_o = n4843_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5264_o = n5254_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5264_o = n5263_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5264_o = n5263_o;
+      default: n5264_o = n5263_o;
+    endcase
+  assign n5265_o = n4817_o[1];
+  assign n5266_o = n4847_o[12];
+  assign n5267_o = n4852_o[12];
+  assign n5268_o = n4857_o[12];
+  assign n5269_o = n4864_o[12];
+  assign n5270_o = n4873_o[12];
+  assign n5271_o = xcsr_rdata_i[12];
+  assign n5272_o = n5035_o[12];
+  assign n5273_o = n5041_o[12];
+  assign n5274_o = n4789_o[12];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5275_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5275_o = n5273_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5275_o = n5272_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5275_o = n5271_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5275_o = n5270_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5275_o = n5269_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5275_o = n5268_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5275_o = n5267_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5275_o = n5266_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5275_o = 1'b0;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5275_o = n5265_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5275_o = n5274_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5275_o = n5274_o;
+      default: n5275_o = n5274_o;
+    endcase
+  assign n5276_o = n4847_o[13];
+  assign n5277_o = n4852_o[13];
+  assign n5278_o = n4857_o[13];
+  assign n5279_o = n4864_o[13];
+  assign n5280_o = n4873_o[13];
+  assign n5281_o = xcsr_rdata_i[13];
+  assign n5282_o = n5035_o[13];
+  assign n5283_o = n5041_o[13];
+  assign n5284_o = n4789_o[13];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5285_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5285_o = n5283_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5285_o = n5282_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5285_o = n5281_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5285_o = n5280_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5285_o = n5279_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5285_o = n5278_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5285_o = n5277_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5285_o = n5276_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5285_o = n5284_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5285_o = n5284_o;
+      default: n5285_o = n5284_o;
+    endcase
+  assign n5286_o = n4847_o[14];
+  assign n5287_o = n4852_o[14];
+  assign n5288_o = n4857_o[14];
+  assign n5289_o = n4864_o[14];
+  assign n5290_o = n4873_o[14];
+  assign n5291_o = xcsr_rdata_i[14];
+  assign n5292_o = n5035_o[14];
+  assign n5293_o = n5041_o[14];
+  assign n5294_o = n4789_o[14];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5295_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5295_o = n5293_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5295_o = n5292_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5295_o = n5291_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5295_o = n5290_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5295_o = n5289_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5295_o = n5288_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5295_o = n5287_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5295_o = n5286_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5295_o = n5294_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5295_o = n5294_o;
+      default: n5295_o = n5294_o;
+    endcase
+  assign n5296_o = n4847_o[15];
+  assign n5297_o = n4852_o[15];
+  assign n5298_o = n4857_o[15];
+  assign n5299_o = n4864_o[15];
+  assign n5300_o = n4873_o[15];
+  assign n5301_o = xcsr_rdata_i[15];
+  assign n5302_o = n5035_o[15];
+  assign n5303_o = n5041_o[15];
+  assign n5304_o = n4789_o[15];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5305_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5305_o = n5303_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5305_o = n5302_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5305_o = n5301_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5305_o = n5300_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5305_o = n5299_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5305_o = n5298_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5305_o = n5297_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5305_o = n5296_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5305_o = n5304_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5305_o = n5304_o;
+      default: n5305_o = n5304_o;
+    endcase
+  assign n5306_o = n4844_o[0];
+  assign n5307_o = n4847_o[16];
+  assign n5308_o = n4852_o[16];
+  assign n5309_o = n4857_o[16];
+  assign n5310_o = n4864_o[16];
+  assign n5311_o = n4870_o[0];
+  assign n5312_o = n4873_o[16];
+  assign n5313_o = xcsr_rdata_i[16];
+  assign n5314_o = n5035_o[16];
+  assign n5315_o = n5041_o[16];
+  assign n5316_o = n4789_o[16];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5317_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5317_o = n5315_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5317_o = n5314_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5317_o = n5313_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5317_o = n5312_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5317_o = n5311_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5317_o = n5310_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5317_o = n5309_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5317_o = n5308_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5317_o = n5307_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5317_o = n5306_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5317_o = n5316_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5317_o = n5316_o;
+      default: n5317_o = n5316_o;
+    endcase
+  assign n5318_o = n4844_o[1];
+  assign n5319_o = n4847_o[17];
+  assign n5320_o = n4852_o[17];
+  assign n5321_o = n4857_o[17];
+  assign n5322_o = n4864_o[17];
+  assign n5323_o = n4870_o[1];
+  assign n5324_o = n4873_o[17];
+  assign n5325_o = xcsr_rdata_i[17];
+  assign n5326_o = n5035_o[17];
+  assign n5327_o = n5041_o[17];
+  assign n5328_o = n4789_o[17];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5329_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5329_o = n5327_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5329_o = n5326_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5329_o = n5325_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5329_o = n5324_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5329_o = n5323_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5329_o = n5322_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5329_o = n5321_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5329_o = n5320_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5329_o = n5319_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5329_o = n5318_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5329_o = n4818_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5329_o = n5328_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5329_o = n5328_o;
+      default: n5329_o = n5328_o;
+    endcase
+  assign n5330_o = n4844_o[2];
+  assign n5331_o = n4847_o[18];
+  assign n5332_o = n4852_o[18];
+  assign n5333_o = n4857_o[18];
+  assign n5334_o = n4864_o[18];
+  assign n5335_o = n4870_o[2];
+  assign n5336_o = n4873_o[18];
+  assign n5337_o = xcsr_rdata_i[18];
+  assign n5338_o = n5035_o[18];
+  assign n5339_o = n5041_o[18];
+  assign n5340_o = n4789_o[18];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5341_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5341_o = n5339_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5341_o = n5338_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5341_o = n5337_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5341_o = n5336_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5341_o = n5335_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5341_o = n5334_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5341_o = n5333_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5341_o = n5332_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5341_o = n5331_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5341_o = n5330_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5341_o = n5340_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5341_o = n5340_o;
+      default: n5341_o = n5340_o;
+    endcase
+  assign n5342_o = n4844_o[3];
+  assign n5343_o = n4847_o[19];
+  assign n5344_o = n4852_o[19];
+  assign n5345_o = n4857_o[19];
+  assign n5346_o = n4864_o[19];
+  assign n5347_o = n4870_o[3];
+  assign n5348_o = n4873_o[19];
+  assign n5349_o = xcsr_rdata_i[19];
+  assign n5350_o = n5035_o[19];
+  assign n5351_o = n5041_o[19];
+  assign n5352_o = n4789_o[19];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5353_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5353_o = n5351_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5353_o = n5350_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5353_o = n5349_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5353_o = n5348_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5353_o = n5347_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5353_o = n5346_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5353_o = n5345_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5353_o = n5344_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5353_o = n5343_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5353_o = n5342_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5353_o = n5352_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5353_o = n5352_o;
+      default: n5353_o = n5352_o;
+    endcase
+  assign n5354_o = n4844_o[4];
+  assign n5355_o = n4847_o[20];
+  assign n5356_o = n4852_o[20];
+  assign n5357_o = n4857_o[20];
+  assign n5358_o = n4864_o[20];
+  assign n5359_o = n4870_o[4];
+  assign n5360_o = n4873_o[20];
+  assign n5361_o = xcsr_rdata_i[20];
+  assign n5362_o = n5035_o[20];
+  assign n5363_o = n5041_o[20];
+  assign n5364_o = n4789_o[20];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5365_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5365_o = n5363_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5365_o = n5362_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5365_o = n5361_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5365_o = n5360_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5365_o = n5359_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5365_o = n5358_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5365_o = n5357_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5365_o = n5356_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5365_o = n5355_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5365_o = n5354_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5365_o = 1'b0;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5365_o = n5364_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5365_o = n5364_o;
+      default: n5365_o = n5364_o;
+    endcase
+  assign n5366_o = n4844_o[5];
+  assign n5367_o = n4847_o[21];
+  assign n5368_o = n4852_o[21];
+  assign n5369_o = n4857_o[21];
+  assign n5370_o = n4864_o[21];
+  assign n5371_o = n4870_o[5];
+  assign n5372_o = n4873_o[21];
+  assign n5373_o = xcsr_rdata_i[21];
+  assign n5374_o = n5035_o[21];
+  assign n5375_o = n5041_o[21];
+  assign n5376_o = n4789_o[21];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5377_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5377_o = n5375_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5377_o = n5374_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5377_o = n5373_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5377_o = n5372_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5377_o = n5371_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5377_o = n5370_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5377_o = n5369_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5377_o = n5368_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5377_o = n5367_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5377_o = n5366_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5377_o = n4822_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5377_o = n5376_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5377_o = n5376_o;
+      default: n5377_o = n5376_o;
+    endcase
+  assign n5378_o = n4844_o[6];
+  assign n5379_o = n4847_o[22];
+  assign n5380_o = n4852_o[22];
+  assign n5381_o = n4857_o[22];
+  assign n5382_o = n4864_o[22];
+  assign n5383_o = n4870_o[6];
+  assign n5384_o = n4873_o[22];
+  assign n5385_o = xcsr_rdata_i[22];
+  assign n5386_o = n5035_o[22];
+  assign n5387_o = n5041_o[22];
+  assign n5388_o = n4789_o[22];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5389_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5389_o = n5387_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5389_o = n5386_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5389_o = n5385_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5389_o = n5384_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5389_o = n5383_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5389_o = n5382_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5389_o = n5381_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5389_o = n5380_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5389_o = n5379_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5389_o = n5378_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5389_o = n5388_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5389_o = n5388_o;
+      default: n5389_o = n5388_o;
+    endcase
+  assign n5390_o = n4844_o[7];
+  assign n5391_o = n4847_o[23];
+  assign n5392_o = n4852_o[23];
+  assign n5393_o = n4857_o[23];
+  assign n5394_o = n4864_o[23];
+  assign n5395_o = n4870_o[7];
+  assign n5396_o = n4873_o[23];
+  assign n5397_o = xcsr_rdata_i[23];
+  assign n5398_o = n5035_o[23];
+  assign n5399_o = n5041_o[23];
+  assign n5400_o = n4789_o[23];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5401_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5401_o = n5399_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5401_o = n5398_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5401_o = n5397_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5401_o = n5396_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5401_o = n5395_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5401_o = n5394_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5401_o = n5393_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5401_o = n5392_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5401_o = n5391_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5401_o = n5390_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5401_o = 1'b1;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5401_o = n5400_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5401_o = n5400_o;
+      default: n5401_o = n5400_o;
+    endcase
+  assign n5402_o = n4844_o[8];
+  assign n5403_o = n4847_o[24];
+  assign n5404_o = n4852_o[24];
+  assign n5405_o = n4857_o[24];
+  assign n5406_o = n4864_o[24];
+  assign n5407_o = n4870_o[8];
+  assign n5408_o = n4873_o[24];
+  assign n5409_o = xcsr_rdata_i[24];
+  assign n5410_o = n5035_o[24];
+  assign n5411_o = n5041_o[24];
+  assign n5412_o = n4789_o[24];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5413_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5413_o = n5411_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5413_o = n5410_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5413_o = n5409_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5413_o = n5408_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5413_o = n5407_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5413_o = n5406_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5413_o = n5405_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5413_o = n5404_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5413_o = n5403_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5413_o = n5402_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5413_o = n5412_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5413_o = n5412_o;
+      default: n5413_o = n5412_o;
+    endcase
+  assign n5414_o = n4844_o[9];
+  assign n5415_o = n4847_o[25];
+  assign n5416_o = n4852_o[25];
+  assign n5417_o = n4857_o[25];
+  assign n5418_o = n4864_o[25];
+  assign n5419_o = n4870_o[9];
+  assign n5420_o = n4873_o[25];
+  assign n5421_o = xcsr_rdata_i[25];
+  assign n5422_o = n5035_o[25];
+  assign n5423_o = n5041_o[25];
+  assign n5424_o = n4789_o[25];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5425_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5425_o = n5423_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5425_o = n5422_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5425_o = n5421_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5425_o = n5420_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5425_o = n5419_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5425_o = n5418_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5425_o = n5417_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5425_o = n5416_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5425_o = n5415_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5425_o = n5414_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5425_o = n5424_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5425_o = n5424_o;
+      default: n5425_o = n5424_o;
+    endcase
+  assign n5426_o = n4844_o[10];
+  assign n5427_o = n4847_o[26];
+  assign n5428_o = n4852_o[26];
+  assign n5429_o = n4857_o[26];
+  assign n5430_o = n4864_o[26];
+  assign n5431_o = n4870_o[10];
+  assign n5432_o = n4873_o[26];
+  assign n5433_o = xcsr_rdata_i[26];
+  assign n5434_o = n5035_o[26];
+  assign n5435_o = n5041_o[26];
+  assign n5436_o = n4789_o[26];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5437_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5437_o = n5435_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5437_o = n5434_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5437_o = n5433_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5437_o = n5432_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5437_o = n5431_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5437_o = n5430_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5437_o = n5429_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5437_o = n5428_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5437_o = n5427_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5437_o = n5426_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5437_o = n5436_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5437_o = n5436_o;
+      default: n5437_o = n5436_o;
+    endcase
+  assign n5438_o = n4844_o[11];
+  assign n5439_o = n4847_o[27];
+  assign n5440_o = n4852_o[27];
+  assign n5441_o = n4857_o[27];
+  assign n5442_o = n4864_o[27];
+  assign n5443_o = n4870_o[11];
+  assign n5444_o = n4873_o[27];
+  assign n5445_o = xcsr_rdata_i[27];
+  assign n5446_o = n5035_o[27];
+  assign n5447_o = n5041_o[27];
+  assign n5448_o = n4789_o[27];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5449_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5449_o = n5447_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5449_o = n5446_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5449_o = n5445_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5449_o = n5444_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5449_o = n5443_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5449_o = n5442_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5449_o = n5441_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5449_o = n5440_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5449_o = n5439_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5449_o = n5438_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5449_o = n5448_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5449_o = n5448_o;
+      default: n5449_o = n5448_o;
+    endcase
+  assign n5450_o = n4844_o[12];
+  assign n5451_o = n4847_o[28];
+  assign n5452_o = n4852_o[28];
+  assign n5453_o = n4857_o[28];
+  assign n5454_o = n4864_o[28];
+  assign n5455_o = n4870_o[12];
+  assign n5456_o = n4873_o[28];
+  assign n5457_o = xcsr_rdata_i[28];
+  assign n5458_o = n5035_o[28];
+  assign n5459_o = n5041_o[28];
+  assign n5460_o = n4789_o[28];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5461_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5461_o = n5459_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5461_o = n5458_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5461_o = n5457_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5461_o = n5456_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5461_o = n5455_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5461_o = n5454_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5461_o = n5453_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5461_o = n5452_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5461_o = n5451_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5461_o = n5450_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5461_o = n5460_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5461_o = n5460_o;
+      default: n5461_o = n5460_o;
+    endcase
+  assign n5462_o = n4844_o[13];
+  assign n5463_o = n4847_o[29];
+  assign n5464_o = n4852_o[29];
+  assign n5465_o = n4857_o[29];
+  assign n5466_o = n4864_o[29];
+  assign n5467_o = n4870_o[13];
+  assign n5468_o = n4873_o[29];
+  assign n5469_o = xcsr_rdata_i[29];
+  assign n5470_o = n5035_o[29];
+  assign n5471_o = n5041_o[29];
+  assign n5472_o = n4789_o[29];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5473_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5473_o = n5471_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5473_o = n5470_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5473_o = n5469_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5473_o = n5468_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5473_o = n5467_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5473_o = n5466_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5473_o = n5465_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5473_o = n5464_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5473_o = n5463_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5473_o = n5462_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5473_o = n5472_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5473_o = n5472_o;
+      default: n5473_o = n5472_o;
+    endcase
+  assign n5474_o = n4838_o[0];
+  assign n5475_o = n4844_o[14];
+  assign n5476_o = n4847_o[30];
+  assign n5477_o = n4852_o[30];
+  assign n5478_o = n4857_o[30];
+  assign n5479_o = n4864_o[30];
+  assign n5480_o = n4870_o[14];
+  assign n5481_o = n4873_o[30];
+  assign n5482_o = xcsr_rdata_i[30];
+  assign n5483_o = n5035_o[30];
+  assign n5484_o = n5041_o[30];
+  assign n5485_o = n4789_o[30];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5486_o = 1'b1;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5486_o = n5484_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5486_o = n5483_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5486_o = n5482_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5486_o = n5481_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5486_o = n5480_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5486_o = n5479_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5486_o = n5478_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5486_o = n5477_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5486_o = n5476_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5486_o = n5475_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5486_o = n5474_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5486_o = n5485_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5486_o = n5485_o;
+      default: n5486_o = n5485_o;
+    endcase
+  assign n5487_o = n4838_o[1];
+  assign n5488_o = n4844_o[15];
+  assign n5489_o = n4847_o[31];
+  assign n5490_o = n4852_o[31];
+  assign n5491_o = n4857_o[31];
+  assign n5492_o = n4864_o[31];
+  assign n5493_o = n4870_o[15];
+  assign n5494_o = n4873_o[31];
+  assign n5495_o = xcsr_rdata_i[31];
+  assign n5496_o = n5035_o[31];
+  assign n5497_o = n5041_o[31];
+  assign n5498_o = n4789_o[31];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1699:9  */
+  always @*
+    case (n5123_o)
+      69'b100000000000000000000000000000000000000000000000000000000000000000000: n5499_o = 1'b0;
+      69'b010000000000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b001000000000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000100000000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000010000000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000001000000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000100000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000010000000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000001000000000000000000000000000000000000000000000000000000000000: n5499_o = n5497_o;
+      69'b000000000100000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000010000000000000000000000000000000000000000000000000000000000: n5499_o = n5496_o;
+      69'b000000000001000000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000100000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000010000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000001000000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000100000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000010000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000001000000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000100000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000010000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000001000000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000100000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000010000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000001000000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000100000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000010000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000001000000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000100000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000010000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000001000000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000100000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000010000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000001000000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000100000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000010000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000001000000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000100000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000010000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000001000000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000100000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000010000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000001000000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000100000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000010000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000001000000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000100000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000010000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000001000000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000100000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000010000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000001000000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000100000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000010000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000001000000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000000100000000000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000000010000000000000: n5499_o = n5495_o;
+      69'b000000000000000000000000000000000000000000000000000000001000000000000: n5499_o = n5494_o;
+      69'b000000000000000000000000000000000000000000000000000000000100000000000: n5499_o = n5493_o;
+      69'b000000000000000000000000000000000000000000000000000000000010000000000: n5499_o = n5492_o;
+      69'b000000000000000000000000000000000000000000000000000000000001000000000: n5499_o = n4860_o;
+      69'b000000000000000000000000000000000000000000000000000000000000100000000: n5499_o = n5491_o;
+      69'b000000000000000000000000000000000000000000000000000000000000010000000: n5499_o = n5490_o;
+      69'b000000000000000000000000000000000000000000000000000000000000001000000: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000100000: n5499_o = n5489_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000010000: n5499_o = n5488_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000001000: n5499_o = n5487_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000100: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000010: n5499_o = n5498_o;
+      69'b000000000000000000000000000000000000000000000000000000000000000000001: n5499_o = n5498_o;
+      default: n5499_o = n5498_o;
+    endcase
+  assign n5500_o = {n5499_o, n5486_o, n5473_o, n5461_o, n5449_o, n5437_o, n5425_o, n5413_o, n5401_o, n5389_o, n5377_o, n5365_o, n5353_o, n5341_o, n5329_o, n5317_o, n5305_o, n5295_o, n5285_o, n5275_o, n5264_o, n5253_o, n5243_o, n5232_o, n5221_o, n5210_o, n5199_o, n5188_o, n5175_o, n5162_o, n5149_o, n5136_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1698:7  */
+  assign n5501_o = n4792_o ? n5500_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1940:22  */
+  assign n5506_o = csr[109:78];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2140:36  */
+  assign n6291_o = csr[320];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2143:36  */
+  assign n6294_o = csr[321];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2143:49  */
+  assign n6296_o = 1'b0 ? n6294_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2147:36  */
+  assign n6301_o = csr[326:324];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2151:36  */
+  assign n6305_o = csr[322];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2152:47  */
+  assign n6306_o = csr[323];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2152:47  */
+  assign n6307_o = csr[323];
+  assign n6308_o = {n6306_o, n6307_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2194:38  */
+  assign n6312_o = csr[425];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2203:46  */
+  assign n6320_o = csr[424];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2203:40  */
+  assign n6322_o = {3'b000, n6320_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:2210:38  */
+  assign n6330_o = csr[423];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:368:5  */
+  always @(posedge clk_i or posedge n2565_o)
+    if (n2565_o)
+      n6333_q <= 1'b0;
+    else
+      n6333_q <= n2623_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:368:5  */
+  always @(posedge clk_i or posedge n2565_o)
+    if (n2565_o)
+      n6334_q <= n2629_o;
+    else
+      n6334_q <= n2624_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:363:5  */
+  assign n6335_o = {n6333_q, n2648_o, n3296_o, n6334_q};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:363:5  */
+  assign n6336_o = {prefetch_buffer_n2_prefetch_buffer_inst_avail_o, prefetch_buffer_n1_prefetch_buffer_inst_avail_o, prefetch_buffer_n2_prefetch_buffer_inst_free_o, prefetch_buffer_n1_prefetch_buffer_inst_free_o, n2718_o, n2715_o, n2673_o, n2665_o, prefetch_buffer_n1_prefetch_buffer_inst_rdata_o, prefetch_buffer_n2_prefetch_buffer_inst_rdata_o, n2651_o, n2654_o};
+  assign n6337_o = {n3297_o, n2705_o, n2712_o, 32'b00000000000000000000000000000000, 16'b0000000000000000, 1'b0, 1'b0, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:614:5  */
+  always @(posedge clk_i or posedge n2852_o)
+    if (n2852_o)
+      n6338_q <= n2862_o;
+    else
+      n6338_q <= exe_engine_nxt;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:606:5  */
+  assign n6339_o = {n3302_o, n3301_o, n3300_o, n3298_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:947:5  */
+  always @(posedge clk_i or posedge n3375_o)
+    if (n3375_o)
+      n6340_q <= 10'b0000000000;
+    else
+      n6340_q <= n3383_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1345:5  */
+  always @(posedge clk_aux_i or posedge n4441_o)
+    if (n4441_o)
+      n6341_q <= 1'b0;
+    else
+      n6341_q <= n4455_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1297:5  */
+  always @(posedge clk_i or posedge n4268_o)
+    if (n4268_o)
+      n6342_q <= 1'b0;
+    else
+      n6342_q <= n4307_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1297:5  */
+  always @(posedge clk_i or posedge n4268_o)
+    if (n4268_o)
+      n6343_q <= 1'b0;
+    else
+      n6343_q <= n4298_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1244:5  */
+  always @(posedge clk_i or posedge n4149_o)
+    if (n4149_o)
+      n6344_q <= 7'b0000000;
+    else
+      n6344_q <= n4258_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1196:5  */
+  always @(posedge clk_aux_i or posedge n3990_o)
+    if (n3990_o)
+      n6345_q <= n4145_o;
+    else
+      n6345_q <= n4142_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1149:5  */
+  always @(posedge clk_i or posedge n3910_o)
+    if (n3910_o)
+      n6346_q <= 11'b00000000000;
+    else
+      n6346_q <= n3984_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1147:5  */
+  assign n6347_o = {1'b0, n3308_o, n3907_o, n3306_o, n3305_o, n4514_o, n3304_o, n6342_q, n3303_o, n6343_q, n4265_o, n6344_q, n4438_o, n4424_o, n4412_o, n6345_q, n4347_o, n6346_q};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:614:5  */
+  always @(posedge clk_i or posedge n2852_o)
+    if (n2852_o)
+      n6348_q <= 58'b0000000000000000000000000000000000000000000000000000000000;
+    else
+      n6348_q <= ctrl_nxt;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:606:5  */
+  assign n6349_o = {n3336_o, n3328_o, n3337_o, n2949_o, n3326_o, n3324_o, n3322_o, n3320_o, n2903_o, n3318_o, n3317_o, n3316_o, n3314_o, n3312_o, n3331_o, n3310_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1696:5  */
+  always @(posedge clk_i or posedge n4786_o)
+    if (n4786_o)
+      n6350_q <= 32'b00000000000000000000000000000000;
+    else
+      n6350_q <= n5501_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1433:5  */
+  always @(posedge clk_i or posedge n4559_o)
+    if (n4559_o)
+      n6351_q <= 32'b00000000000000000000000000000000;
+    else
+      n6351_q <= 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1433:5  */
+  always @(posedge clk_i or posedge n4559_o)
+    if (n4559_o)
+      n6352_q <= n4774_o;
+    else
+      n6352_q <= n4761_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1433:5  */
+  always @(posedge clk_i or posedge n4559_o)
+    if (n4559_o)
+      n6353_q <= n4773_o;
+    else
+      n6353_q <= n4760_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1433:5  */
+  always @(posedge clk_i or posedge n4559_o)
+    if (n4559_o)
+      n6354_q <= n4772_o;
+    else
+      n6354_q <= n4759_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1433:5  */
+  always @(posedge clk_i or posedge n4559_o)
+    if (n4559_o)
+      n6355_q <= 1'b0;
+    else
+      n6355_q <= n4595_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1370:5  */
+  assign n6356_o = csr[11:0];
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1370:5  */
+  assign n6357_o = n4520_o ? n4521_o : n6356_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1370:5  */
+  always @(posedge clk_i or posedge n4516_o)
+    if (n4516_o)
+      n6358_q <= 12'b000000000000;
+    else
+      n6358_q <= n6357_o;
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1368:5  */
+  assign n6359_o = {n6351_q, 4'b0110, n6312_o, 1'b0, 1'b0, 1'b0, 1'b0, hw_trigger_fired, 1'b0, 2'b00, 3'b000, n6322_o, 1'b0, 4'b0000, 1'b1, 1'b0, 1'b0, 1'b0, n6330_o, 1'b0, 1'b0, n6352_q, 4'b0100, 12'b000000000000, n6291_o, 1'b0, 1'b0, n6296_o, 1'b0, 1'b1, 1'b0, n6301_o, 1'b0, 1'b1, 1'b0, n6305_o, n6308_o, n6353_q, n4783_o, n6354_q, n6350_q, n4548_o, n4530_o, n3338_o, n6355_q, n6358_q};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1955:7  */
+  assign n6372_o = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1955:7  */
+  assign n6373_o = {n3708_o, n3726_o, n3738_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1955:7  */
+  assign n6374_o = {n2559_o, n2562_o, n2561_o, n2560_o, n2544_o, n2504_o, n2464_o, n2463_o, n2558_o, n2545_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1955:7  */
+  assign n6375_o = {n3373_o, n3372_o, sleep_mode, n3371_o, opcode, n3370_o, n3369_o, n3367_o, n3364_o, n3362_o, n3357_o, n3356_o, n3355_o, n3354_o, n3353_o, n3352_o, n3351_o, n3350_o, n3349_o, n3348_o, n3347_o, n3346_o, n3345_o, n3344_o, n3343_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:1955:7  */
+  assign n6376_o = {n2683_o, sleep_mode, n2682_o, 4'b0000, 1'b0, n2675_o, 1'b1, 1'b0, n2644_o, 4'b0000, 32'b00000000000000000000000000000000, n2635_o};
+  /* ../neorv32/rtl/core/neorv32_cpu_control.vhd:558:5  */
+  always @(posedge clk_i or posedge n2720_o)
+    if (n2720_o)
+      n6377_q <= 32'b00000000000000000000000000000000;
+    else
+      n6377_q <= n2831_o;
+endmodule
+
+module neorv32_sysinfo_1_100000000_0_524288_262144_4_64_4_64_64_32_8_256_c3da06c14e11f6d4957ae578f082e3ba386eab79
+  (input  clk_i,
+   input  rstn_i,
+   input  [31:0] bus_req_i_addr,
+   input  [31:0] bus_req_i_data,
+   input  [3:0] bus_req_i_ben,
+   input  bus_req_i_stb,
+   input  bus_req_i_rw,
+   input  bus_req_i_src,
+   input  bus_req_i_priv,
+   input  bus_req_i_amo,
+   input  [3:0] bus_req_i_amoop,
+   input  bus_req_i_fence,
+   input  bus_req_i_sleep,
+   input  bus_req_i_debug,
+   output [31:0] bus_rsp_o_data,
+   output bus_rsp_o_ack,
+   output bus_rsp_o_err);
+  wire [79:0] n2176_o;
+  wire [31:0] n2178_o;
+  wire n2179_o;
+  wire n2180_o;
+  wire [127:0] sysinfo;
+  wire [1:0] buf_adr;
+  wire buf_ack;
+  wire n2182_o;
+  wire n2185_o;
+  wire n2186_o;
+  wire n2187_o;
+  wire [1:0] n2188_o;
+  wire n2190_o;
+  wire n2191_o;
+  wire [31:0] n2192_o;
+  wire n2207_o;
+  wire n2211_o;
+  wire n2215_o;
+  wire n2219_o;
+  wire n2223_o;
+  wire n2227_o;
+  wire n2231_o;
+  wire n2236_o;
+  wire n2240_o;
+  wire n2244_o;
+  wire n2248_o;
+  wire n2252_o;
+  wire n2256_o;
+  wire n2260_o;
+  wire n2264_o;
+  wire n2268_o;
+  wire n2272_o;
+  wire n2276_o;
+  wire n2280_o;
+  wire n2284_o;
+  wire n2288_o;
+  wire n2292_o;
+  wire n2296_o;
+  wire n2300_o;
+  wire n2304_o;
+  wire n2308_o;
+  wire n2312_o;
+  wire n2316_o;
+  wire n2320_o;
+  wire n2324_o;
+  wire n2328_o;
+  wire [3:0] n2333_o;
+  wire [3:0] n2338_o;
+  wire [3:0] n2343_o;
+  wire [3:0] n2348_o;
+  wire [3:0] n2352_o;
+  wire [3:0] n2356_o;
+  wire [3:0] n2360_o;
+  wire [3:0] n2364_o;
+  wire n2367_o;
+  wire n2369_o;
+  wire n2370_o;
+  wire [1:0] n2371_o;
+  wire [1:0] n2382_o;
+  wire [31:0] n2385_o;
+  wire [31:0] n2388_o;
+  wire [31:0] n2389_o;
+  reg [31:0] n2390_q;
+  wire [127:0] n2391_o;
+  wire [1:0] n2392_o;
+  reg [1:0] n2393_q;
+  reg n2394_q;
+  wire [33:0] n2395_o;
+  wire [31:0] n2396_o;
+  wire [31:0] n2397_o;
+  wire [31:0] n2398_o;
+  wire [31:0] n2399_o;
+  wire [1:0] n2400_o;
+  reg [31:0] n2401_o;
+  assign bus_rsp_o_data = n2178_o;
+  assign bus_rsp_o_ack = n2179_o;
+  assign bus_rsp_o_err = n2180_o;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:47:5  */
+  assign n2176_o = {bus_req_i_debug, bus_req_i_sleep, bus_req_i_fence, bus_req_i_amoop, bus_req_i_amo, bus_req_i_priv, bus_req_i_src, bus_req_i_rw, bus_req_i_stb, bus_req_i_ben, bus_req_i_data, bus_req_i_addr};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:564:5  */
+  assign n2178_o = n2395_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:48:26  */
+  assign n2179_o = n2395_o[32];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:45:3  */
+  assign n2180_o = n2395_o[33];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:85:10  */
+  assign sysinfo = n2391_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:88:10  */
+  assign buf_adr = n2393_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:89:10  */
+  assign buf_ack = n2394_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:98:16  */
+  assign n2182_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:21  */
+  assign n2185_o = n2176_o[68];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:47  */
+  assign n2186_o = n2176_o[69];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:32  */
+  assign n2187_o = n2186_o & n2185_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:76  */
+  assign n2188_o = n2176_o[3:2];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:89  */
+  assign n2190_o = n2188_o == 2'b00;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:101:57  */
+  assign n2191_o = n2190_o & n2187_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:102:33  */
+  assign n2192_o = n2176_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:114:25  */
+  assign n2207_o = 1'b1 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:115:25  */
+  assign n2211_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:116:25  */
+  assign n2215_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:117:25  */
+  assign n2219_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:118:25  */
+  assign n2223_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:119:25  */
+  assign n2227_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:120:25  */
+  assign n2231_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:122:25  */
+  assign n2236_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:123:25  */
+  assign n2240_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:124:25  */
+  assign n2244_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:125:25  */
+  assign n2248_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:126:25  */
+  assign n2252_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:127:25  */
+  assign n2256_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:128:25  */
+  assign n2260_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:129:25  */
+  assign n2264_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:130:25  */
+  assign n2268_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:131:25  */
+  assign n2272_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:132:25  */
+  assign n2276_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:133:25  */
+  assign n2280_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:134:25  */
+  assign n2284_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:135:25  */
+  assign n2288_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:136:25  */
+  assign n2292_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:137:25  */
+  assign n2296_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:138:25  */
+  assign n2300_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:139:25  */
+  assign n2304_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:140:25  */
+  assign n2308_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:141:25  */
+  assign n2312_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:142:25  */
+  assign n2316_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:143:25  */
+  assign n2320_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:144:25  */
+  assign n2324_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:145:25  */
+  assign n2328_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:148:98  */
+  assign n2333_o = 1'b0 ? 4'b0110 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:149:98  */
+  assign n2338_o = 1'b0 ? 4'b0010 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:151:98  */
+  assign n2343_o = 1'b0 ? 4'b0110 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:152:98  */
+  assign n2348_o = 1'b0 ? 4'b0010 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:154:101  */
+  assign n2352_o = 1'b0 ? 4'b1000 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:155:101  */
+  assign n2356_o = 1'b0 ? 4'b0011 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:157:102  */
+  assign n2360_o = 1'b0 ? 4'b0101 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:158:102  */
+  assign n2364_o = 1'b0 ? 4'b0110 : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:165:16  */
+  assign n2367_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:169:28  */
+  assign n2369_o = n2176_o[68];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:170:21  */
+  assign n2370_o = n2176_o[68];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:171:34  */
+  assign n2371_o = n2176_o[3:2];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:177:29  */
+  assign n2382_o = 2'b11 - buf_adr;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:177:60  */
+  assign n2385_o = buf_ack ? n2401_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:100:5  */
+  assign n2388_o = sysinfo[127:96];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:100:5  */
+  assign n2389_o = n2191_o ? n2192_o : n2388_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:100:5  */
+  always @(posedge clk_i or posedge n2182_o)
+    if (n2182_o)
+      n2390_q <= 32'b00000101111101011110000100000000;
+    else
+      n2390_q <= n2389_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:98:5  */
+  assign n2391_o = {n2390_q, 8'b00000000, 8'b00000001, 8'b00010010, 8'b00010011, n2328_o, n2324_o, n2320_o, n2316_o, n2312_o, n2308_o, n2304_o, n2300_o, n2296_o, n2292_o, n2288_o, n2284_o, n2280_o, n2276_o, n2272_o, n2268_o, n2264_o, n2260_o, n2256_o, n2252_o, n2248_o, n2244_o, n2240_o, n2236_o, 1'b0, n2231_o, n2227_o, n2223_o, n2219_o, n2215_o, n2211_o, n2207_o, n2364_o, n2360_o, n2356_o, n2352_o, n2348_o, n2343_o, n2338_o, n2333_o};
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:168:5  */
+  assign n2392_o = n2370_o ? n2371_o : buf_adr;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:168:5  */
+  always @(posedge clk_i or posedge n2367_o)
+    if (n2367_o)
+      n2393_q <= 2'b00;
+    else
+      n2393_q <= n2392_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:168:5  */
+  always @(posedge clk_i or posedge n2367_o)
+    if (n2367_o)
+      n2394_q <= 1'b0;
+    else
+      n2394_q <= n2369_o;
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:165:5  */
+  assign n2395_o = {1'b0, buf_ack, n2385_o};
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:69:5  */
+  assign n2396_o = sysinfo[31:0];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:177:29  */
+  assign n2397_o = sysinfo[63:32];
+  assign n2398_o = sysinfo[95:64];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:168:5  */
+  assign n2399_o = sysinfo[127:96];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:177:28  */
+  assign n2400_o = n2382_o[1:0];
+  /* ../neorv32/rtl/core/neorv32_sysinfo.vhd:177:28  */
+  always @*
+    case (n2400_o)
+      2'b00: n2401_o = n2396_o;
+      2'b01: n2401_o = n2397_o;
+      2'b10: n2401_o = n2398_o;
+      2'b11: n2401_o = n2399_o;
+    endcase
+endmodule
+
+module neorv32_boot_rom
+  (input  clk_i,
+   input  rstn_i,
+   input  [31:0] bus_req_i_addr,
+   input  [31:0] bus_req_i_data,
+   input  [3:0] bus_req_i_ben,
+   input  bus_req_i_stb,
+   input  bus_req_i_rw,
+   input  bus_req_i_src,
+   input  bus_req_i_priv,
+   input  bus_req_i_amo,
+   input  [3:0] bus_req_i_amoop,
+   input  bus_req_i_fence,
+   input  bus_req_i_sleep,
+   input  bus_req_i_debug,
+   output [31:0] bus_rsp_o_data,
+   output bus_rsp_o_ack,
+   output bus_rsp_o_err);
+  wire [79:0] n2139_o;
+  wire [31:0] n2141_o;
+  wire n2142_o;
+  wire n2143_o;
+  wire rden;
+  wire [31:0] rdata;
+  wire [11:0] n2146_o;
+  wire [9:0] n2148_o;
+  wire [9:0] n2150_o;
+  wire n2157_o;
+  wire n2159_o;
+  wire n2160_o;
+  wire n2161_o;
+  wire n2162_o;
+  wire [31:0] n2167_o;
+  reg n2170_q;
+  wire [33:0] n2172_o;
+  reg [31:0] n2175_data; // mem_rd
+  assign bus_rsp_o_data = n2141_o;
+  assign bus_rsp_o_ack = n2142_o;
+  assign bus_rsp_o_err = n2143_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:653:21  */
+  assign n2139_o = {bus_req_i_debug, bus_req_i_sleep, bus_req_i_fence, bus_req_i_amoop, bus_req_i_amo, bus_req_i_priv, bus_req_i_src, bus_req_i_rw, bus_req_i_stb, bus_req_i_ben, bus_req_i_data, bus_req_i_addr};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:642:3  */
+  assign n2141_o = n2172_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:579:5  */
+  assign n2142_o = n2172_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:578:5  */
+  assign n2143_o = n2172_o[33];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:38:10  */
+  assign rden = n2170_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:39:10  */
+  assign rdata = n2175_data; // (signal)
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:48:60  */
+  assign n2146_o = n2139_o[13:2];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:48:26  */
+  assign n2148_o = n2146_o[9:0];  // trunc
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:48:26  */
+  assign n2150_o = 10'b1111111111 - n2148_o;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:57:16  */
+  assign n2157_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:60:25  */
+  assign n2159_o = n2139_o[68];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:60:48  */
+  assign n2160_o = n2139_o[69];
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:60:34  */
+  assign n2161_o = ~n2160_o;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:60:29  */
+  assign n2162_o = n2159_o & n2161_o;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:64:27  */
+  assign n2167_o = rden ? rdata : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:59:5  */
+  always @(posedge clk_i or posedge n2157_o)
+    if (n2157_o)
+      n2170_q <= 1'b0;
+    else
+      n2170_q <= n2162_o;
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:47:5  */
+  assign n2172_o = {1'b0, rden, n2167_o};
+  /* ../neorv32/rtl/core/neorv32_boot_rom.vhd:24:5  */
+  reg [31:0] n2173[1023:0] ; // memory
+  initial begin
+    n2173[1023] = 32'b11110001010000000010000011110011;
+    n2173[1022] = 32'b10000000001000000000001000010111;
+    n2173[1021] = 32'b00001111101100100000001000010011;
+    n2173[1020] = 32'b11111111000000100111000100010011;
+    n2173[1019] = 32'b10000000001000000000000110010111;
+    n2173[1018] = 32'b01111111000000011000000110010011;
+    n2173[1017] = 32'b00000000000000000010001010110111;
+    n2173[1016] = 32'b10000000000000101000001010010011;
+    n2173[1015] = 32'b00110000000000101001000001110011;
+    n2173[1014] = 32'b00000000000000000000001100010111;
+    n2173[1013] = 32'b00010010000000110000001100010011;
+    n2173[1012] = 32'b00110000010100110001000001110011;
+    n2173[1011] = 32'b00110000010000000001000001110011;
+    n2173[1010] = 32'b00000000000000000001001110010111;
+    n2173[1009] = 32'b11111011010000111000001110010011;
+    n2173[1008] = 32'b10000000001000000000010000010111;
+    n2173[1007] = 32'b11111100010001000000010000010011;
+    n2173[1006] = 32'b10000000001000000000010010010111;
+    n2173[1005] = 32'b11111011110001001000010010010011;
+    n2173[1004] = 32'b10000000001000000000010100010111;
+    n2173[1003] = 32'b11111011010001010000010100010011;
+    n2173[1002] = 32'b10000000001000000000010110010111;
+    n2173[1001] = 32'b11111011010001011000010110010011;
+    n2173[1000] = 32'b00000000000000000000011000010111;
+    n2173[999] = 32'b00010010100001100000011000010011;
+    n2173[998] = 32'b00000000000000000000011010010011;
+    n2173[997] = 32'b00000000000000000000011100010011;
+    n2173[996] = 32'b00000000000000000000011110010011;
+    n2173[995] = 32'b00000110000000001000010001100011;
+    n2173[994] = 32'b00000000000000000000011110010111;
+    n2173[993] = 32'b00000001100001111000011110010011;
+    n2173[992] = 32'b00110000010101111001000001110011;
+    n2173[991] = 32'b00110000010001000110000001110011;
+    n2173[990] = 32'b00110000000001000110000001110011;
+    n2173[989] = 32'b00001011010000000000000001101111;
+    n2173[988] = 32'b00110100001000000010011101110011;
+    n2173[987] = 32'b10000000000000000000011110110111;
+    n2173[986] = 32'b00000000001101111000011110010011;
+    n2173[985] = 32'b00000000111101110000010001100011;
+    n2173[984] = 32'b00110000001000000000000001110011;
+    n2173[983] = 32'b00001111111100000000000000001111;
+    n2173[982] = 32'b11111111111101000100011010110111;
+    n2173[981] = 32'b00000000100001101010011010000011;
+    n2173[980] = 32'b00010011001101111101011100110111;
+    n2173[979] = 32'b10101111111001110000011100010011;
+    n2173[978] = 32'b00000000000001101010011110000011;
+    n2173[977] = 32'b00000000111101110000010001100011;
+    n2173[976] = 32'b00110000001000000000000001110011;
+    n2173[975] = 32'b00000000100001101010000100000011;
+    n2173[974] = 32'b00000000110001101010011000000011;
+    n2173[973] = 32'b00000000000001101010000000100011;
+    n2173[972] = 32'b11111111111101000000011100110111;
+    n2173[971] = 32'b00000000000001110010001000100011;
+    n2173[970] = 32'b00000011000000000000000001101111;
+    n2173[969] = 32'b00000000100000111000111001100011;
+    n2173[968] = 32'b00000000100101000101110001100011;
+    n2173[967] = 32'b00000000000000111010011110000011;
+    n2173[966] = 32'b00000000111101000010000000100011;
+    n2173[965] = 32'b00000000010000111000001110010011;
+    n2173[964] = 32'b00000000010001000000010000010011;
+    n2173[963] = 32'b11111110110111111111000001101111;
+    n2173[962] = 32'b00000000101101010101100001100011;
+    n2173[961] = 32'b00000000000001010010000000100011;
+    n2173[960] = 32'b00000000010001010000010100010011;
+    n2173[959] = 32'b11111111010111111111000001101111;
+    n2173[958] = 32'b00001111111100000000000000001111;
+    n2173[957] = 32'b00000000000000000001000000001111;
+    n2173[956] = 32'b00110000000000101001000001110011;
+    n2173[955] = 32'b00110100001000000001000001110011;
+    n2173[954] = 32'b00110100000100000001000001110011;
+    n2173[953] = 32'b00000000000000000000010100010011;
+    n2173[952] = 32'b00000000000000000000010110010011;
+    n2173[951] = 32'b00000000000001100000000011100111;
+    n2173[950] = 32'b00110000010000000001000001110011;
+    n2173[949] = 32'b00110100000001010001000001110011;
+    n2173[948] = 32'b00000000000000000000010100010111;
+    n2173[947] = 32'b00000001100001010000010100010011;
+    n2173[946] = 32'b00110000010101010001000001110011;
+    n2173[945] = 32'b00000000000100000000000001110011;
+    n2173[944] = 32'b00010000010100000000000001110011;
+    n2173[943] = 32'b11111111110111111111000001101111;
+    n2173[942] = 32'b00110100000001000001000001110011;
+    n2173[941] = 32'b00110100001000000010010001110011;
+    n2173[940] = 32'b00000001111101000101010000010011;
+    n2173[939] = 32'b00000010000001000001011001100011;
+    n2173[938] = 32'b00110100000100000010010001110011;
+    n2173[937] = 32'b00000000010001000000010000010011;
+    n2173[936] = 32'b00110100000101000001000001110011;
+    n2173[935] = 32'b00110100101000000010010001110011;
+    n2173[934] = 32'b00000000001101000111010000010011;
+    n2173[933] = 32'b11111111110101000000010000010011;
+    n2173[932] = 32'b00000000000001000000100001100011;
+    n2173[931] = 32'b00110100000100000010010001110011;
+    n2173[930] = 32'b11111111111001000000010000010011;
+    n2173[929] = 32'b00110100000101000001000001110011;
+    n2173[928] = 32'b00110100000000000010010001110011;
+    n2173[927] = 32'b00110000001000000000000001110011;
+    n2173[926] = 32'b10000000000000000000011110110111;
+    n2173[925] = 32'b11111110110000010000000100010011;
+    n2173[924] = 32'b00000000000001111010001000100011;
+    n2173[923] = 32'b10000000000000000000011110110111;
+    n2173[922] = 32'b00000000000001111010000000100011;
+    n2173[921] = 32'b11111111111000000001011110110111;
+    n2173[920] = 32'b00000000000100010010100000100011;
+    n2173[919] = 32'b00000000100000010010011000100011;
+    n2173[918] = 32'b00000000100100010010010000100011;
+    n2173[917] = 32'b10100101110001111000011110010011;
+    n2173[916] = 32'b00110000010101111001000001110011;
+    n2173[915] = 32'b11111111111111100000011110110111;
+    n2173[914] = 32'b00000000100001111010011110000011;
+    n2173[913] = 32'b00000000110101111001011100010011;
+    n2173[912] = 32'b00000000000001110101101001100011;
+    n2173[911] = 32'b11111111111110000000011110110111;
+    n2173[910] = 32'b00000000000001111010000000100011;
+    n2173[909] = 32'b00000001000100000000011100010011;
+    n2173[908] = 32'b00000000111001111010000000100011;
+    n2173[907] = 32'b11111111111111100000011110110111;
+    n2173[906] = 32'b00000000100001111010011110000011;
+    n2173[905] = 32'b00100000000001111111011110010011;
+    n2173[904] = 32'b00000110000001111000001001100011;
+    n2173[903] = 32'b11111111111011110000011110110111;
+    n2173[902] = 32'b00000000000001111010000000100011;
+    n2173[901] = 32'b00000000000001111010010000100011;
+    n2173[900] = 32'b00000000000000000110011100110111;
+    n2173[899] = 32'b00000000000001111010011000100011;
+    n2173[898] = 32'b00100000010101110000011100010011;
+    n2173[897] = 32'b00000000111001111010000000100011;
+    n2173[896] = 32'b00000000000001111010010000100011;
+    n2173[895] = 32'b00000000000001111010011000100011;
+    n2173[894] = 32'b00000000000001111010011100000011;
+    n2173[893] = 32'b00000000000101110001011010010011;
+    n2173[892] = 32'b11111110000001101100110011100011;
+    n2173[891] = 32'b00000000000001111010011100000011;
+    n2173[890] = 32'b00000000001000000000011010110111;
+    n2173[889] = 32'b00000000110101110110011100110011;
+    n2173[888] = 32'b00000000111001111010000000100011;
+    n2173[887] = 32'b00000000000001111010011100000011;
+    n2173[886] = 32'b11111111111111111110011010110111;
+    n2173[885] = 32'b01000011111101101000011010010011;
+    n2173[884] = 32'b00000000110101110111011100110011;
+    n2173[883] = 32'b00000000000000000001011010110111;
+    n2173[882] = 32'b01100000000001101000011010010011;
+    n2173[881] = 32'b00000000110101110110011100110011;
+    n2173[880] = 32'b00000000111001111010000000100011;
+    n2173[879] = 32'b01000111010000000000000011101111;
+    n2173[878] = 32'b00000000000001010000101001100011;
+    n2173[877] = 32'b11111111111111000000011110110111;
+    n2173[876] = 32'b00000000000100000000011100010011;
+    n2173[875] = 32'b00000000111001111010010000100011;
+    n2173[874] = 32'b00000000000001111010011000100011;
+    n2173[873] = 32'b11111111111101010000011110110111;
+    n2173[872] = 32'b00000000000001111010000000100011;
+    n2173[871] = 32'b00000000000000001001011100110111;
+    n2173[870] = 32'b11111111111111100000011110110111;
+    n2173[869] = 32'b11111111111111110111011000110111;
+    n2173[868] = 32'b00000000000001111010011010000011;
+    n2173[867] = 32'b01011111111101110000011100010011;
+    n2173[866] = 32'b00000000000000000000011110010011;
+    n2173[865] = 32'b10100000000001100000011000010011;
+    n2173[864] = 32'b00011110110101110110110001100011;
+    n2173[863] = 32'b00000000000000000000011100010011;
+    n2173[862] = 32'b00111111111000000000011000010011;
+    n2173[861] = 32'b00011110111101100110110001100011;
+    n2173[860] = 32'b11111111111101111000011110010011;
+    n2173[859] = 32'b00000000011001111001011110010011;
+    n2173[858] = 32'b00000001000001111001011110010011;
+    n2173[857] = 32'b00000000001101110001011100010011;
+    n2173[856] = 32'b00000001100001110111011100010011;
+    n2173[855] = 32'b00000001000001111101011110010011;
+    n2173[854] = 32'b00000000111001111110011110110011;
+    n2173[853] = 32'b00000000000101111110011110010011;
+    n2173[852] = 32'b11111111111101010000011100110111;
+    n2173[851] = 32'b00000000111101110010000000100011;
+    n2173[850] = 32'b11111111111111100000011110110111;
+    n2173[849] = 32'b00000000100001111010011100000011;
+    n2173[848] = 32'b00000000111101110001011010010011;
+    n2173[847] = 32'b00000010000001101101101001100011;
+    n2173[846] = 32'b11111111111101001100011100110111;
+    n2173[845] = 32'b11111110000001110010110000100011;
+    n2173[844] = 32'b11111110000001110010110000100011;
+    n2173[843] = 32'b00000000000001111010011110000011;
+    n2173[842] = 32'b11111111111101000100011100110111;
+    n2173[841] = 32'b00000000001001111101011110010011;
+    n2173[840] = 32'b00000000111101110010000000100011;
+    n2173[839] = 32'b00000000000001110010001000100011;
+    n2173[838] = 32'b00001000000000000000011110010011;
+    n2173[837] = 32'b00110000010001111001000001110011;
+    n2173[836] = 32'b00000000100000000000011110010011;
+    n2173[835] = 32'b00110000000001111010000001110011;
+    n2173[834] = 32'b11111111111000000001010100110111;
+    n2173[833] = 32'b11011101100001010000010100010011;
+    n2173[832] = 32'b01101011010000000000000011101111;
+    n2173[831] = 32'b11110001001100000010010101110011;
+    n2173[830] = 32'b01100100100000000000000011101111;
+    n2173[829] = 32'b11111111111000000001010100110111;
+    n2173[828] = 32'b11100001000001010000010100010011;
+    n2173[827] = 32'b01101010000000000000000011101111;
+    n2173[826] = 32'b11111111111111100000010000110111;
+    n2173[825] = 32'b00000000000001000010010100000011;
+    n2173[824] = 32'b01100011000000000000000011101111;
+    n2173[823] = 32'b11111111111000000001010100110111;
+    n2173[822] = 32'b11100001100001010000010100010011;
+    n2173[821] = 32'b01101000100000000000000011101111;
+    n2173[820] = 32'b00110000000100000010010101110011;
+    n2173[819] = 32'b01100001110000000000000011101111;
+    n2173[818] = 32'b11111111111000000001010100110111;
+    n2173[817] = 32'b11100010000001010000010100010011;
+    n2173[816] = 32'b01100111010000000000000011101111;
+    n2173[815] = 32'b11111100000000000010010101110011;
+    n2173[814] = 32'b01100000100000000000000011101111;
+    n2173[813] = 32'b11111111111000000001010100110111;
+    n2173[812] = 32'b11100010100001010000010100010011;
+    n2173[811] = 32'b01100110000000000000000011101111;
+    n2173[810] = 32'b00000000100001000010010100000011;
+    n2173[809] = 32'b00000000000100000000010010010011;
+    n2173[808] = 32'b01011111000000000000000011101111;
+    n2173[807] = 32'b11111111111000000001010100110111;
+    n2173[806] = 32'b11100011000001010000010100010011;
+    n2173[805] = 32'b01100100100000000000000011101111;
+    n2173[804] = 32'b00000000010001000100010100000011;
+    n2173[803] = 32'b00000000101001001001010100110011;
+    n2173[802] = 32'b11111111110001010111010100010011;
+    n2173[801] = 32'b01011101010000000000000011101111;
+    n2173[800] = 32'b11111111111000000001010100110111;
+    n2173[799] = 32'b11100011100001010000010100010011;
+    n2173[798] = 32'b01100010110000000000000011101111;
+    n2173[797] = 32'b00000000010101000100011110000011;
+    n2173[796] = 32'b00000000111101001001010100110011;
+    n2173[795] = 32'b11111111110001010111010100010011;
+    n2173[794] = 32'b01011011100000000000000011101111;
+    n2173[793] = 32'b11111111111000000001010010110111;
+    n2173[792] = 32'b11011101010001001000010100010011;
+    n2173[791] = 32'b01100001000000000000000011101111;
+    n2173[790] = 32'b00000000100001000010011110000011;
+    n2173[789] = 32'b00000000111101111001011100010011;
+    n2173[788] = 32'b00000110000001110101000001100011;
+    n2173[787] = 32'b11111111111000000001010100110111;
+    n2173[786] = 32'b11100100000001010000010100010011;
+    n2173[785] = 32'b01011111100000000000000011101111;
+    n2173[784] = 32'b00101110000000000000000011101111;
+    n2173[783] = 32'b00000000000001000010011100000011;
+    n2173[782] = 32'b00000000001001110001010000010011;
+    n2173[781] = 32'b00000000111001000000010000110011;
+    n2173[780] = 32'b00000000000101000001010000010011;
+    n2173[779] = 32'b00000000101001000000011110110011;
+    n2173[778] = 32'b00000000100001111011010000110011;
+    n2173[777] = 32'b00000000101101000000010000110011;
+    n2173[776] = 32'b11111111111111100000011100110111;
+    n2173[775] = 32'b00000000100001110010011100000011;
+    n2173[774] = 32'b00000000111001110001011010010011;
+    n2173[773] = 32'b00001010000001101101110001100011;
+    n2173[772] = 32'b11111111111101010000011100110111;
+    n2173[771] = 32'b00000000000001110010011010000011;
+    n2173[770] = 32'b00000000111101101001011000010011;
+    n2173[769] = 32'b00001010000001100101010001100011;
+    n2173[768] = 32'b11111111111000000001010100110111;
+    n2173[767] = 32'b00000000010001110010011110000011;
+    n2173[766] = 32'b11100110110001010000010100010011;
+    n2173[765] = 32'b01011010100000000000000011101111;
+    n2173[764] = 32'b11111111111000000001011110110111;
+    n2173[763] = 32'b11100111100001111000010100010011;
+    n2173[762] = 32'b01011001110000000000000011101111;
+    n2173[761] = 32'b11111111111000000001010100110111;
+    n2173[760] = 32'b11101111100001010000010100010011;
+    n2173[759] = 32'b01011001000000000000000011101111;
+    n2173[758] = 32'b11111111111101010000011110110111;
+    n2173[757] = 32'b00000000000001111010011100000011;
+    n2173[756] = 32'b00000000111101110001011010010011;
+    n2173[755] = 32'b11111110000001101101110011100011;
+    n2173[754] = 32'b00000000010001111010010000000011;
+    n2173[753] = 32'b00001111111101000111010000010011;
+    n2173[752] = 32'b00000000000001000000010100010011;
+    n2173[751] = 32'b01001111010000000000000011101111;
+    n2173[750] = 32'b11011101010001001000010100010011;
+    n2173[749] = 32'b01010110100000000000000011101111;
+    n2173[748] = 32'b11111001101101000000010000010011;
+    n2173[747] = 32'b00001111111101000111010000010011;
+    n2173[746] = 32'b00000001001100000000011110010011;
+    n2173[745] = 32'b00100010100001111110100001100011;
+    n2173[744] = 32'b11111111111000000001011110110111;
+    n2173[743] = 32'b11110111010001111000011110010011;
+    n2173[742] = 32'b00000000001001000001010000010011;
+    n2173[741] = 32'b00000000111101000000010000110011;
+    n2173[740] = 32'b00000000000001000010011110000011;
+    n2173[739] = 32'b00000000000001111000000001100111;
+    n2173[738] = 32'b00000000110001101000011010110011;
+    n2173[737] = 32'b00000000000101111000011110010011;
+    n2173[736] = 32'b11100000000111111111000001101111;
+    n2173[735] = 32'b11111111111001110000011010010011;
+    n2173[734] = 32'b11111111110101101111011010010011;
+    n2173[733] = 32'b00000000000001101001100001100011;
+    n2173[732] = 32'b00000000001101111101011110010011;
+    n2173[731] = 32'b00000000000101110000011100010011;
+    n2173[730] = 32'b11011111010111111111000001101111;
+    n2173[729] = 32'b00000000000101111101011110010011;
+    n2173[728] = 32'b11111111010111111111000001101111;
+    n2173[727] = 32'b00000000111100010010000000100011;
+    n2173[726] = 32'b00011111100000000000000011101111;
+    n2173[725] = 32'b00000000000000010010011110000011;
+    n2173[724] = 32'b11110010100001011110100011100011;
+    n2173[723] = 32'b00000000101101000001010001100011;
+    n2173[722] = 32'b11110010111101010110010011100011;
+    n2173[721] = 32'b00000000000100000000010100010011;
+    n2173[720] = 32'b01101111100000000000000011101111;
+    n2173[719] = 32'b11011101010001001000010100010011;
+    n2173[718] = 32'b01001110110000000000000011101111;
+    n2173[717] = 32'b00000000000000000000010100010011;
+    n2173[716] = 32'b00000011000100000000000011101111;
+    n2173[715] = 32'b11111111111000000000001010110111;
+    n2173[714] = 32'b00000000000000101000000001100111;
+    n2173[713] = 32'b00000000000000000000010100010011;
+    n2173[712] = 32'b01101101100000000000000011101111;
+    n2173[711] = 32'b11110011100111111111000001101111;
+    n2173[710] = 32'b10000000000000000000011110110111;
+    n2173[709] = 32'b00000000010001111010010000000011;
+    n2173[708] = 32'b00000000000001000001100001100011;
+    n2173[707] = 32'b11111111111000000001010100110111;
+    n2173[706] = 32'b11110000000001010000010100010011;
+    n2173[705] = 32'b11110001110111111111000001101111;
+    n2173[704] = 32'b11111111111000000001010100110111;
+    n2173[703] = 32'b11110001110001010000010100010011;
+    n2173[702] = 32'b01001010110000000000000011101111;
+    n2173[701] = 32'b00000000000001000000010100010011;
+    n2173[700] = 32'b01000100000000000000000011101111;
+    n2173[699] = 32'b11111111111000000001010100110111;
+    n2173[698] = 32'b11110010010001010000010100010011;
+    n2173[697] = 32'b01001001100000000000000011101111;
+    n2173[696] = 32'b00000000010000000000010100110111;
+    n2173[695] = 32'b01000010110000000000000011101111;
+    n2173[694] = 32'b11111111111000000001010100110111;
+    n2173[693] = 32'b11110011110001010000010100010011;
+    n2173[692] = 32'b01001000010000000000000011101111;
+    n2173[691] = 32'b11111111111101010000011110110111;
+    n2173[690] = 32'b00000000000001111010011100000011;
+    n2173[689] = 32'b00000000111101110001011010010011;
+    n2173[688] = 32'b11111110000001101101110011100011;
+    n2173[687] = 32'b00000000010001111010010100000011;
+    n2173[686] = 32'b00001111111101010111010100010011;
+    n2173[685] = 32'b00000000101000010010000000100011;
+    n2173[684] = 32'b00111110100000000000000011101111;
+    n2173[683] = 32'b00000000000000010010010100000011;
+    n2173[682] = 32'b00000111100100000000011110010011;
+    n2173[681] = 32'b11101100111101010001000011100011;
+    n2173[680] = 32'b00101111100000000000000011101111;
+    n2173[679] = 32'b00000000000001010000011001100011;
+    n2173[678] = 32'b00000000001100000000010100010011;
+    n2173[677] = 32'b01001001100000000000000011101111;
+    n2173[676] = 32'b11111111111000000001010100110111;
+    n2173[675] = 32'b11110100100001010000010100010011;
+    n2173[674] = 32'b01000011110000000000000011101111;
+    n2173[673] = 32'b00000001000001000101011110010011;
+    n2173[672] = 32'b00000000000101111000011110010011;
+    n2173[671] = 32'b00000000010000000000011100110111;
+    n2173[670] = 32'b00000000111000010010000000100011;
+    n2173[669] = 32'b11111111111101111000011110010011;
+    n2173[668] = 32'b11111111111100000000011100010011;
+    n2173[667] = 32'b00001000111001111001000001100011;
+    n2173[666] = 32'b00000000000000000000011110010011;
+    n2173[665] = 32'b00000000000000000000011100010011;
+    n2173[664] = 32'b00000000000001111010010110000011;
+    n2173[663] = 32'b00000000010000000000010100110111;
+    n2173[662] = 32'b00000000110001010000010100010011;
+    n2173[661] = 32'b00000000101101110000011100110011;
+    n2173[660] = 32'b00000000101001111000010100110011;
+    n2173[659] = 32'b00000000111000010010001000100011;
+    n2173[658] = 32'b00000000111100010010000000100011;
+    n2173[657] = 32'b00101111000000000000000011101111;
+    n2173[656] = 32'b00000000000000010010011110000011;
+    n2173[655] = 32'b00000000010000010010011100000011;
+    n2173[654] = 32'b00000000010001111000011110010011;
+    n2173[653] = 32'b11111100100001111110101011100011;
+    n2173[652] = 32'b01000111100010001101010110110111;
+    n2173[651] = 32'b10101111111001011000010110010011;
+    n2173[650] = 32'b00000000010000000000010100110111;
+    n2173[649] = 32'b00000000111000010010000000100011;
+    n2173[648] = 32'b00101100110000000000000011101111;
+    n2173[647] = 32'b00000000010000000000010100110111;
+    n2173[646] = 32'b00000000000001000000010110010011;
+    n2173[645] = 32'b00000000010001010000010100010011;
+    n2173[644] = 32'b00101011110000000000000011101111;
+    n2173[643] = 32'b00000000000000010010011100000011;
+    n2173[642] = 32'b00000000010000000000010100110111;
+    n2173[641] = 32'b00000000100001010000010100010011;
+    n2173[640] = 32'b01000000111000000000010110110011;
+    n2173[639] = 32'b00101010100000000000000011101111;
+    n2173[638] = 32'b11111111111000000001010100110111;
+    n2173[637] = 32'b11011011110001010000010100010011;
+    n2173[636] = 32'b11100000100111111111000001101111;
+    n2173[635] = 32'b00000000111100010010001000100011;
+    n2173[634] = 32'b00011110110000000000000011101111;
+    n2173[633] = 32'b00010010010000000000000011101111;
+    n2173[632] = 32'b00001101100000000000010100010011;
+    n2173[631] = 32'b00001100010000000000000011101111;
+    n2173[630] = 32'b00000000000000010010010100000011;
+    n2173[629] = 32'b00001101100000000000000011101111;
+    n2173[628] = 32'b00001001110000000000000011101111;
+    n2173[627] = 32'b00000000010000010010011110000011;
+    n2173[626] = 32'b00000000111100010010001000100011;
+    n2173[625] = 32'b00011110100000000000000011101111;
+    n2173[624] = 32'b00000000000101010111010100010011;
+    n2173[623] = 32'b00000000010000010010011110000011;
+    n2173[622] = 32'b11111110000001010001100011100011;
+    n2173[621] = 32'b00000000000000010010011010000011;
+    n2173[620] = 32'b00000000000000010000011100110111;
+    n2173[619] = 32'b00000000111001101000011100110011;
+    n2173[618] = 32'b11110011000111111111000001101111;
+    n2173[617] = 32'b00000000000100000000010100010011;
+    n2173[616] = 32'b11101000000111111111000001101111;
+    n2173[615] = 32'b10000000000000000000011110110111;
+    n2173[614] = 32'b00000000010001111010011110000011;
+    n2173[613] = 32'b11100110000001111001000011100011;
+    n2173[612] = 32'b11111111111000000001010100110111;
+    n2173[611] = 32'b11110101100001010000010100010011;
+    n2173[610] = 32'b11011010000111111111000001101111;
+    n2173[609] = 32'b11111111111111100000011110110111;
+    n2173[608] = 32'b00000000100001111010011110000011;
+    n2173[607] = 32'b00100000000001111111011110010011;
+    n2173[606] = 32'b00000000000001111001100001100011;
+    n2173[605] = 32'b11111111111000000001010100110111;
+    n2173[604] = 32'b11110110100001010000010100010011;
+    n2173[603] = 32'b11011000010111111111000001101111;
+    n2173[602] = 32'b00000000000100000000010100010011;
+    n2173[601] = 32'b11100011010111111111000001101111;
+    n2173[600] = 32'b11111111111101001100011110110111;
+    n2173[599] = 32'b11111111110001111010010110000011;
+    n2173[598] = 32'b11111111100001111010010100000011;
+    n2173[597] = 32'b11111111110001111010011100000011;
+    n2173[596] = 32'b11111110111001011001101011100011;
+    n2173[595] = 32'b00000000000000001000000001100111;
+    n2173[594] = 32'b11111111111111100000011110110111;
+    n2173[593] = 32'b00000000100001111010010100000011;
+    n2173[592] = 32'b00000000111101010101010100010011;
+    n2173[591] = 32'b00000000000101010111010100010011;
+    n2173[590] = 32'b00000000000000001000000001100111;
+    n2173[589] = 32'b11111111111110000000011110110111;
+    n2173[588] = 32'b00000000000001111010011100000011;
+    n2173[587] = 32'b00000000110001110001011010010011;
+    n2173[586] = 32'b11111110000001101100110011100011;
+    n2173[585] = 32'b10000000000000000000011100110111;
+    n2173[584] = 32'b00000000111001111010001000100011;
+    n2173[583] = 32'b00000000000000001000000001100111;
+    n2173[582] = 32'b11111111111110000000011110110111;
+    n2173[581] = 32'b00000000101001111010001000100011;
+    n2173[580] = 32'b00000000000001111010011100000011;
+    n2173[579] = 32'b11111110000001110100111011100011;
+    n2173[578] = 32'b00000000010001111010010100000011;
+    n2173[577] = 32'b00001111111101010111010100010011;
+    n2173[576] = 32'b00000000000000001000000001100111;
+    n2173[575] = 32'b11111111100000010000000100010011;
+    n2173[574] = 32'b00000000100000010010000000100011;
+    n2173[573] = 32'b00000000000001010000010000010011;
+    n2173[572] = 32'b00000001000001010101010100010011;
+    n2173[571] = 32'b00001111111101010111010100010011;
+    n2173[570] = 32'b00000000000100010010001000100011;
+    n2173[569] = 32'b11111100110111111111000011101111;
+    n2173[568] = 32'b00000000100001000101010100010011;
+    n2173[567] = 32'b00001111111101010111010100010011;
+    n2173[566] = 32'b11111100000111111111000011101111;
+    n2173[565] = 32'b00001111111101000111010100010011;
+    n2173[564] = 32'b00000000000000010010010000000011;
+    n2173[563] = 32'b00000000010000010010000010000011;
+    n2173[562] = 32'b00000000100000010000000100010011;
+    n2173[561] = 32'b11111010110111111111000001101111;
+    n2173[560] = 32'b11111111111110000000011100110111;
+    n2173[559] = 32'b00000000000001110010011110000011;
+    n2173[558] = 32'b00000000110001111001011010010011;
+    n2173[557] = 32'b11111110000001101100110011100011;
+    n2173[556] = 32'b10000000000000000000011110110111;
+    n2173[555] = 32'b00000000100001111000011110010011;
+    n2173[554] = 32'b00000000111101110010001000100011;
+    n2173[553] = 32'b00000000000000001000000001100111;
+    n2173[552] = 32'b11111110100000010000000100010011;
+    n2173[551] = 32'b00000000100100010010011000100011;
+    n2173[550] = 32'b00000000000100010010101000100011;
+    n2173[549] = 32'b00000000100000010010100000100011;
+    n2173[548] = 32'b00000000000001010000011110010011;
+    n2173[547] = 32'b00000000000000000000010010010011;
+    n2173[546] = 32'b00000100000001111001100001100011;
+    n2173[545] = 32'b11111111111101010000011100110111;
+    n2173[544] = 32'b00000000000001110010011010000011;
+    n2173[543] = 32'b00000000111101101001011000010011;
+    n2173[542] = 32'b11111110000001100101110011100011;
+    n2173[541] = 32'b00000000010001110010010000000011;
+    n2173[540] = 32'b00001111111101000111010000010011;
+    n2173[539] = 32'b00000000010001001000011100010011;
+    n2173[538] = 32'b00000000100000010000011010010011;
+    n2173[537] = 32'b00000000110101110000011100110011;
+    n2173[536] = 32'b11111110100001110000111000100011;
+    n2173[535] = 32'b00000000000101001000010010010011;
+    n2173[534] = 32'b00000000010000000000011100010011;
+    n2173[533] = 32'b11111100111001001001011011100011;
+    n2173[532] = 32'b00000001010000010010000010000011;
+    n2173[531] = 32'b00000001000000010010010000000011;
+    n2173[530] = 32'b00000000100000010010010100000011;
+    n2173[529] = 32'b00000000110000010010010010000011;
+    n2173[528] = 32'b00000001100000010000000100010011;
+    n2173[527] = 32'b00000000000000001000000001100111;
+    n2173[526] = 32'b00000000101101001000010000110011;
+    n2173[525] = 32'b00000000111100010010001000100011;
+    n2173[524] = 32'b00000000101100010010000000100011;
+    n2173[523] = 32'b11110110110111111111000011101111;
+    n2173[522] = 32'b00000000001100000000010100010011;
+    n2173[521] = 32'b11110000110111111111000011101111;
+    n2173[520] = 32'b00000000000001000000010100010011;
+    n2173[519] = 32'b11110010000111111111000011101111;
+    n2173[518] = 32'b00000000000000000000010100010011;
+    n2173[517] = 32'b11101111110111111111000011101111;
+    n2173[516] = 32'b00000000000001010000010000010011;
+    n2173[515] = 32'b11101101100111111111000011101111;
+    n2173[514] = 32'b00000000010000010010011110000011;
+    n2173[513] = 32'b00000000000000010010010110000011;
+    n2173[512] = 32'b11111001010111111111000001101111;
+    n2173[511] = 32'b11111111110000010000000100010011;
+    n2173[510] = 32'b00000000000100010010000000100011;
+    n2173[509] = 32'b11110011010111111111000011101111;
+    n2173[508] = 32'b00000000011000000000010100010011;
+    n2173[507] = 32'b11101101010111111111000011101111;
+    n2173[506] = 32'b00000000000000010010000010000011;
+    n2173[505] = 32'b00000000010000010000000100010011;
+    n2173[504] = 32'b11101010110111111111000001101111;
+    n2173[503] = 32'b11111111100000010000000100010011;
+    n2173[502] = 32'b00000000000100010010001000100011;
+    n2173[501] = 32'b11110001010111111111000011101111;
+    n2173[500] = 32'b00000000010100000000010100010011;
+    n2173[499] = 32'b11101011010111111111000011101111;
+    n2173[498] = 32'b00000000000000000000010100010011;
+    n2173[497] = 32'b11101010110111111111000011101111;
+    n2173[496] = 32'b00000000101000010010000000100011;
+    n2173[495] = 32'b11101000100111111111000011101111;
+    n2173[494] = 32'b00000000010000010010000010000011;
+    n2173[493] = 32'b00000000000000010010010100000011;
+    n2173[492] = 32'b00000000100000010000000100010011;
+    n2173[491] = 32'b00000000000000001000000001100111;
+    n2173[490] = 32'b11111111110000010000000100010011;
+    n2173[489] = 32'b00000000000100010010000000100011;
+    n2173[488] = 32'b11101110000111111111000011101111;
+    n2173[487] = 32'b00001010101100000000010100010011;
+    n2173[486] = 32'b11101000000111111111000011101111;
+    n2173[485] = 32'b11100110000111111111000011101111;
+    n2173[484] = 32'b11111001010111111111000011101111;
+    n2173[483] = 32'b11111011000111111111000011101111;
+    n2173[482] = 32'b00000000001001010111011110010011;
+    n2173[481] = 32'b11111111111100000000010100010011;
+    n2173[480] = 32'b00000010000001111000000001100011;
+    n2173[479] = 32'b11101011110111111111000011101111;
+    n2173[478] = 32'b00000000010000000000010100010011;
+    n2173[477] = 32'b11100101110111111111000011101111;
+    n2173[476] = 32'b11100011110111111111000011101111;
+    n2173[475] = 32'b11111001000111111111000011101111;
+    n2173[474] = 32'b00000001111001010001010100010011;
+    n2173[473] = 32'b01000001111101010101010100010011;
+    n2173[472] = 32'b00000000000000010010000010000011;
+    n2173[471] = 32'b00000000010000010000000100010011;
+    n2173[470] = 32'b00000000000000001000000001100111;
+    n2173[469] = 32'b11111110100000010000000100010011;
+    n2173[468] = 32'b00000000100000010010100000100011;
+    n2173[467] = 32'b00000000100100010010011000100011;
+    n2173[466] = 32'b00000000000100010010101000100011;
+    n2173[465] = 32'b00000000000001010000010000010011;
+    n2173[464] = 32'b00000000101100010010010000100011;
+    n2173[463] = 32'b00000000000000000000010010010011;
+    n2173[462] = 32'b00000000100101000000011100110011;
+    n2173[461] = 32'b00000000111000010010001000100011;
+    n2173[460] = 32'b00000000010001001000011110010011;
+    n2173[459] = 32'b00000000100000010000011100010011;
+    n2173[458] = 32'b00000000111001111000011010110011;
+    n2173[457] = 32'b11111111110001101100011110000011;
+    n2173[456] = 32'b00000000111100010010000000100011;
+    n2173[455] = 32'b11110010000111111111000011101111;
+    n2173[454] = 32'b11100101100111111111000011101111;
+    n2173[453] = 32'b00000000001000000000010100010011;
+    n2173[452] = 32'b11011111100111111111000011101111;
+    n2173[451] = 32'b00000000010000010010011100000011;
+    n2173[450] = 32'b00000000000001110000010100010011;
+    n2173[449] = 32'b11100000100111111111000011101111;
+    n2173[448] = 32'b00000000000000010010010100000011;
+    n2173[447] = 32'b11011110010111111111000011101111;
+    n2173[446] = 32'b11011100010111111111000011101111;
+    n2173[445] = 32'b11110001100111111111000011101111;
+    n2173[444] = 32'b00000000000101010111010100010011;
+    n2173[443] = 32'b11111110000001010001110011100011;
+    n2173[442] = 32'b00000000000101001000010010010011;
+    n2173[441] = 32'b00000000010000000000011100010011;
+    n2173[440] = 32'b11111010111001001001010011100011;
+    n2173[439] = 32'b00000001010000010010000010000011;
+    n2173[438] = 32'b00000001000000010010010000000011;
+    n2173[437] = 32'b00000000110000010010010010000011;
+    n2173[436] = 32'b00000001100000010000000100010011;
+    n2173[435] = 32'b00000000000000001000000001100111;
+    n2173[434] = 32'b11111111111101010000011110110111;
+    n2173[433] = 32'b00000000000001111010011100000011;
+    n2173[432] = 32'b00000000101001110001011010010011;
+    n2173[431] = 32'b11111110000001101100110011100011;
+    n2173[430] = 32'b00000000101001111010001000100011;
+    n2173[429] = 32'b00000000000000001000000001100111;
+    n2173[428] = 32'b11111111010000010000000100010011;
+    n2173[427] = 32'b00000000100000010010001000100011;
+    n2173[426] = 32'b00000000000001010000010000010011;
+    n2173[425] = 32'b00000011000000000000010100010011;
+    n2173[424] = 32'b00000000000100010010010000100011;
+    n2173[423] = 32'b00000000100100010010000000100011;
+    n2173[422] = 32'b11111101000111111111000011101111;
+    n2173[421] = 32'b00000111100000000000010100010011;
+    n2173[420] = 32'b11111100100111111111000011101111;
+    n2173[419] = 32'b00000001110000000000010010010011;
+    n2173[418] = 32'b00000000100101000101011100110011;
+    n2173[417] = 32'b11111111111000000001011110110111;
+    n2173[416] = 32'b00000000111101110111011100010011;
+    n2173[415] = 32'b11111100010001111000011110010011;
+    n2173[414] = 32'b00000000111001111000011110110011;
+    n2173[413] = 32'b00000000000001111100010100000011;
+    n2173[412] = 32'b11111111110001001000010010010011;
+    n2173[411] = 32'b11111010010111111111000011101111;
+    n2173[410] = 32'b11111111110000000000011110010011;
+    n2173[409] = 32'b11111100111101001001111011100011;
+    n2173[408] = 32'b00000000100000010010000010000011;
+    n2173[407] = 32'b00000000010000010010010000000011;
+    n2173[406] = 32'b00000000000000010010010010000011;
+    n2173[405] = 32'b00000000110000010000000100010011;
+    n2173[404] = 32'b00000000000000001000000001100111;
+    n2173[403] = 32'b11111111010000010000000100010011;
+    n2173[402] = 32'b00000000100000010010001000100011;
+    n2173[401] = 32'b00000000000100010010010000100011;
+    n2173[400] = 32'b00000000100100010010000000100011;
+    n2173[399] = 32'b00000000000001010000010000010011;
+    n2173[398] = 32'b00000000000001000100010010000011;
+    n2173[397] = 32'b00000000000101000000010000010011;
+    n2173[396] = 32'b00000000000001001001110001100011;
+    n2173[395] = 32'b00000000100000010010000010000011;
+    n2173[394] = 32'b00000000010000010010010000000011;
+    n2173[393] = 32'b00000000000000010010010010000011;
+    n2173[392] = 32'b00000000110000010000000100010011;
+    n2173[391] = 32'b00000000000000001000000001100111;
+    n2173[390] = 32'b00000000101000000000011110010011;
+    n2173[389] = 32'b00000000111101001001011001100011;
+    n2173[388] = 32'b00000000110100000000010100010011;
+    n2173[387] = 32'b11110100010111111111000011101111;
+    n2173[386] = 32'b00000000000001001000010100010011;
+    n2173[385] = 32'b11110011110111111111000011101111;
+    n2173[384] = 32'b11111100100111111111000001101111;
+    n2173[383] = 32'b11111111100000010000000100010011;
+    n2173[382] = 32'b00000000100000010010000000100011;
+    n2173[381] = 32'b00000000000001010000010000010011;
+    n2173[380] = 32'b11111111111000000001010100110111;
+    n2173[379] = 32'b11010110010001010000010100010011;
+    n2173[378] = 32'b00000000000100010010001000100011;
+    n2173[377] = 32'b11111001100111111111000011101111;
+    n2173[376] = 32'b00000000001001000001011110010011;
+    n2173[375] = 32'b11111111111000000001010100110111;
+    n2173[374] = 32'b00000000100001111000011110110011;
+    n2173[373] = 32'b11111101010001010000010100010011;
+    n2173[372] = 32'b00000000111101010000010100110011;
+    n2173[371] = 32'b11111000000111111111000011101111;
+    n2173[370] = 32'b00000000100000000000011110010011;
+    n2173[369] = 32'b00110000000001111011000001110011;
+    n2173[368] = 32'b11000111100111111111000011101111;
+    n2173[367] = 32'b00000000000001010000101001100011;
+    n2173[366] = 32'b11111111111111000000011110110111;
+    n2173[365] = 32'b00000000000100000000011100010011;
+    n2173[364] = 32'b00000000111001111010010000100011;
+    n2173[363] = 32'b00000000000001111010011000100011;
+    n2173[362] = 32'b00010000010100000000000001110011;
+    n2173[361] = 32'b11111111110111111111000001101111;
+    n2173[360] = 32'b11111101000000010000000100010011;
+    n2173[359] = 32'b00000010000100010010011000100011;
+    n2173[358] = 32'b00000010010100010010010000100011;
+    n2173[357] = 32'b00000010011000010010001000100011;
+    n2173[356] = 32'b00000010011100010010000000100011;
+    n2173[355] = 32'b00000000100000010010111000100011;
+    n2173[354] = 32'b00000000100100010010110000100011;
+    n2173[353] = 32'b00000000101000010010101000100011;
+    n2173[352] = 32'b00000000101100010010100000100011;
+    n2173[351] = 32'b00000000110000010010011000100011;
+    n2173[350] = 32'b00000000110100010010010000100011;
+    n2173[349] = 32'b00000000111000010010001000100011;
+    n2173[348] = 32'b00000000111100010010000000100011;
+    n2173[347] = 32'b00110100001000000010010011110011;
+    n2173[346] = 32'b10000000000000000000011110110111;
+    n2173[345] = 32'b00000000011101111000011110010011;
+    n2173[344] = 32'b00001000111101001001111001100011;
+    n2173[343] = 32'b11000001010111111111000011101111;
+    n2173[342] = 32'b00000000000001010000101001100011;
+    n2173[341] = 32'b11111111111111000000011100110111;
+    n2173[340] = 32'b00000000100001110010011110000011;
+    n2173[339] = 32'b00000000000101111100011110010011;
+    n2173[338] = 32'b00000000111101110010010000100011;
+    n2173[337] = 32'b11111111111111100000010000110111;
+    n2173[336] = 32'b00000000100001000010011110000011;
+    n2173[335] = 32'b00000000111101111001011100010011;
+    n2173[334] = 32'b00000010000001110101111001100011;
+    n2173[333] = 32'b10111101010111111111000011101111;
+    n2173[332] = 32'b00000000000001000010011110000011;
+    n2173[331] = 32'b00000000001001111101011110010011;
+    n2173[330] = 32'b00000000101001111000010100110011;
+    n2173[329] = 32'b00000000111101010011011110110011;
+    n2173[328] = 32'b00000000101101111000011110110011;
+    n2173[327] = 32'b11110001010000000010011101110011;
+    n2173[326] = 32'b11111111111101000100011010110111;
+    n2173[325] = 32'b00000000001101110001011100010011;
+    n2173[324] = 32'b00000000110101110000011100110011;
+    n2173[323] = 32'b11111111111100000000011010010011;
+    n2173[322] = 32'b00000000110101110010000000100011;
+    n2173[321] = 32'b00000000111101110010001000100011;
+    n2173[320] = 32'b00000000101001110010000000100011;
+    n2173[319] = 32'b00000001110000010010010000000011;
+    n2173[318] = 32'b00000010110000010010000010000011;
+    n2173[317] = 32'b00000010100000010010001010000011;
+    n2173[316] = 32'b00000010010000010010001100000011;
+    n2173[315] = 32'b00000010000000010010001110000011;
+    n2173[314] = 32'b00000001100000010010010010000011;
+    n2173[313] = 32'b00000001010000010010010100000011;
+    n2173[312] = 32'b00000001000000010010010110000011;
+    n2173[311] = 32'b00000000110000010010011000000011;
+    n2173[310] = 32'b00000000100000010010011010000011;
+    n2173[309] = 32'b00000000010000010010011100000011;
+    n2173[308] = 32'b00000000000000010010011110000011;
+    n2173[307] = 32'b00000011000000010000000100010011;
+    n2173[306] = 32'b00110000001000000000000001110011;
+    n2173[305] = 32'b00000000011100000000011110010011;
+    n2173[304] = 32'b00000000111101001001110001100011;
+    n2173[303] = 32'b10000000000000000000011110110111;
+    n2173[302] = 32'b00000000000001111010011110000011;
+    n2173[301] = 32'b00000000000001111000011001100011;
+    n2173[300] = 32'b00000000000100000000010100010011;
+    n2173[299] = 32'b11101011000111111111000011101111;
+    n2173[298] = 32'b00110100000100000010010001110011;
+    n2173[297] = 32'b11111111111111100000011110110111;
+    n2173[296] = 32'b00000000100001111010011110000011;
+    n2173[295] = 32'b00000000111001111001011100010011;
+    n2173[294] = 32'b00000100000001110101001001100011;
+    n2173[293] = 32'b11111111111000000001010100110111;
+    n2173[292] = 32'b11010110110001010000010100010011;
+    n2173[291] = 32'b11100100000111111111000011101111;
+    n2173[290] = 32'b00000000000001001000010100010011;
+    n2173[289] = 32'b11011101010111111111000011101111;
+    n2173[288] = 32'b00000010000000000000010100010011;
+    n2173[287] = 32'b11011011010111111111000011101111;
+    n2173[286] = 32'b00000000000001000000010100010011;
+    n2173[285] = 32'b11011100010111111111000011101111;
+    n2173[284] = 32'b00000010000000000000010100010011;
+    n2173[283] = 32'b11011010010111111111000011101111;
+    n2173[282] = 32'b00110100001100000010010101110011;
+    n2173[281] = 32'b11011011010111111111000011101111;
+    n2173[280] = 32'b11111111111000000001010100110111;
+    n2173[279] = 32'b11011101010001010000010100010011;
+    n2173[278] = 32'b11100000110111111111000011101111;
+    n2173[277] = 32'b00000000010001000000010000010011;
+    n2173[276] = 32'b00110100000101000001000001110011;
+    n2173[275] = 32'b11110101000111111111000001101111;
+    n2173[274] = 32'b11111110000000010000000100010011;
+    n2173[273] = 32'b00000000100100010010101000100011;
+    n2173[272] = 32'b00000000000100000000011110010011;
+    n2173[271] = 32'b10000000000000000000010010110111;
+    n2173[270] = 32'b00000000000100010010111000100011;
+    n2173[269] = 32'b00000000100000010010110000100011;
+    n2173[268] = 32'b00000000101000010010000000100011;
+    n2173[267] = 32'b00000000111101001010000000100011;
+    n2173[266] = 32'b00000010000001010001100001100011;
+    n2173[265] = 32'b11111111111000000001010100110111;
+    n2173[264] = 32'b11010111100001010000010100010011;
+    n2173[263] = 32'b11011101000111111111000011101111;
+    n2173[262] = 32'b00000000000000010010010100000011;
+    n2173[261] = 32'b00000000010000000000010110110111;
+    n2173[260] = 32'b10110111000111111111000011101111;
+    n2173[259] = 32'b01000111100010001101011110110111;
+    n2173[258] = 32'b10101111111001111000011110010011;
+    n2173[257] = 32'b00000100111101010000100001100011;
+    n2173[256] = 32'b00000000000000000000010100010011;
+    n2173[255] = 32'b00000011100000000000000001101111;
+    n2173[254] = 32'b11111111111000000001010100110111;
+    n2173[253] = 32'b11011001100001010000010100010011;
+    n2173[252] = 32'b11011010010111111111000011101111;
+    n2173[251] = 32'b00000000010000000000010100110111;
+    n2173[250] = 32'b11010011100111111111000011101111;
+    n2173[249] = 32'b11111111111000000001010100110111;
+    n2173[248] = 32'b11011011010001010000010100010011;
+    n2173[247] = 32'b11011001000111111111000011101111;
+    n2173[246] = 32'b11111111111111100000011110110111;
+    n2173[245] = 32'b00000000100001111010011110000011;
+    n2173[244] = 32'b00000000110101111001011100010011;
+    n2173[243] = 32'b00000000000001110100011001100011;
+    n2173[242] = 32'b00000000001100000000010100010011;
+    n2173[241] = 32'b11011100100111111111000011101111;
+    n2173[240] = 32'b11000001100111111111000011101111;
+    n2173[239] = 32'b11111010000001010000001011100011;
+    n2173[238] = 32'b11111111000111111111000001101111;
+    n2173[237] = 32'b00000000000000010010010100000011;
+    n2173[236] = 32'b00000000010000000000010110110111;
+    n2173[235] = 32'b00000000010001011000010110010011;
+    n2173[234] = 32'b10110000100111111111000011101111;
+    n2173[233] = 32'b00000000000001010000010000010011;
+    n2173[232] = 32'b00000000000000010010010100000011;
+    n2173[231] = 32'b00000000010000000000010110110111;
+    n2173[230] = 32'b00000000100001011000010110010011;
+    n2173[229] = 32'b10101111010111111111000011101111;
+    n2173[228] = 32'b00000000000001010000011010010011;
+    n2173[227] = 32'b11111111110001000111011000010011;
+    n2173[226] = 32'b00000000000000000000011100010011;
+    n2173[225] = 32'b00000000000000000000011110010011;
+    n2173[224] = 32'b00000000010000000000010110110111;
+    n2173[223] = 32'b00000000110001011000010110010011;
+    n2173[222] = 32'b00000000101101110000010110110011;
+    n2173[221] = 32'b00000010110001110001111001100011;
+    n2173[220] = 32'b00000000110101111000011110110011;
+    n2173[219] = 32'b00000000001000000000010100010011;
+    n2173[218] = 32'b11111010000001111001001011100011;
+    n2173[217] = 32'b11111111111000000001010100110111;
+    n2173[216] = 32'b11011011110001010000010100010011;
+    n2173[215] = 32'b11010001000111111111000011101111;
+    n2173[214] = 32'b10000000000000000000011110110111;
+    n2173[213] = 32'b00000000100001111010001000100011;
+    n2173[212] = 32'b00000001110000010010000010000011;
+    n2173[211] = 32'b00000001100000010010010000000011;
+    n2173[210] = 32'b00000000000001001010000000100011;
+    n2173[209] = 32'b00000001010000010010010010000011;
+    n2173[208] = 32'b00000010000000010000000100010011;
+    n2173[207] = 32'b00000000000000001000000001100111;
+    n2173[206] = 32'b00000000000000010010010100000011;
+    n2173[205] = 32'b00000000110000010010100000100011;
+    n2173[204] = 32'b00000000111000010010011000100011;
+    n2173[203] = 32'b00000000110100010010010000100011;
+    n2173[202] = 32'b00000000111100010010001000100011;
+    n2173[201] = 32'b10101000010111111111000011101111;
+    n2173[200] = 32'b00000000110000010010011100000011;
+    n2173[199] = 32'b00000000010000010010011110000011;
+    n2173[198] = 32'b00000001000000010010011000000011;
+    n2173[197] = 32'b00000000101001110010000000100011;
+    n2173[196] = 32'b00000000100000010010011010000011;
+    n2173[195] = 32'b00000000101001111000011110110011;
+    n2173[194] = 32'b00000000010001110000011100010011;
+    n2173[193] = 32'b11111000010111111111000001101111;
+    n2173[192] = 32'b11111111100000010000000100010011;
+    n2173[191] = 32'b00000000000100010010001000100011;
+    n2173[190] = 32'b00000000100000010010000000100011;
+    n2173[189] = 32'b00000000100000000000011110010011;
+    n2173[188] = 32'b00110000000001111011000001110011;
+    n2173[187] = 32'b00000000101000000011010100110011;
+    n2173[186] = 32'b01000000101000000000010100110011;
+    n2173[185] = 32'b11100000010000000000010000110111;
+    n2173[184] = 32'b00000000101001000111010000110011;
+    n2173[183] = 32'b11111111111000000001010100110111;
+    n2173[182] = 32'b11011100000001010000010100010011;
+    n2173[181] = 32'b11001000100111111111000011101111;
+    n2173[180] = 32'b00000000000001000000010100010011;
+    n2173[179] = 32'b11000001110111111111000011101111;
+    n2173[178] = 32'b11111111111000000001010100110111;
+    n2173[177] = 32'b11011101000001010000010100010011;
+    n2173[176] = 32'b11000111010111111111000011101111;
+    n2173[175] = 32'b10010111010111111111000011101111;
+    n2173[174] = 32'b00000000000001010000100001100011;
+    n2173[173] = 32'b11111111111111000000011110110111;
+    n2173[172] = 32'b00000000000001111010010000100011;
+    n2173[171] = 32'b00000000000001111010011000100011;
+    n2173[170] = 32'b11111111111101010000011100110111;
+    n2173[169] = 32'b00000000000001110010011110000011;
+    n2173[168] = 32'b11111110000001111100111011100011;
+    n2173[167] = 32'b00000000000001000000000011100111;
+    n2173[166] = 32'b01010010010001010000101000000111;
+    n2173[165] = 32'b00000000000000000101111101010010;
+    n2173[164] = 32'b01010010010100100100010100001010;
+    n2173[163] = 32'b01000011010110000100010101011111;
+    n2173[162] = 32'b00000000000000000000000000100000;
+    n2173[161] = 32'b01101001011000010111011101000001;
+    n2173[160] = 32'b01100111011011100110100101110100;
+    n2173[159] = 32'b01101111011001010110111000100000;
+    n2173[158] = 32'b00110010001100110111011001110010;
+    n2173[157] = 32'b01100101011110000110010101011111;
+    n2173[156] = 32'b01101110011010010110001000101110;
+    n2173[155] = 32'b00100000001011100010111000101110;
+    n2173[154] = 32'b00000000000000000000000000000000;
+    n2173[153] = 32'b01100100011000010110111101001100;
+    n2173[152] = 32'b00100000011001110110111001101001;
+    n2173[151] = 32'b01101101011011110111001001100110;
+    n2173[150] = 32'b01001001010100000101001100100000;
+    n2173[149] = 32'b01100001011011000110011000100000;
+    n2173[148] = 32'b01000000001000000110100001110011;
+    n2173[147] = 32'b00000000000000000000000000000000;
+    n2173[146] = 32'b00001010001011100010111000101110;
+    n2173[145] = 32'b00000000000000000000000000000000;
+    n2173[144] = 32'b00000000000000000100101101001111;
+    n2173[143] = 32'b01110100011011110110111101000010;
+    n2173[142] = 32'b00100000011001110110111001101001;
+    n2173[141] = 32'b01101101011011110111001001100110;
+    n2173[140] = 32'b00000000000000000000000000100000;
+    n2173[139] = 32'b00001010001011100010111000101110;
+    n2173[138] = 32'b00000000000000000000000000001010;
+    n2173[137] = 32'b00111100000010100000101000001010;
+    n2173[136] = 32'b01000101010011100010000000111100;
+    n2173[135] = 32'b00110011010101100101001001001111;
+    n2173[134] = 32'b01101111010000100010000000110010;
+    n2173[133] = 32'b01101111011011000111010001101111;
+    n2173[132] = 32'b01110010011001010110010001100001;
+    n2173[131] = 32'b00001010001111100011111000100000;
+    n2173[130] = 32'b01000100010011000100001000001010;
+    n2173[129] = 32'b01001010001000000011101001010110;
+    n2173[128] = 32'b00100000001000000110111001100001;
+    n2173[127] = 32'b00110000001100100010000000110010;
+    n2173[126] = 32'b01001000000010100011010100110010;
+    n2173[125] = 32'b00100000001110100101011001010111;
+    n2173[124] = 32'b00000000000000000000000000100000;
+    n2173[123] = 32'b01001011010011000100001100001010;
+    n2173[122] = 32'b00000000001000000010000000111010;
+    n2173[121] = 32'b01010011010010010100110100001010;
+    n2173[120] = 32'b00000000001000000011101001000001;
+    n2173[119] = 32'b01010011010010010101100000001010;
+    n2173[118] = 32'b00000000001000000011101001000001;
+    n2173[117] = 32'b01000011010011110101001100001010;
+    n2173[116] = 32'b00000000001000000010000000111010;
+    n2173[115] = 32'b01000101010011010100100100001010;
+    n2173[114] = 32'b00000000001000000011101001001101;
+    n2173[113] = 32'b01000101010011010100010000001010;
+    n2173[112] = 32'b00000000001000000011101001001101;
+    n2173[111] = 32'b01110100011101010100000100001010;
+    n2173[110] = 32'b01101111011011110110001001101111;
+    n2173[109] = 32'b01101110011010010010000001110100;
+    n2173[108] = 32'b01110011001100000011000100100000;
+    n2173[107] = 32'b01110010010100000010000000101110;
+    n2173[106] = 32'b00100000011100110111001101100101;
+    n2173[105] = 32'b00100000011110010110111001100001;
+    n2173[104] = 32'b00100000011110010110010101101011;
+    n2173[103] = 32'b01100001001000000110111101110100;
+    n2173[102] = 32'b01110100011100100110111101100010;
+    n2173[101] = 32'b00000000000000000000101000101110;
+    n2173[100] = 32'b01110010011011110110001001000001;
+    n2173[99] = 32'b00101110011001000110010101110100;
+    n2173[98] = 32'b00000000000000000000101000001010;
+    n2173[97] = 32'b01101001011000010111011001000001;
+    n2173[96] = 32'b01101100011000100110000101101100;
+    n2173[95] = 32'b01001101010000110010000001100101;
+    n2173[94] = 32'b00001010001110100111001101000100;
+    n2173[93] = 32'b00100000001110100110100000100000;
+    n2173[92] = 32'b01110000011011000110010101001000;
+    n2173[91] = 32'b00111010011100100010000000001010;
+    n2173[90] = 32'b01110011011001010101001000100000;
+    n2173[89] = 32'b01110100011100100110000101110100;
+    n2173[88] = 32'b00111010011101010010000000001010;
+    n2173[87] = 32'b01101100011100000101010100100000;
+    n2173[86] = 32'b00001010011001000110000101101111;
+    n2173[85] = 32'b00100000001110100111001100100000;
+    n2173[84] = 32'b01110010011011110111010001010011;
+    n2173[83] = 32'b01101111011101000010000001100101;
+    n2173[82] = 32'b01100001011011000110011000100000;
+    n2173[81] = 32'b00100000000010100110100001110011;
+    n2173[80] = 32'b01001100001000000011101001101100;
+    n2173[79] = 32'b00100000011001000110000101101111;
+    n2173[78] = 32'b01101101011011110111001001100110;
+    n2173[77] = 32'b01100001011011000110011000100000;
+    n2173[76] = 32'b00100000000010100110100001110011;
+    n2173[75] = 32'b01000010001000000011101001111000;
+    n2173[74] = 32'b00100000011101000110111101101111;
+    n2173[73] = 32'b01101101011011110111001001100110;
+    n2173[72] = 32'b01100001011011000110011000100000;
+    n2173[71] = 32'b00101000001000000110100001110011;
+    n2173[70] = 32'b00101001010100000100100101011000;
+    n2173[69] = 32'b00111010011001010010000000001010;
+    n2173[68] = 32'b01100101011110000100010100100000;
+    n2173[67] = 32'b01100101011101000111010101100011;
+    n2173[66] = 32'b00000000000000000000000000000000;
+    n2173[65] = 32'b01000100010011010100001100001010;
+    n2173[64] = 32'b00000000001000000011111000111010;
+    n2173[63] = 32'b01100101001000000110111101001110;
+    n2173[62] = 32'b01110101011000110110010101111000;
+    n2173[61] = 32'b01101100011000100110000101110100;
+    n2173[60] = 32'b01110110011000010010000001100101;
+    n2173[59] = 32'b01100001011011000110100101100001;
+    n2173[58] = 32'b00101110011001010110110001100010;
+    n2173[57] = 32'b00000000000000000000000000000000;
+    n2173[56] = 32'b01110100011010010111001001010111;
+    n2173[55] = 32'b00000000000000000010000001100101;
+    n2173[54] = 32'b01110100011110010110001000100000;
+    n2173[53] = 32'b01110100001000000111001101100101;
+    n2173[52] = 32'b01010000010100110010000001101111;
+    n2173[51] = 32'b01101100011001100010000001001001;
+    n2173[50] = 32'b00100000011010000111001101100001;
+    n2173[49] = 32'b00000000000000000010000001000000;
+    n2173[48] = 32'b01111001001010000010000000111111;
+    n2173[47] = 32'b00100000001010010110111000101111;
+    n2173[46] = 32'b00000000000000000000000000000000;
+    n2173[45] = 32'b01100001011011000100011000001010;
+    n2173[44] = 32'b01101110011010010110100001110011;
+    n2173[43] = 32'b00101110001011100010111001100111;
+    n2173[42] = 32'b00000000000000000000000000100000;
+    n2173[41] = 32'b01100101001000000110111101001110;
+    n2173[40] = 32'b01110101011000110110010101111000;
+    n2173[39] = 32'b01101100011000100110000101110100;
+    n2173[38] = 32'b00000000000000000010111001100101;
+    n2173[37] = 32'b01100001011101100110111001001001;
+    n2173[36] = 32'b00100000011001000110100101101100;
+    n2173[35] = 32'b00000000010001000100110101000011;
+    n2173[34] = 32'b11111111111000000000011001100000;
+    n2173[33] = 32'b11111111111000000000011010001000;
+    n2173[32] = 32'b11111111111000000000011010001000;
+    n2173[31] = 32'b11111111111000000000010000001100;
+    n2173[30] = 32'b11111111111000000000011010001000;
+    n2173[29] = 32'b11111111111000000000011010001000;
+    n2173[28] = 32'b11111111111000000000011010001000;
+    n2173[27] = 32'b11111111111000000000011001011000;
+    n2173[26] = 32'b11111111111000000000011010001000;
+    n2173[25] = 32'b11111111111000000000011010001000;
+    n2173[24] = 32'b11111111111000000000011010001000;
+    n2173[23] = 32'b11111111111000000000011010001000;
+    n2173[22] = 32'b11111111111000000000011010001000;
+    n2173[21] = 32'b11111111111000000000010011010000;
+    n2173[20] = 32'b11111111111000000000010011100100;
+    n2173[19] = 32'b11111111111000000000011010001000;
+    n2173[18] = 32'b11111111111000000000010011011000;
+    n2173[17] = 32'b11111111111000000000011010001000;
+    n2173[16] = 32'b11111111111000000000011010001000;
+    n2173[15] = 32'b11111111111000000000011001111000;
+    n2173[14] = 32'b00110011001100100011000100110000;
+    n2173[13] = 32'b00110111001101100011010100110100;
+    n2173[12] = 32'b01100010011000010011100100111000;
+    n2173[11] = 32'b01100110011001010110010001100011;
+    n2173[10] = 32'b00000000010001010101100001000101;
+    n2173[9] = 32'b01011010010010010101001100000000;
+    n2173[8] = 32'b01001000010000110000000001000101;
+    n2173[7] = 32'b01000110000000000101001101001011;
+    n2173[6] = 32'b00000000010010000101001101001100;
+    n2173[5] = 32'b00000000000000000000000000000000;
+    n2173[4] = 32'b00000000000000000000000000000000;
+    n2173[3] = 32'b00000000000000000000000000000000;
+    n2173[2] = 32'b00000000000000000000000000000000;
+    n2173[1] = 32'b00000000000000000000000000000000;
+    n2173[0] = 32'b00000000000000000000000000000000;
+    end
+  always @(posedge clk_i)
+    if (1'b1)
+      n2175_data <= n2173[n2150_o];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:553:5  */
+endmodule
+
+module neorv32_bus_io_switch_65536_5ac180ff7f766b61e4f33c407b3bcda9bd021f06
+  (input  clk_i,
+   input  rstn_i,
+   input  [31:0] main_req_i_addr,
+   input  [31:0] main_req_i_data,
+   input  [3:0] main_req_i_ben,
+   input  main_req_i_stb,
+   input  main_req_i_rw,
+   input  main_req_i_src,
+   input  main_req_i_priv,
+   input  main_req_i_amo,
+   input  [3:0] main_req_i_amoop,
+   input  main_req_i_fence,
+   input  main_req_i_sleep,
+   input  main_req_i_debug,
+   input  [31:0] dev_00_rsp_i_data,
+   input  dev_00_rsp_i_ack,
+   input  dev_00_rsp_i_err,
+   input  [31:0] dev_01_rsp_i_data,
+   input  dev_01_rsp_i_ack,
+   input  dev_01_rsp_i_err,
+   input  [31:0] dev_02_rsp_i_data,
+   input  dev_02_rsp_i_ack,
+   input  dev_02_rsp_i_err,
+   input  [31:0] dev_03_rsp_i_data,
+   input  dev_03_rsp_i_ack,
+   input  dev_03_rsp_i_err,
+   input  [31:0] dev_04_rsp_i_data,
+   input  dev_04_rsp_i_ack,
+   input  dev_04_rsp_i_err,
+   input  [31:0] dev_05_rsp_i_data,
+   input  dev_05_rsp_i_ack,
+   input  dev_05_rsp_i_err,
+   input  [31:0] dev_06_rsp_i_data,
+   input  dev_06_rsp_i_ack,
+   input  dev_06_rsp_i_err,
+   input  [31:0] dev_07_rsp_i_data,
+   input  dev_07_rsp_i_ack,
+   input  dev_07_rsp_i_err,
+   input  [31:0] dev_08_rsp_i_data,
+   input  dev_08_rsp_i_ack,
+   input  dev_08_rsp_i_err,
+   input  [31:0] dev_09_rsp_i_data,
+   input  dev_09_rsp_i_ack,
+   input  dev_09_rsp_i_err,
+   input  [31:0] dev_10_rsp_i_data,
+   input  dev_10_rsp_i_ack,
+   input  dev_10_rsp_i_err,
+   input  [31:0] dev_11_rsp_i_data,
+   input  dev_11_rsp_i_ack,
+   input  dev_11_rsp_i_err,
+   input  [31:0] dev_12_rsp_i_data,
+   input  dev_12_rsp_i_ack,
+   input  dev_12_rsp_i_err,
+   input  [31:0] dev_13_rsp_i_data,
+   input  dev_13_rsp_i_ack,
+   input  dev_13_rsp_i_err,
+   input  [31:0] dev_14_rsp_i_data,
+   input  dev_14_rsp_i_ack,
+   input  dev_14_rsp_i_err,
+   input  [31:0] dev_15_rsp_i_data,
+   input  dev_15_rsp_i_ack,
+   input  dev_15_rsp_i_err,
+   input  [31:0] dev_16_rsp_i_data,
+   input  dev_16_rsp_i_ack,
+   input  dev_16_rsp_i_err,
+   input  [31:0] dev_17_rsp_i_data,
+   input  dev_17_rsp_i_ack,
+   input  dev_17_rsp_i_err,
+   input  [31:0] dev_18_rsp_i_data,
+   input  dev_18_rsp_i_ack,
+   input  dev_18_rsp_i_err,
+   input  [31:0] dev_19_rsp_i_data,
+   input  dev_19_rsp_i_ack,
+   input  dev_19_rsp_i_err,
+   input  [31:0] dev_20_rsp_i_data,
+   input  dev_20_rsp_i_ack,
+   input  dev_20_rsp_i_err,
+   input  [31:0] dev_21_rsp_i_data,
+   input  dev_21_rsp_i_ack,
+   input  dev_21_rsp_i_err,
+   input  [31:0] dev_22_rsp_i_data,
+   input  dev_22_rsp_i_ack,
+   input  dev_22_rsp_i_err,
+   input  [31:0] dev_23_rsp_i_data,
+   input  dev_23_rsp_i_ack,
+   input  dev_23_rsp_i_err,
+   input  [31:0] dev_24_rsp_i_data,
+   input  dev_24_rsp_i_ack,
+   input  dev_24_rsp_i_err,
+   input  [31:0] dev_25_rsp_i_data,
+   input  dev_25_rsp_i_ack,
+   input  dev_25_rsp_i_err,
+   input  [31:0] dev_26_rsp_i_data,
+   input  dev_26_rsp_i_ack,
+   input  dev_26_rsp_i_err,
+   input  [31:0] dev_27_rsp_i_data,
+   input  dev_27_rsp_i_ack,
+   input  dev_27_rsp_i_err,
+   input  [31:0] dev_28_rsp_i_data,
+   input  dev_28_rsp_i_ack,
+   input  dev_28_rsp_i_err,
+   input  [31:0] dev_29_rsp_i_data,
+   input  dev_29_rsp_i_ack,
+   input  dev_29_rsp_i_err,
+   input  [31:0] dev_30_rsp_i_data,
+   input  dev_30_rsp_i_ack,
+   input  dev_30_rsp_i_err,
+   input  [31:0] dev_31_rsp_i_data,
+   input  dev_31_rsp_i_ack,
+   input  dev_31_rsp_i_err,
+   output [31:0] main_rsp_o_data,
+   output main_rsp_o_ack,
+   output main_rsp_o_err,
+   output [31:0] dev_00_req_o_addr,
+   output [31:0] dev_00_req_o_data,
+   output [3:0] dev_00_req_o_ben,
+   output dev_00_req_o_stb,
+   output dev_00_req_o_rw,
+   output dev_00_req_o_src,
+   output dev_00_req_o_priv,
+   output dev_00_req_o_amo,
+   output [3:0] dev_00_req_o_amoop,
+   output dev_00_req_o_fence,
+   output dev_00_req_o_sleep,
+   output dev_00_req_o_debug,
+   output [31:0] dev_01_req_o_addr,
+   output [31:0] dev_01_req_o_data,
+   output [3:0] dev_01_req_o_ben,
+   output dev_01_req_o_stb,
+   output dev_01_req_o_rw,
+   output dev_01_req_o_src,
+   output dev_01_req_o_priv,
+   output dev_01_req_o_amo,
+   output [3:0] dev_01_req_o_amoop,
+   output dev_01_req_o_fence,
+   output dev_01_req_o_sleep,
+   output dev_01_req_o_debug,
+   output [31:0] dev_02_req_o_addr,
+   output [31:0] dev_02_req_o_data,
+   output [3:0] dev_02_req_o_ben,
+   output dev_02_req_o_stb,
+   output dev_02_req_o_rw,
+   output dev_02_req_o_src,
+   output dev_02_req_o_priv,
+   output dev_02_req_o_amo,
+   output [3:0] dev_02_req_o_amoop,
+   output dev_02_req_o_fence,
+   output dev_02_req_o_sleep,
+   output dev_02_req_o_debug,
+   output [31:0] dev_03_req_o_addr,
+   output [31:0] dev_03_req_o_data,
+   output [3:0] dev_03_req_o_ben,
+   output dev_03_req_o_stb,
+   output dev_03_req_o_rw,
+   output dev_03_req_o_src,
+   output dev_03_req_o_priv,
+   output dev_03_req_o_amo,
+   output [3:0] dev_03_req_o_amoop,
+   output dev_03_req_o_fence,
+   output dev_03_req_o_sleep,
+   output dev_03_req_o_debug,
+   output [31:0] dev_04_req_o_addr,
+   output [31:0] dev_04_req_o_data,
+   output [3:0] dev_04_req_o_ben,
+   output dev_04_req_o_stb,
+   output dev_04_req_o_rw,
+   output dev_04_req_o_src,
+   output dev_04_req_o_priv,
+   output dev_04_req_o_amo,
+   output [3:0] dev_04_req_o_amoop,
+   output dev_04_req_o_fence,
+   output dev_04_req_o_sleep,
+   output dev_04_req_o_debug,
+   output [31:0] dev_05_req_o_addr,
+   output [31:0] dev_05_req_o_data,
+   output [3:0] dev_05_req_o_ben,
+   output dev_05_req_o_stb,
+   output dev_05_req_o_rw,
+   output dev_05_req_o_src,
+   output dev_05_req_o_priv,
+   output dev_05_req_o_amo,
+   output [3:0] dev_05_req_o_amoop,
+   output dev_05_req_o_fence,
+   output dev_05_req_o_sleep,
+   output dev_05_req_o_debug,
+   output [31:0] dev_06_req_o_addr,
+   output [31:0] dev_06_req_o_data,
+   output [3:0] dev_06_req_o_ben,
+   output dev_06_req_o_stb,
+   output dev_06_req_o_rw,
+   output dev_06_req_o_src,
+   output dev_06_req_o_priv,
+   output dev_06_req_o_amo,
+   output [3:0] dev_06_req_o_amoop,
+   output dev_06_req_o_fence,
+   output dev_06_req_o_sleep,
+   output dev_06_req_o_debug,
+   output [31:0] dev_07_req_o_addr,
+   output [31:0] dev_07_req_o_data,
+   output [3:0] dev_07_req_o_ben,
+   output dev_07_req_o_stb,
+   output dev_07_req_o_rw,
+   output dev_07_req_o_src,
+   output dev_07_req_o_priv,
+   output dev_07_req_o_amo,
+   output [3:0] dev_07_req_o_amoop,
+   output dev_07_req_o_fence,
+   output dev_07_req_o_sleep,
+   output dev_07_req_o_debug,
+   output [31:0] dev_08_req_o_addr,
+   output [31:0] dev_08_req_o_data,
+   output [3:0] dev_08_req_o_ben,
+   output dev_08_req_o_stb,
+   output dev_08_req_o_rw,
+   output dev_08_req_o_src,
+   output dev_08_req_o_priv,
+   output dev_08_req_o_amo,
+   output [3:0] dev_08_req_o_amoop,
+   output dev_08_req_o_fence,
+   output dev_08_req_o_sleep,
+   output dev_08_req_o_debug,
+   output [31:0] dev_09_req_o_addr,
+   output [31:0] dev_09_req_o_data,
+   output [3:0] dev_09_req_o_ben,
+   output dev_09_req_o_stb,
+   output dev_09_req_o_rw,
+   output dev_09_req_o_src,
+   output dev_09_req_o_priv,
+   output dev_09_req_o_amo,
+   output [3:0] dev_09_req_o_amoop,
+   output dev_09_req_o_fence,
+   output dev_09_req_o_sleep,
+   output dev_09_req_o_debug,
+   output [31:0] dev_10_req_o_addr,
+   output [31:0] dev_10_req_o_data,
+   output [3:0] dev_10_req_o_ben,
+   output dev_10_req_o_stb,
+   output dev_10_req_o_rw,
+   output dev_10_req_o_src,
+   output dev_10_req_o_priv,
+   output dev_10_req_o_amo,
+   output [3:0] dev_10_req_o_amoop,
+   output dev_10_req_o_fence,
+   output dev_10_req_o_sleep,
+   output dev_10_req_o_debug,
+   output [31:0] dev_11_req_o_addr,
+   output [31:0] dev_11_req_o_data,
+   output [3:0] dev_11_req_o_ben,
+   output dev_11_req_o_stb,
+   output dev_11_req_o_rw,
+   output dev_11_req_o_src,
+   output dev_11_req_o_priv,
+   output dev_11_req_o_amo,
+   output [3:0] dev_11_req_o_amoop,
+   output dev_11_req_o_fence,
+   output dev_11_req_o_sleep,
+   output dev_11_req_o_debug,
+   output [31:0] dev_12_req_o_addr,
+   output [31:0] dev_12_req_o_data,
+   output [3:0] dev_12_req_o_ben,
+   output dev_12_req_o_stb,
+   output dev_12_req_o_rw,
+   output dev_12_req_o_src,
+   output dev_12_req_o_priv,
+   output dev_12_req_o_amo,
+   output [3:0] dev_12_req_o_amoop,
+   output dev_12_req_o_fence,
+   output dev_12_req_o_sleep,
+   output dev_12_req_o_debug,
+   output [31:0] dev_13_req_o_addr,
+   output [31:0] dev_13_req_o_data,
+   output [3:0] dev_13_req_o_ben,
+   output dev_13_req_o_stb,
+   output dev_13_req_o_rw,
+   output dev_13_req_o_src,
+   output dev_13_req_o_priv,
+   output dev_13_req_o_amo,
+   output [3:0] dev_13_req_o_amoop,
+   output dev_13_req_o_fence,
+   output dev_13_req_o_sleep,
+   output dev_13_req_o_debug,
+   output [31:0] dev_14_req_o_addr,
+   output [31:0] dev_14_req_o_data,
+   output [3:0] dev_14_req_o_ben,
+   output dev_14_req_o_stb,
+   output dev_14_req_o_rw,
+   output dev_14_req_o_src,
+   output dev_14_req_o_priv,
+   output dev_14_req_o_amo,
+   output [3:0] dev_14_req_o_amoop,
+   output dev_14_req_o_fence,
+   output dev_14_req_o_sleep,
+   output dev_14_req_o_debug,
+   output [31:0] dev_15_req_o_addr,
+   output [31:0] dev_15_req_o_data,
+   output [3:0] dev_15_req_o_ben,
+   output dev_15_req_o_stb,
+   output dev_15_req_o_rw,
+   output dev_15_req_o_src,
+   output dev_15_req_o_priv,
+   output dev_15_req_o_amo,
+   output [3:0] dev_15_req_o_amoop,
+   output dev_15_req_o_fence,
+   output dev_15_req_o_sleep,
+   output dev_15_req_o_debug,
+   output [31:0] dev_16_req_o_addr,
+   output [31:0] dev_16_req_o_data,
+   output [3:0] dev_16_req_o_ben,
+   output dev_16_req_o_stb,
+   output dev_16_req_o_rw,
+   output dev_16_req_o_src,
+   output dev_16_req_o_priv,
+   output dev_16_req_o_amo,
+   output [3:0] dev_16_req_o_amoop,
+   output dev_16_req_o_fence,
+   output dev_16_req_o_sleep,
+   output dev_16_req_o_debug,
+   output [31:0] dev_17_req_o_addr,
+   output [31:0] dev_17_req_o_data,
+   output [3:0] dev_17_req_o_ben,
+   output dev_17_req_o_stb,
+   output dev_17_req_o_rw,
+   output dev_17_req_o_src,
+   output dev_17_req_o_priv,
+   output dev_17_req_o_amo,
+   output [3:0] dev_17_req_o_amoop,
+   output dev_17_req_o_fence,
+   output dev_17_req_o_sleep,
+   output dev_17_req_o_debug,
+   output [31:0] dev_18_req_o_addr,
+   output [31:0] dev_18_req_o_data,
+   output [3:0] dev_18_req_o_ben,
+   output dev_18_req_o_stb,
+   output dev_18_req_o_rw,
+   output dev_18_req_o_src,
+   output dev_18_req_o_priv,
+   output dev_18_req_o_amo,
+   output [3:0] dev_18_req_o_amoop,
+   output dev_18_req_o_fence,
+   output dev_18_req_o_sleep,
+   output dev_18_req_o_debug,
+   output [31:0] dev_19_req_o_addr,
+   output [31:0] dev_19_req_o_data,
+   output [3:0] dev_19_req_o_ben,
+   output dev_19_req_o_stb,
+   output dev_19_req_o_rw,
+   output dev_19_req_o_src,
+   output dev_19_req_o_priv,
+   output dev_19_req_o_amo,
+   output [3:0] dev_19_req_o_amoop,
+   output dev_19_req_o_fence,
+   output dev_19_req_o_sleep,
+   output dev_19_req_o_debug,
+   output [31:0] dev_20_req_o_addr,
+   output [31:0] dev_20_req_o_data,
+   output [3:0] dev_20_req_o_ben,
+   output dev_20_req_o_stb,
+   output dev_20_req_o_rw,
+   output dev_20_req_o_src,
+   output dev_20_req_o_priv,
+   output dev_20_req_o_amo,
+   output [3:0] dev_20_req_o_amoop,
+   output dev_20_req_o_fence,
+   output dev_20_req_o_sleep,
+   output dev_20_req_o_debug,
+   output [31:0] dev_21_req_o_addr,
+   output [31:0] dev_21_req_o_data,
+   output [3:0] dev_21_req_o_ben,
+   output dev_21_req_o_stb,
+   output dev_21_req_o_rw,
+   output dev_21_req_o_src,
+   output dev_21_req_o_priv,
+   output dev_21_req_o_amo,
+   output [3:0] dev_21_req_o_amoop,
+   output dev_21_req_o_fence,
+   output dev_21_req_o_sleep,
+   output dev_21_req_o_debug,
+   output [31:0] dev_22_req_o_addr,
+   output [31:0] dev_22_req_o_data,
+   output [3:0] dev_22_req_o_ben,
+   output dev_22_req_o_stb,
+   output dev_22_req_o_rw,
+   output dev_22_req_o_src,
+   output dev_22_req_o_priv,
+   output dev_22_req_o_amo,
+   output [3:0] dev_22_req_o_amoop,
+   output dev_22_req_o_fence,
+   output dev_22_req_o_sleep,
+   output dev_22_req_o_debug,
+   output [31:0] dev_23_req_o_addr,
+   output [31:0] dev_23_req_o_data,
+   output [3:0] dev_23_req_o_ben,
+   output dev_23_req_o_stb,
+   output dev_23_req_o_rw,
+   output dev_23_req_o_src,
+   output dev_23_req_o_priv,
+   output dev_23_req_o_amo,
+   output [3:0] dev_23_req_o_amoop,
+   output dev_23_req_o_fence,
+   output dev_23_req_o_sleep,
+   output dev_23_req_o_debug,
+   output [31:0] dev_24_req_o_addr,
+   output [31:0] dev_24_req_o_data,
+   output [3:0] dev_24_req_o_ben,
+   output dev_24_req_o_stb,
+   output dev_24_req_o_rw,
+   output dev_24_req_o_src,
+   output dev_24_req_o_priv,
+   output dev_24_req_o_amo,
+   output [3:0] dev_24_req_o_amoop,
+   output dev_24_req_o_fence,
+   output dev_24_req_o_sleep,
+   output dev_24_req_o_debug,
+   output [31:0] dev_25_req_o_addr,
+   output [31:0] dev_25_req_o_data,
+   output [3:0] dev_25_req_o_ben,
+   output dev_25_req_o_stb,
+   output dev_25_req_o_rw,
+   output dev_25_req_o_src,
+   output dev_25_req_o_priv,
+   output dev_25_req_o_amo,
+   output [3:0] dev_25_req_o_amoop,
+   output dev_25_req_o_fence,
+   output dev_25_req_o_sleep,
+   output dev_25_req_o_debug,
+   output [31:0] dev_26_req_o_addr,
+   output [31:0] dev_26_req_o_data,
+   output [3:0] dev_26_req_o_ben,
+   output dev_26_req_o_stb,
+   output dev_26_req_o_rw,
+   output dev_26_req_o_src,
+   output dev_26_req_o_priv,
+   output dev_26_req_o_amo,
+   output [3:0] dev_26_req_o_amoop,
+   output dev_26_req_o_fence,
+   output dev_26_req_o_sleep,
+   output dev_26_req_o_debug,
+   output [31:0] dev_27_req_o_addr,
+   output [31:0] dev_27_req_o_data,
+   output [3:0] dev_27_req_o_ben,
+   output dev_27_req_o_stb,
+   output dev_27_req_o_rw,
+   output dev_27_req_o_src,
+   output dev_27_req_o_priv,
+   output dev_27_req_o_amo,
+   output [3:0] dev_27_req_o_amoop,
+   output dev_27_req_o_fence,
+   output dev_27_req_o_sleep,
+   output dev_27_req_o_debug,
+   output [31:0] dev_28_req_o_addr,
+   output [31:0] dev_28_req_o_data,
+   output [3:0] dev_28_req_o_ben,
+   output dev_28_req_o_stb,
+   output dev_28_req_o_rw,
+   output dev_28_req_o_src,
+   output dev_28_req_o_priv,
+   output dev_28_req_o_amo,
+   output [3:0] dev_28_req_o_amoop,
+   output dev_28_req_o_fence,
+   output dev_28_req_o_sleep,
+   output dev_28_req_o_debug,
+   output [31:0] dev_29_req_o_addr,
+   output [31:0] dev_29_req_o_data,
+   output [3:0] dev_29_req_o_ben,
+   output dev_29_req_o_stb,
+   output dev_29_req_o_rw,
+   output dev_29_req_o_src,
+   output dev_29_req_o_priv,
+   output dev_29_req_o_amo,
+   output [3:0] dev_29_req_o_amoop,
+   output dev_29_req_o_fence,
+   output dev_29_req_o_sleep,
+   output dev_29_req_o_debug,
+   output [31:0] dev_30_req_o_addr,
+   output [31:0] dev_30_req_o_data,
+   output [3:0] dev_30_req_o_ben,
+   output dev_30_req_o_stb,
+   output dev_30_req_o_rw,
+   output dev_30_req_o_src,
+   output dev_30_req_o_priv,
+   output dev_30_req_o_amo,
+   output [3:0] dev_30_req_o_amoop,
+   output dev_30_req_o_fence,
+   output dev_30_req_o_sleep,
+   output dev_30_req_o_debug,
+   output [31:0] dev_31_req_o_addr,
+   output [31:0] dev_31_req_o_data,
+   output [3:0] dev_31_req_o_ben,
+   output dev_31_req_o_stb,
+   output dev_31_req_o_rw,
+   output dev_31_req_o_src,
+   output dev_31_req_o_priv,
+   output dev_31_req_o_amo,
+   output [3:0] dev_31_req_o_amoop,
+   output dev_31_req_o_fence,
+   output dev_31_req_o_sleep,
+   output dev_31_req_o_debug);
+  wire [79:0] n1570_o;
+  wire [31:0] n1572_o;
+  wire n1573_o;
+  wire n1574_o;
+  wire [31:0] n1576_o;
+  wire [31:0] n1577_o;
+  wire [3:0] n1578_o;
+  wire n1579_o;
+  wire n1580_o;
+  wire n1581_o;
+  wire n1582_o;
+  wire n1583_o;
+  wire [3:0] n1584_o;
+  wire n1585_o;
+  wire n1586_o;
+  wire n1587_o;
+  wire [33:0] n1588_o;
+  wire [31:0] n1590_o;
+  wire [31:0] n1591_o;
+  wire [3:0] n1592_o;
+  wire n1593_o;
+  wire n1594_o;
+  wire n1595_o;
+  wire n1596_o;
+  wire n1597_o;
+  wire [3:0] n1598_o;
+  wire n1599_o;
+  wire n1600_o;
+  wire n1601_o;
+  wire [33:0] n1602_o;
+  wire [31:0] n1604_o;
+  wire [31:0] n1605_o;
+  wire [3:0] n1606_o;
+  wire n1607_o;
+  wire n1608_o;
+  wire n1609_o;
+  wire n1610_o;
+  wire n1611_o;
+  wire [3:0] n1612_o;
+  wire n1613_o;
+  wire n1614_o;
+  wire n1615_o;
+  wire [33:0] n1616_o;
+  wire [31:0] n1618_o;
+  wire [31:0] n1619_o;
+  wire [3:0] n1620_o;
+  wire n1621_o;
+  wire n1622_o;
+  wire n1623_o;
+  wire n1624_o;
+  wire n1625_o;
+  wire [3:0] n1626_o;
+  wire n1627_o;
+  wire n1628_o;
+  wire n1629_o;
+  wire [33:0] n1630_o;
+  wire [31:0] n1632_o;
+  wire [31:0] n1633_o;
+  wire [3:0] n1634_o;
+  wire n1635_o;
+  wire n1636_o;
+  wire n1637_o;
+  wire n1638_o;
+  wire n1639_o;
+  wire [3:0] n1640_o;
+  wire n1641_o;
+  wire n1642_o;
+  wire n1643_o;
+  wire [33:0] n1644_o;
+  wire [31:0] n1646_o;
+  wire [31:0] n1647_o;
+  wire [3:0] n1648_o;
+  wire n1649_o;
+  wire n1650_o;
+  wire n1651_o;
+  wire n1652_o;
+  wire n1653_o;
+  wire [3:0] n1654_o;
+  wire n1655_o;
+  wire n1656_o;
+  wire n1657_o;
+  wire [33:0] n1658_o;
+  wire [31:0] n1660_o;
+  wire [31:0] n1661_o;
+  wire [3:0] n1662_o;
+  wire n1663_o;
+  wire n1664_o;
+  wire n1665_o;
+  wire n1666_o;
+  wire n1667_o;
+  wire [3:0] n1668_o;
+  wire n1669_o;
+  wire n1670_o;
+  wire n1671_o;
+  wire [33:0] n1672_o;
+  wire [31:0] n1674_o;
+  wire [31:0] n1675_o;
+  wire [3:0] n1676_o;
+  wire n1677_o;
+  wire n1678_o;
+  wire n1679_o;
+  wire n1680_o;
+  wire n1681_o;
+  wire [3:0] n1682_o;
+  wire n1683_o;
+  wire n1684_o;
+  wire n1685_o;
+  wire [33:0] n1686_o;
+  wire [31:0] n1688_o;
+  wire [31:0] n1689_o;
+  wire [3:0] n1690_o;
+  wire n1691_o;
+  wire n1692_o;
+  wire n1693_o;
+  wire n1694_o;
+  wire n1695_o;
+  wire [3:0] n1696_o;
+  wire n1697_o;
+  wire n1698_o;
+  wire n1699_o;
+  wire [33:0] n1700_o;
+  wire [31:0] n1702_o;
+  wire [31:0] n1703_o;
+  wire [3:0] n1704_o;
+  wire n1705_o;
+  wire n1706_o;
+  wire n1707_o;
+  wire n1708_o;
+  wire n1709_o;
+  wire [3:0] n1710_o;
+  wire n1711_o;
+  wire n1712_o;
+  wire n1713_o;
+  wire [33:0] n1714_o;
+  wire [31:0] n1716_o;
+  wire [31:0] n1717_o;
+  wire [3:0] n1718_o;
+  wire n1719_o;
+  wire n1720_o;
+  wire n1721_o;
+  wire n1722_o;
+  wire n1723_o;
+  wire [3:0] n1724_o;
+  wire n1725_o;
+  wire n1726_o;
+  wire n1727_o;
+  wire [33:0] n1728_o;
+  wire [31:0] n1730_o;
+  wire [31:0] n1731_o;
+  wire [3:0] n1732_o;
+  wire n1733_o;
+  wire n1734_o;
+  wire n1735_o;
+  wire n1736_o;
+  wire n1737_o;
+  wire [3:0] n1738_o;
+  wire n1739_o;
+  wire n1740_o;
+  wire n1741_o;
+  wire [33:0] n1742_o;
+  wire [31:0] n1744_o;
+  wire [31:0] n1745_o;
+  wire [3:0] n1746_o;
+  wire n1747_o;
+  wire n1748_o;
+  wire n1749_o;
+  wire n1750_o;
+  wire n1751_o;
+  wire [3:0] n1752_o;
+  wire n1753_o;
+  wire n1754_o;
+  wire n1755_o;
+  wire [33:0] n1756_o;
+  wire [31:0] n1758_o;
+  wire [31:0] n1759_o;
+  wire [3:0] n1760_o;
+  wire n1761_o;
+  wire n1762_o;
+  wire n1763_o;
+  wire n1764_o;
+  wire n1765_o;
+  wire [3:0] n1766_o;
+  wire n1767_o;
+  wire n1768_o;
+  wire n1769_o;
+  wire [33:0] n1770_o;
+  wire [31:0] n1772_o;
+  wire [31:0] n1773_o;
+  wire [3:0] n1774_o;
+  wire n1775_o;
+  wire n1776_o;
+  wire n1777_o;
+  wire n1778_o;
+  wire n1779_o;
+  wire [3:0] n1780_o;
+  wire n1781_o;
+  wire n1782_o;
+  wire n1783_o;
+  wire [33:0] n1784_o;
+  wire [31:0] n1786_o;
+  wire [31:0] n1787_o;
+  wire [3:0] n1788_o;
+  wire n1789_o;
+  wire n1790_o;
+  wire n1791_o;
+  wire n1792_o;
+  wire n1793_o;
+  wire [3:0] n1794_o;
+  wire n1795_o;
+  wire n1796_o;
+  wire n1797_o;
+  wire [33:0] n1798_o;
+  wire [31:0] n1800_o;
+  wire [31:0] n1801_o;
+  wire [3:0] n1802_o;
+  wire n1803_o;
+  wire n1804_o;
+  wire n1805_o;
+  wire n1806_o;
+  wire n1807_o;
+  wire [3:0] n1808_o;
+  wire n1809_o;
+  wire n1810_o;
+  wire n1811_o;
+  wire [33:0] n1812_o;
+  wire [31:0] n1814_o;
+  wire [31:0] n1815_o;
+  wire [3:0] n1816_o;
+  wire n1817_o;
+  wire n1818_o;
+  wire n1819_o;
+  wire n1820_o;
+  wire n1821_o;
+  wire [3:0] n1822_o;
+  wire n1823_o;
+  wire n1824_o;
+  wire n1825_o;
+  wire [33:0] n1826_o;
+  wire [31:0] n1828_o;
+  wire [31:0] n1829_o;
+  wire [3:0] n1830_o;
+  wire n1831_o;
+  wire n1832_o;
+  wire n1833_o;
+  wire n1834_o;
+  wire n1835_o;
+  wire [3:0] n1836_o;
+  wire n1837_o;
+  wire n1838_o;
+  wire n1839_o;
+  wire [33:0] n1840_o;
+  wire [31:0] n1842_o;
+  wire [31:0] n1843_o;
+  wire [3:0] n1844_o;
+  wire n1845_o;
+  wire n1846_o;
+  wire n1847_o;
+  wire n1848_o;
+  wire n1849_o;
+  wire [3:0] n1850_o;
+  wire n1851_o;
+  wire n1852_o;
+  wire n1853_o;
+  wire [33:0] n1854_o;
+  wire [31:0] n1856_o;
+  wire [31:0] n1857_o;
+  wire [3:0] n1858_o;
+  wire n1859_o;
+  wire n1860_o;
+  wire n1861_o;
+  wire n1862_o;
+  wire n1863_o;
+  wire [3:0] n1864_o;
+  wire n1865_o;
+  wire n1866_o;
+  wire n1867_o;
+  wire [33:0] n1868_o;
+  wire [31:0] n1870_o;
+  wire [31:0] n1871_o;
+  wire [3:0] n1872_o;
+  wire n1873_o;
+  wire n1874_o;
+  wire n1875_o;
+  wire n1876_o;
+  wire n1877_o;
+  wire [3:0] n1878_o;
+  wire n1879_o;
+  wire n1880_o;
+  wire n1881_o;
+  wire [33:0] n1882_o;
+  wire [31:0] n1884_o;
+  wire [31:0] n1885_o;
+  wire [3:0] n1886_o;
+  wire n1887_o;
+  wire n1888_o;
+  wire n1889_o;
+  wire n1890_o;
+  wire n1891_o;
+  wire [3:0] n1892_o;
+  wire n1893_o;
+  wire n1894_o;
+  wire n1895_o;
+  wire [33:0] n1896_o;
+  wire [31:0] n1898_o;
+  wire [31:0] n1899_o;
+  wire [3:0] n1900_o;
+  wire n1901_o;
+  wire n1902_o;
+  wire n1903_o;
+  wire n1904_o;
+  wire n1905_o;
+  wire [3:0] n1906_o;
+  wire n1907_o;
+  wire n1908_o;
+  wire n1909_o;
+  wire [33:0] n1910_o;
+  wire [31:0] n1912_o;
+  wire [31:0] n1913_o;
+  wire [3:0] n1914_o;
+  wire n1915_o;
+  wire n1916_o;
+  wire n1917_o;
+  wire n1918_o;
+  wire n1919_o;
+  wire [3:0] n1920_o;
+  wire n1921_o;
+  wire n1922_o;
+  wire n1923_o;
+  wire [33:0] n1924_o;
+  wire [31:0] n1926_o;
+  wire [31:0] n1927_o;
+  wire [3:0] n1928_o;
+  wire n1929_o;
+  wire n1930_o;
+  wire n1931_o;
+  wire n1932_o;
+  wire n1933_o;
+  wire [3:0] n1934_o;
+  wire n1935_o;
+  wire n1936_o;
+  wire n1937_o;
+  wire [33:0] n1938_o;
+  wire [31:0] n1940_o;
+  wire [31:0] n1941_o;
+  wire [3:0] n1942_o;
+  wire n1943_o;
+  wire n1944_o;
+  wire n1945_o;
+  wire n1946_o;
+  wire n1947_o;
+  wire [3:0] n1948_o;
+  wire n1949_o;
+  wire n1950_o;
+  wire n1951_o;
+  wire [33:0] n1952_o;
+  wire [31:0] n1954_o;
+  wire [31:0] n1955_o;
+  wire [3:0] n1956_o;
+  wire n1957_o;
+  wire n1958_o;
+  wire n1959_o;
+  wire n1960_o;
+  wire n1961_o;
+  wire [3:0] n1962_o;
+  wire n1963_o;
+  wire n1964_o;
+  wire n1965_o;
+  wire [33:0] n1966_o;
+  wire [31:0] n1968_o;
+  wire [31:0] n1969_o;
+  wire [3:0] n1970_o;
+  wire n1971_o;
+  wire n1972_o;
+  wire n1973_o;
+  wire n1974_o;
+  wire n1975_o;
+  wire [3:0] n1976_o;
+  wire n1977_o;
+  wire n1978_o;
+  wire n1979_o;
+  wire [33:0] n1980_o;
+  wire [31:0] n1982_o;
+  wire [31:0] n1983_o;
+  wire [3:0] n1984_o;
+  wire n1985_o;
+  wire n1986_o;
+  wire n1987_o;
+  wire n1988_o;
+  wire n1989_o;
+  wire [3:0] n1990_o;
+  wire n1991_o;
+  wire n1992_o;
+  wire n1993_o;
+  wire [33:0] n1994_o;
+  wire [31:0] n1996_o;
+  wire [31:0] n1997_o;
+  wire [3:0] n1998_o;
+  wire n1999_o;
+  wire n2000_o;
+  wire n2001_o;
+  wire n2002_o;
+  wire n2003_o;
+  wire [3:0] n2004_o;
+  wire n2005_o;
+  wire n2006_o;
+  wire n2007_o;
+  wire [33:0] n2008_o;
+  wire [31:0] n2010_o;
+  wire [31:0] n2011_o;
+  wire [3:0] n2012_o;
+  wire n2013_o;
+  wire n2014_o;
+  wire n2015_o;
+  wire n2016_o;
+  wire n2017_o;
+  wire [3:0] n2018_o;
+  wire n2019_o;
+  wire n2020_o;
+  wire n2021_o;
+  wire [33:0] n2022_o;
+  wire [2559:0] dev_req;
+  wire [1087:0] dev_rsp;
+  wire [79:0] main_req;
+  wire [33:0] main_rsp;
+  wire [33:0] neorv32_bus_reg_inst_n2023;
+  wire [79:0] neorv32_bus_reg_inst_n2024;
+  wire [31:0] neorv32_bus_reg_inst_host_rsp_o_data;
+  wire neorv32_bus_reg_inst_host_rsp_o_ack;
+  wire neorv32_bus_reg_inst_host_rsp_o_err;
+  wire [31:0] neorv32_bus_reg_inst_device_req_o_addr;
+  wire [31:0] neorv32_bus_reg_inst_device_req_o_data;
+  wire [3:0] neorv32_bus_reg_inst_device_req_o_ben;
+  wire neorv32_bus_reg_inst_device_req_o_stb;
+  wire neorv32_bus_reg_inst_device_req_o_rw;
+  wire neorv32_bus_reg_inst_device_req_o_src;
+  wire neorv32_bus_reg_inst_device_req_o_priv;
+  wire neorv32_bus_reg_inst_device_req_o_amo;
+  wire [3:0] neorv32_bus_reg_inst_device_req_o_amoop;
+  wire neorv32_bus_reg_inst_device_req_o_fence;
+  wire neorv32_bus_reg_inst_device_req_o_sleep;
+  wire neorv32_bus_reg_inst_device_req_o_debug;
+  wire [31:0] n2025_o;
+  wire [31:0] n2026_o;
+  wire [3:0] n2027_o;
+  wire n2028_o;
+  wire n2029_o;
+  wire n2030_o;
+  wire n2031_o;
+  wire n2032_o;
+  wire [3:0] n2033_o;
+  wire n2034_o;
+  wire n2035_o;
+  wire n2036_o;
+  wire [33:0] n2037_o;
+  wire [79:0] n2039_o;
+  wire [31:0] n2041_o;
+  wire n2042_o;
+  wire n2043_o;
+  wire [79:0] n2046_o;
+  wire [79:0] n2047_o;
+  wire [79:0] n2048_o;
+  wire [79:0] n2049_o;
+  wire [79:0] n2050_o;
+  wire [79:0] n2051_o;
+  wire [79:0] n2052_o;
+  wire [79:0] n2053_o;
+  wire [79:0] n2054_o;
+  wire [79:0] n2055_o;
+  wire [79:0] n2056_o;
+  wire [79:0] n2057_o;
+  wire [79:0] n2058_o;
+  wire [79:0] n2059_o;
+  wire [79:0] n2060_o;
+  wire [79:0] n2061_o;
+  wire [79:0] n2062_o;
+  wire [79:0] n2063_o;
+  wire [79:0] n2064_o;
+  wire [79:0] n2065_o;
+  wire [79:0] n2066_o;
+  wire [79:0] n2067_o;
+  wire [79:0] n2068_o;
+  wire [79:0] n2069_o;
+  wire [79:0] n2070_o;
+  wire [79:0] n2071_o;
+  wire [79:0] n2072_o;
+  wire [79:0] n2073_o;
+  wire [79:0] n2074_o;
+  wire [79:0] n2075_o;
+  wire [79:0] n2076_o;
+  wire [79:0] n2077_o;
+  wire [4:0] n2079_o;
+  wire n2081_o;
+  wire n2082_o;
+  wire n2084_o;
+  wire [10:0] n2085_o;
+  wire [67:0] n2086_o;
+  wire [4:0] n2090_o;
+  wire n2092_o;
+  wire n2093_o;
+  wire n2095_o;
+  wire [10:0] n2096_o;
+  wire [67:0] n2097_o;
+  localparam [33:0] n2101_o = 34'b0000000000000000000000000000000000;
+  wire [31:0] n2102_o;
+  wire [33:0] n2103_o;
+  wire [31:0] n2104_o;
+  wire [31:0] n2105_o;
+  localparam [33:0] n2106_o = 34'b0000000000000000000000000000000000;
+  wire [1:0] n2107_o;
+  wire [33:0] n2108_o;
+  wire n2109_o;
+  wire [33:0] n2110_o;
+  wire n2111_o;
+  wire n2112_o;
+  wire n2113_o;
+  wire [33:0] n2114_o;
+  wire n2115_o;
+  wire [33:0] n2116_o;
+  wire n2117_o;
+  wire n2118_o;
+  wire [33:0] n2119_o;
+  wire [31:0] n2120_o;
+  wire [33:0] n2121_o;
+  wire [31:0] n2122_o;
+  wire [31:0] n2123_o;
+  wire [33:0] n2124_o;
+  wire n2125_o;
+  wire [33:0] n2126_o;
+  wire n2127_o;
+  wire n2128_o;
+  wire [33:0] n2129_o;
+  wire n2130_o;
+  wire [33:0] n2131_o;
+  wire n2132_o;
+  wire n2133_o;
+  wire [33:0] n2134_o;
+  wire [2559:0] n2137_o;
+  wire [1087:0] n2138_o;
+  assign main_rsp_o_data = n1572_o;
+  assign main_rsp_o_ack = n1573_o;
+  assign main_rsp_o_err = n1574_o;
+  assign dev_00_req_o_addr = n1576_o;
+  assign dev_00_req_o_data = n1577_o;
+  assign dev_00_req_o_ben = n1578_o;
+  assign dev_00_req_o_stb = n1579_o;
+  assign dev_00_req_o_rw = n1580_o;
+  assign dev_00_req_o_src = n1581_o;
+  assign dev_00_req_o_priv = n1582_o;
+  assign dev_00_req_o_amo = n1583_o;
+  assign dev_00_req_o_amoop = n1584_o;
+  assign dev_00_req_o_fence = n1585_o;
+  assign dev_00_req_o_sleep = n1586_o;
+  assign dev_00_req_o_debug = n1587_o;
+  assign dev_01_req_o_addr = n1590_o;
+  assign dev_01_req_o_data = n1591_o;
+  assign dev_01_req_o_ben = n1592_o;
+  assign dev_01_req_o_stb = n1593_o;
+  assign dev_01_req_o_rw = n1594_o;
+  assign dev_01_req_o_src = n1595_o;
+  assign dev_01_req_o_priv = n1596_o;
+  assign dev_01_req_o_amo = n1597_o;
+  assign dev_01_req_o_amoop = n1598_o;
+  assign dev_01_req_o_fence = n1599_o;
+  assign dev_01_req_o_sleep = n1600_o;
+  assign dev_01_req_o_debug = n1601_o;
+  assign dev_02_req_o_addr = n1604_o;
+  assign dev_02_req_o_data = n1605_o;
+  assign dev_02_req_o_ben = n1606_o;
+  assign dev_02_req_o_stb = n1607_o;
+  assign dev_02_req_o_rw = n1608_o;
+  assign dev_02_req_o_src = n1609_o;
+  assign dev_02_req_o_priv = n1610_o;
+  assign dev_02_req_o_amo = n1611_o;
+  assign dev_02_req_o_amoop = n1612_o;
+  assign dev_02_req_o_fence = n1613_o;
+  assign dev_02_req_o_sleep = n1614_o;
+  assign dev_02_req_o_debug = n1615_o;
+  assign dev_03_req_o_addr = n1618_o;
+  assign dev_03_req_o_data = n1619_o;
+  assign dev_03_req_o_ben = n1620_o;
+  assign dev_03_req_o_stb = n1621_o;
+  assign dev_03_req_o_rw = n1622_o;
+  assign dev_03_req_o_src = n1623_o;
+  assign dev_03_req_o_priv = n1624_o;
+  assign dev_03_req_o_amo = n1625_o;
+  assign dev_03_req_o_amoop = n1626_o;
+  assign dev_03_req_o_fence = n1627_o;
+  assign dev_03_req_o_sleep = n1628_o;
+  assign dev_03_req_o_debug = n1629_o;
+  assign dev_04_req_o_addr = n1632_o;
+  assign dev_04_req_o_data = n1633_o;
+  assign dev_04_req_o_ben = n1634_o;
+  assign dev_04_req_o_stb = n1635_o;
+  assign dev_04_req_o_rw = n1636_o;
+  assign dev_04_req_o_src = n1637_o;
+  assign dev_04_req_o_priv = n1638_o;
+  assign dev_04_req_o_amo = n1639_o;
+  assign dev_04_req_o_amoop = n1640_o;
+  assign dev_04_req_o_fence = n1641_o;
+  assign dev_04_req_o_sleep = n1642_o;
+  assign dev_04_req_o_debug = n1643_o;
+  assign dev_05_req_o_addr = n1646_o;
+  assign dev_05_req_o_data = n1647_o;
+  assign dev_05_req_o_ben = n1648_o;
+  assign dev_05_req_o_stb = n1649_o;
+  assign dev_05_req_o_rw = n1650_o;
+  assign dev_05_req_o_src = n1651_o;
+  assign dev_05_req_o_priv = n1652_o;
+  assign dev_05_req_o_amo = n1653_o;
+  assign dev_05_req_o_amoop = n1654_o;
+  assign dev_05_req_o_fence = n1655_o;
+  assign dev_05_req_o_sleep = n1656_o;
+  assign dev_05_req_o_debug = n1657_o;
+  assign dev_06_req_o_addr = n1660_o;
+  assign dev_06_req_o_data = n1661_o;
+  assign dev_06_req_o_ben = n1662_o;
+  assign dev_06_req_o_stb = n1663_o;
+  assign dev_06_req_o_rw = n1664_o;
+  assign dev_06_req_o_src = n1665_o;
+  assign dev_06_req_o_priv = n1666_o;
+  assign dev_06_req_o_amo = n1667_o;
+  assign dev_06_req_o_amoop = n1668_o;
+  assign dev_06_req_o_fence = n1669_o;
+  assign dev_06_req_o_sleep = n1670_o;
+  assign dev_06_req_o_debug = n1671_o;
+  assign dev_07_req_o_addr = n1674_o;
+  assign dev_07_req_o_data = n1675_o;
+  assign dev_07_req_o_ben = n1676_o;
+  assign dev_07_req_o_stb = n1677_o;
+  assign dev_07_req_o_rw = n1678_o;
+  assign dev_07_req_o_src = n1679_o;
+  assign dev_07_req_o_priv = n1680_o;
+  assign dev_07_req_o_amo = n1681_o;
+  assign dev_07_req_o_amoop = n1682_o;
+  assign dev_07_req_o_fence = n1683_o;
+  assign dev_07_req_o_sleep = n1684_o;
+  assign dev_07_req_o_debug = n1685_o;
+  assign dev_08_req_o_addr = n1688_o;
+  assign dev_08_req_o_data = n1689_o;
+  assign dev_08_req_o_ben = n1690_o;
+  assign dev_08_req_o_stb = n1691_o;
+  assign dev_08_req_o_rw = n1692_o;
+  assign dev_08_req_o_src = n1693_o;
+  assign dev_08_req_o_priv = n1694_o;
+  assign dev_08_req_o_amo = n1695_o;
+  assign dev_08_req_o_amoop = n1696_o;
+  assign dev_08_req_o_fence = n1697_o;
+  assign dev_08_req_o_sleep = n1698_o;
+  assign dev_08_req_o_debug = n1699_o;
+  assign dev_09_req_o_addr = n1702_o;
+  assign dev_09_req_o_data = n1703_o;
+  assign dev_09_req_o_ben = n1704_o;
+  assign dev_09_req_o_stb = n1705_o;
+  assign dev_09_req_o_rw = n1706_o;
+  assign dev_09_req_o_src = n1707_o;
+  assign dev_09_req_o_priv = n1708_o;
+  assign dev_09_req_o_amo = n1709_o;
+  assign dev_09_req_o_amoop = n1710_o;
+  assign dev_09_req_o_fence = n1711_o;
+  assign dev_09_req_o_sleep = n1712_o;
+  assign dev_09_req_o_debug = n1713_o;
+  assign dev_10_req_o_addr = n1716_o;
+  assign dev_10_req_o_data = n1717_o;
+  assign dev_10_req_o_ben = n1718_o;
+  assign dev_10_req_o_stb = n1719_o;
+  assign dev_10_req_o_rw = n1720_o;
+  assign dev_10_req_o_src = n1721_o;
+  assign dev_10_req_o_priv = n1722_o;
+  assign dev_10_req_o_amo = n1723_o;
+  assign dev_10_req_o_amoop = n1724_o;
+  assign dev_10_req_o_fence = n1725_o;
+  assign dev_10_req_o_sleep = n1726_o;
+  assign dev_10_req_o_debug = n1727_o;
+  assign dev_11_req_o_addr = n1730_o;
+  assign dev_11_req_o_data = n1731_o;
+  assign dev_11_req_o_ben = n1732_o;
+  assign dev_11_req_o_stb = n1733_o;
+  assign dev_11_req_o_rw = n1734_o;
+  assign dev_11_req_o_src = n1735_o;
+  assign dev_11_req_o_priv = n1736_o;
+  assign dev_11_req_o_amo = n1737_o;
+  assign dev_11_req_o_amoop = n1738_o;
+  assign dev_11_req_o_fence = n1739_o;
+  assign dev_11_req_o_sleep = n1740_o;
+  assign dev_11_req_o_debug = n1741_o;
+  assign dev_12_req_o_addr = n1744_o;
+  assign dev_12_req_o_data = n1745_o;
+  assign dev_12_req_o_ben = n1746_o;
+  assign dev_12_req_o_stb = n1747_o;
+  assign dev_12_req_o_rw = n1748_o;
+  assign dev_12_req_o_src = n1749_o;
+  assign dev_12_req_o_priv = n1750_o;
+  assign dev_12_req_o_amo = n1751_o;
+  assign dev_12_req_o_amoop = n1752_o;
+  assign dev_12_req_o_fence = n1753_o;
+  assign dev_12_req_o_sleep = n1754_o;
+  assign dev_12_req_o_debug = n1755_o;
+  assign dev_13_req_o_addr = n1758_o;
+  assign dev_13_req_o_data = n1759_o;
+  assign dev_13_req_o_ben = n1760_o;
+  assign dev_13_req_o_stb = n1761_o;
+  assign dev_13_req_o_rw = n1762_o;
+  assign dev_13_req_o_src = n1763_o;
+  assign dev_13_req_o_priv = n1764_o;
+  assign dev_13_req_o_amo = n1765_o;
+  assign dev_13_req_o_amoop = n1766_o;
+  assign dev_13_req_o_fence = n1767_o;
+  assign dev_13_req_o_sleep = n1768_o;
+  assign dev_13_req_o_debug = n1769_o;
+  assign dev_14_req_o_addr = n1772_o;
+  assign dev_14_req_o_data = n1773_o;
+  assign dev_14_req_o_ben = n1774_o;
+  assign dev_14_req_o_stb = n1775_o;
+  assign dev_14_req_o_rw = n1776_o;
+  assign dev_14_req_o_src = n1777_o;
+  assign dev_14_req_o_priv = n1778_o;
+  assign dev_14_req_o_amo = n1779_o;
+  assign dev_14_req_o_amoop = n1780_o;
+  assign dev_14_req_o_fence = n1781_o;
+  assign dev_14_req_o_sleep = n1782_o;
+  assign dev_14_req_o_debug = n1783_o;
+  assign dev_15_req_o_addr = n1786_o;
+  assign dev_15_req_o_data = n1787_o;
+  assign dev_15_req_o_ben = n1788_o;
+  assign dev_15_req_o_stb = n1789_o;
+  assign dev_15_req_o_rw = n1790_o;
+  assign dev_15_req_o_src = n1791_o;
+  assign dev_15_req_o_priv = n1792_o;
+  assign dev_15_req_o_amo = n1793_o;
+  assign dev_15_req_o_amoop = n1794_o;
+  assign dev_15_req_o_fence = n1795_o;
+  assign dev_15_req_o_sleep = n1796_o;
+  assign dev_15_req_o_debug = n1797_o;
+  assign dev_16_req_o_addr = n1800_o;
+  assign dev_16_req_o_data = n1801_o;
+  assign dev_16_req_o_ben = n1802_o;
+  assign dev_16_req_o_stb = n1803_o;
+  assign dev_16_req_o_rw = n1804_o;
+  assign dev_16_req_o_src = n1805_o;
+  assign dev_16_req_o_priv = n1806_o;
+  assign dev_16_req_o_amo = n1807_o;
+  assign dev_16_req_o_amoop = n1808_o;
+  assign dev_16_req_o_fence = n1809_o;
+  assign dev_16_req_o_sleep = n1810_o;
+  assign dev_16_req_o_debug = n1811_o;
+  assign dev_17_req_o_addr = n1814_o;
+  assign dev_17_req_o_data = n1815_o;
+  assign dev_17_req_o_ben = n1816_o;
+  assign dev_17_req_o_stb = n1817_o;
+  assign dev_17_req_o_rw = n1818_o;
+  assign dev_17_req_o_src = n1819_o;
+  assign dev_17_req_o_priv = n1820_o;
+  assign dev_17_req_o_amo = n1821_o;
+  assign dev_17_req_o_amoop = n1822_o;
+  assign dev_17_req_o_fence = n1823_o;
+  assign dev_17_req_o_sleep = n1824_o;
+  assign dev_17_req_o_debug = n1825_o;
+  assign dev_18_req_o_addr = n1828_o;
+  assign dev_18_req_o_data = n1829_o;
+  assign dev_18_req_o_ben = n1830_o;
+  assign dev_18_req_o_stb = n1831_o;
+  assign dev_18_req_o_rw = n1832_o;
+  assign dev_18_req_o_src = n1833_o;
+  assign dev_18_req_o_priv = n1834_o;
+  assign dev_18_req_o_amo = n1835_o;
+  assign dev_18_req_o_amoop = n1836_o;
+  assign dev_18_req_o_fence = n1837_o;
+  assign dev_18_req_o_sleep = n1838_o;
+  assign dev_18_req_o_debug = n1839_o;
+  assign dev_19_req_o_addr = n1842_o;
+  assign dev_19_req_o_data = n1843_o;
+  assign dev_19_req_o_ben = n1844_o;
+  assign dev_19_req_o_stb = n1845_o;
+  assign dev_19_req_o_rw = n1846_o;
+  assign dev_19_req_o_src = n1847_o;
+  assign dev_19_req_o_priv = n1848_o;
+  assign dev_19_req_o_amo = n1849_o;
+  assign dev_19_req_o_amoop = n1850_o;
+  assign dev_19_req_o_fence = n1851_o;
+  assign dev_19_req_o_sleep = n1852_o;
+  assign dev_19_req_o_debug = n1853_o;
+  assign dev_20_req_o_addr = n1856_o;
+  assign dev_20_req_o_data = n1857_o;
+  assign dev_20_req_o_ben = n1858_o;
+  assign dev_20_req_o_stb = n1859_o;
+  assign dev_20_req_o_rw = n1860_o;
+  assign dev_20_req_o_src = n1861_o;
+  assign dev_20_req_o_priv = n1862_o;
+  assign dev_20_req_o_amo = n1863_o;
+  assign dev_20_req_o_amoop = n1864_o;
+  assign dev_20_req_o_fence = n1865_o;
+  assign dev_20_req_o_sleep = n1866_o;
+  assign dev_20_req_o_debug = n1867_o;
+  assign dev_21_req_o_addr = n1870_o;
+  assign dev_21_req_o_data = n1871_o;
+  assign dev_21_req_o_ben = n1872_o;
+  assign dev_21_req_o_stb = n1873_o;
+  assign dev_21_req_o_rw = n1874_o;
+  assign dev_21_req_o_src = n1875_o;
+  assign dev_21_req_o_priv = n1876_o;
+  assign dev_21_req_o_amo = n1877_o;
+  assign dev_21_req_o_amoop = n1878_o;
+  assign dev_21_req_o_fence = n1879_o;
+  assign dev_21_req_o_sleep = n1880_o;
+  assign dev_21_req_o_debug = n1881_o;
+  assign dev_22_req_o_addr = n1884_o;
+  assign dev_22_req_o_data = n1885_o;
+  assign dev_22_req_o_ben = n1886_o;
+  assign dev_22_req_o_stb = n1887_o;
+  assign dev_22_req_o_rw = n1888_o;
+  assign dev_22_req_o_src = n1889_o;
+  assign dev_22_req_o_priv = n1890_o;
+  assign dev_22_req_o_amo = n1891_o;
+  assign dev_22_req_o_amoop = n1892_o;
+  assign dev_22_req_o_fence = n1893_o;
+  assign dev_22_req_o_sleep = n1894_o;
+  assign dev_22_req_o_debug = n1895_o;
+  assign dev_23_req_o_addr = n1898_o;
+  assign dev_23_req_o_data = n1899_o;
+  assign dev_23_req_o_ben = n1900_o;
+  assign dev_23_req_o_stb = n1901_o;
+  assign dev_23_req_o_rw = n1902_o;
+  assign dev_23_req_o_src = n1903_o;
+  assign dev_23_req_o_priv = n1904_o;
+  assign dev_23_req_o_amo = n1905_o;
+  assign dev_23_req_o_amoop = n1906_o;
+  assign dev_23_req_o_fence = n1907_o;
+  assign dev_23_req_o_sleep = n1908_o;
+  assign dev_23_req_o_debug = n1909_o;
+  assign dev_24_req_o_addr = n1912_o;
+  assign dev_24_req_o_data = n1913_o;
+  assign dev_24_req_o_ben = n1914_o;
+  assign dev_24_req_o_stb = n1915_o;
+  assign dev_24_req_o_rw = n1916_o;
+  assign dev_24_req_o_src = n1917_o;
+  assign dev_24_req_o_priv = n1918_o;
+  assign dev_24_req_o_amo = n1919_o;
+  assign dev_24_req_o_amoop = n1920_o;
+  assign dev_24_req_o_fence = n1921_o;
+  assign dev_24_req_o_sleep = n1922_o;
+  assign dev_24_req_o_debug = n1923_o;
+  assign dev_25_req_o_addr = n1926_o;
+  assign dev_25_req_o_data = n1927_o;
+  assign dev_25_req_o_ben = n1928_o;
+  assign dev_25_req_o_stb = n1929_o;
+  assign dev_25_req_o_rw = n1930_o;
+  assign dev_25_req_o_src = n1931_o;
+  assign dev_25_req_o_priv = n1932_o;
+  assign dev_25_req_o_amo = n1933_o;
+  assign dev_25_req_o_amoop = n1934_o;
+  assign dev_25_req_o_fence = n1935_o;
+  assign dev_25_req_o_sleep = n1936_o;
+  assign dev_25_req_o_debug = n1937_o;
+  assign dev_26_req_o_addr = n1940_o;
+  assign dev_26_req_o_data = n1941_o;
+  assign dev_26_req_o_ben = n1942_o;
+  assign dev_26_req_o_stb = n1943_o;
+  assign dev_26_req_o_rw = n1944_o;
+  assign dev_26_req_o_src = n1945_o;
+  assign dev_26_req_o_priv = n1946_o;
+  assign dev_26_req_o_amo = n1947_o;
+  assign dev_26_req_o_amoop = n1948_o;
+  assign dev_26_req_o_fence = n1949_o;
+  assign dev_26_req_o_sleep = n1950_o;
+  assign dev_26_req_o_debug = n1951_o;
+  assign dev_27_req_o_addr = n1954_o;
+  assign dev_27_req_o_data = n1955_o;
+  assign dev_27_req_o_ben = n1956_o;
+  assign dev_27_req_o_stb = n1957_o;
+  assign dev_27_req_o_rw = n1958_o;
+  assign dev_27_req_o_src = n1959_o;
+  assign dev_27_req_o_priv = n1960_o;
+  assign dev_27_req_o_amo = n1961_o;
+  assign dev_27_req_o_amoop = n1962_o;
+  assign dev_27_req_o_fence = n1963_o;
+  assign dev_27_req_o_sleep = n1964_o;
+  assign dev_27_req_o_debug = n1965_o;
+  assign dev_28_req_o_addr = n1968_o;
+  assign dev_28_req_o_data = n1969_o;
+  assign dev_28_req_o_ben = n1970_o;
+  assign dev_28_req_o_stb = n1971_o;
+  assign dev_28_req_o_rw = n1972_o;
+  assign dev_28_req_o_src = n1973_o;
+  assign dev_28_req_o_priv = n1974_o;
+  assign dev_28_req_o_amo = n1975_o;
+  assign dev_28_req_o_amoop = n1976_o;
+  assign dev_28_req_o_fence = n1977_o;
+  assign dev_28_req_o_sleep = n1978_o;
+  assign dev_28_req_o_debug = n1979_o;
+  assign dev_29_req_o_addr = n1982_o;
+  assign dev_29_req_o_data = n1983_o;
+  assign dev_29_req_o_ben = n1984_o;
+  assign dev_29_req_o_stb = n1985_o;
+  assign dev_29_req_o_rw = n1986_o;
+  assign dev_29_req_o_src = n1987_o;
+  assign dev_29_req_o_priv = n1988_o;
+  assign dev_29_req_o_amo = n1989_o;
+  assign dev_29_req_o_amoop = n1990_o;
+  assign dev_29_req_o_fence = n1991_o;
+  assign dev_29_req_o_sleep = n1992_o;
+  assign dev_29_req_o_debug = n1993_o;
+  assign dev_30_req_o_addr = n1996_o;
+  assign dev_30_req_o_data = n1997_o;
+  assign dev_30_req_o_ben = n1998_o;
+  assign dev_30_req_o_stb = n1999_o;
+  assign dev_30_req_o_rw = n2000_o;
+  assign dev_30_req_o_src = n2001_o;
+  assign dev_30_req_o_priv = n2002_o;
+  assign dev_30_req_o_amo = n2003_o;
+  assign dev_30_req_o_amoop = n2004_o;
+  assign dev_30_req_o_fence = n2005_o;
+  assign dev_30_req_o_sleep = n2006_o;
+  assign dev_30_req_o_debug = n2007_o;
+  assign dev_31_req_o_addr = n2010_o;
+  assign dev_31_req_o_data = n2011_o;
+  assign dev_31_req_o_ben = n2012_o;
+  assign dev_31_req_o_stb = n2013_o;
+  assign dev_31_req_o_rw = n2014_o;
+  assign dev_31_req_o_src = n2015_o;
+  assign dev_31_req_o_priv = n2016_o;
+  assign dev_31_req_o_amo = n2017_o;
+  assign dev_31_req_o_amoop = n2018_o;
+  assign dev_31_req_o_fence = n2019_o;
+  assign dev_31_req_o_sleep = n2020_o;
+  assign dev_31_req_o_debug = n2021_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:357:5  */
+  assign n1570_o = {main_req_i_debug, main_req_i_sleep, main_req_i_fence, main_req_i_amoop, main_req_i_amo, main_req_i_priv, main_req_i_src, main_req_i_rw, main_req_i_stb, main_req_i_ben, main_req_i_data, main_req_i_addr};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:353:5  */
+  assign n1572_o = neorv32_bus_reg_inst_n2023[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:351:5  */
+  assign n1573_o = neorv32_bus_reg_inst_n2023[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:349:5  */
+  assign n1574_o = neorv32_bus_reg_inst_n2023[33];
+  assign n1576_o = n2046_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n1577_o = n2046_o[63:32];
+  assign n1578_o = n2046_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n1579_o = n2046_o[68];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n1580_o = n2046_o[69];
+  assign n1581_o = n2046_o[70];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n1582_o = n2046_o[71];
+  assign n1583_o = n2046_o[72];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1055:14  */
+  assign n1584_o = n2046_o[76:73];
+  assign n1585_o = n2046_o[77];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n1586_o = n2046_o[78];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:743:12  */
+  assign n1587_o = n2046_o[79];
+  assign n1588_o = {dev_00_rsp_i_err, dev_00_rsp_i_ack, dev_00_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:452:3  */
+  assign n1590_o = n2047_o[31:0];
+  assign n1591_o = n2047_o[63:32];
+  assign n1592_o = n2047_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:430:3  */
+  assign n1593_o = n2047_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:431:14  */
+  assign n1594_o = n2047_o[69];
+  assign n1595_o = n2047_o[70];
+  assign n1596_o = n2047_o[71];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:418:3  */
+  assign n1597_o = n2047_o[72];
+  assign n1598_o = n2047_o[76:73];
+  assign n1599_o = n2047_o[77];
+  assign n1600_o = n2047_o[78];
+  assign n1601_o = n2047_o[79];
+  assign n1602_o = {dev_01_rsp_i_err, dev_01_rsp_i_ack, dev_01_rsp_i_data};
+  assign n1604_o = n2048_o[31:0];
+  assign n1605_o = n2048_o[63:32];
+  assign n1606_o = n2048_o[67:64];
+  assign n1607_o = n2048_o[68];
+  assign n1608_o = n2048_o[69];
+  assign n1609_o = n2048_o[70];
+  assign n1610_o = n2048_o[71];
+  assign n1611_o = n2048_o[72];
+  assign n1612_o = n2048_o[76:73];
+  assign n1613_o = n2048_o[77];
+  assign n1614_o = n2048_o[78];
+  assign n1615_o = n2048_o[79];
+  assign n1616_o = {dev_02_rsp_i_err, dev_02_rsp_i_ack, dev_02_rsp_i_data};
+  assign n1618_o = n2049_o[31:0];
+  assign n1619_o = n2049_o[63:32];
+  assign n1620_o = n2049_o[67:64];
+  assign n1621_o = n2049_o[68];
+  assign n1622_o = n2049_o[69];
+  assign n1623_o = n2049_o[70];
+  assign n1624_o = n2049_o[71];
+  assign n1625_o = n2049_o[72];
+  assign n1626_o = n2049_o[76:73];
+  assign n1627_o = n2049_o[77];
+  assign n1628_o = n2049_o[78];
+  assign n1629_o = n2049_o[79];
+  assign n1630_o = {dev_03_rsp_i_err, dev_03_rsp_i_ack, dev_03_rsp_i_data};
+  assign n1632_o = n2050_o[31:0];
+  assign n1633_o = n2050_o[63:32];
+  assign n1634_o = n2050_o[67:64];
+  assign n1635_o = n2050_o[68];
+  assign n1636_o = n2050_o[69];
+  assign n1637_o = n2050_o[70];
+  assign n1638_o = n2050_o[71];
+  assign n1639_o = n2050_o[72];
+  assign n1640_o = n2050_o[76:73];
+  assign n1641_o = n2050_o[77];
+  assign n1642_o = n2050_o[78];
+  assign n1643_o = n2050_o[79];
+  assign n1644_o = {dev_04_rsp_i_err, dev_04_rsp_i_ack, dev_04_rsp_i_data};
+  assign n1646_o = n2051_o[31:0];
+  assign n1647_o = n2051_o[63:32];
+  assign n1648_o = n2051_o[67:64];
+  assign n1649_o = n2051_o[68];
+  assign n1650_o = n2051_o[69];
+  assign n1651_o = n2051_o[70];
+  assign n1652_o = n2051_o[71];
+  assign n1653_o = n2051_o[72];
+  assign n1654_o = n2051_o[76:73];
+  assign n1655_o = n2051_o[77];
+  assign n1656_o = n2051_o[78];
+  assign n1657_o = n2051_o[79];
+  assign n1658_o = {dev_05_rsp_i_err, dev_05_rsp_i_ack, dev_05_rsp_i_data};
+  assign n1660_o = n2052_o[31:0];
+  assign n1661_o = n2052_o[63:32];
+  assign n1662_o = n2052_o[67:64];
+  assign n1663_o = n2052_o[68];
+  assign n1664_o = n2052_o[69];
+  assign n1665_o = n2052_o[70];
+  assign n1666_o = n2052_o[71];
+  assign n1667_o = n2052_o[72];
+  assign n1668_o = n2052_o[76:73];
+  assign n1669_o = n2052_o[77];
+  assign n1670_o = n2052_o[78];
+  assign n1671_o = n2052_o[79];
+  assign n1672_o = {dev_06_rsp_i_err, dev_06_rsp_i_ack, dev_06_rsp_i_data};
+  assign n1674_o = n2053_o[31:0];
+  assign n1675_o = n2053_o[63:32];
+  assign n1676_o = n2053_o[67:64];
+  assign n1677_o = n2053_o[68];
+  assign n1678_o = n2053_o[69];
+  assign n1679_o = n2053_o[70];
+  assign n1680_o = n2053_o[71];
+  assign n1681_o = n2053_o[72];
+  assign n1682_o = n2053_o[76:73];
+  assign n1683_o = n2053_o[77];
+  assign n1684_o = n2053_o[78];
+  assign n1685_o = n2053_o[79];
+  assign n1686_o = {dev_07_rsp_i_err, dev_07_rsp_i_ack, dev_07_rsp_i_data};
+  assign n1688_o = n2054_o[31:0];
+  assign n1689_o = n2054_o[63:32];
+  assign n1690_o = n2054_o[67:64];
+  assign n1691_o = n2054_o[68];
+  assign n1692_o = n2054_o[69];
+  assign n1693_o = n2054_o[70];
+  assign n1694_o = n2054_o[71];
+  assign n1695_o = n2054_o[72];
+  assign n1696_o = n2054_o[76:73];
+  assign n1697_o = n2054_o[77];
+  assign n1698_o = n2054_o[78];
+  assign n1699_o = n2054_o[79];
+  assign n1700_o = {dev_08_rsp_i_err, dev_08_rsp_i_ack, dev_08_rsp_i_data};
+  assign n1702_o = n2055_o[31:0];
+  assign n1703_o = n2055_o[63:32];
+  assign n1704_o = n2055_o[67:64];
+  assign n1705_o = n2055_o[68];
+  assign n1706_o = n2055_o[69];
+  assign n1707_o = n2055_o[70];
+  assign n1708_o = n2055_o[71];
+  assign n1709_o = n2055_o[72];
+  assign n1710_o = n2055_o[76:73];
+  assign n1711_o = n2055_o[77];
+  assign n1712_o = n2055_o[78];
+  assign n1713_o = n2055_o[79];
+  assign n1714_o = {dev_09_rsp_i_err, dev_09_rsp_i_ack, dev_09_rsp_i_data};
+  assign n1716_o = n2056_o[31:0];
+  assign n1717_o = n2056_o[63:32];
+  assign n1718_o = n2056_o[67:64];
+  assign n1719_o = n2056_o[68];
+  assign n1720_o = n2056_o[69];
+  assign n1721_o = n2056_o[70];
+  assign n1722_o = n2056_o[71];
+  assign n1723_o = n2056_o[72];
+  assign n1724_o = n2056_o[76:73];
+  assign n1725_o = n2056_o[77];
+  assign n1726_o = n2056_o[78];
+  assign n1727_o = n2056_o[79];
+  assign n1728_o = {dev_10_rsp_i_err, dev_10_rsp_i_ack, dev_10_rsp_i_data};
+  assign n1730_o = n2057_o[31:0];
+  assign n1731_o = n2057_o[63:32];
+  assign n1732_o = n2057_o[67:64];
+  assign n1733_o = n2057_o[68];
+  assign n1734_o = n2057_o[69];
+  assign n1735_o = n2057_o[70];
+  assign n1736_o = n2057_o[71];
+  assign n1737_o = n2057_o[72];
+  assign n1738_o = n2057_o[76:73];
+  assign n1739_o = n2057_o[77];
+  assign n1740_o = n2057_o[78];
+  assign n1741_o = n2057_o[79];
+  assign n1742_o = {dev_11_rsp_i_err, dev_11_rsp_i_ack, dev_11_rsp_i_data};
+  assign n1744_o = n2058_o[31:0];
+  assign n1745_o = n2058_o[63:32];
+  assign n1746_o = n2058_o[67:64];
+  assign n1747_o = n2058_o[68];
+  assign n1748_o = n2058_o[69];
+  assign n1749_o = n2058_o[70];
+  assign n1750_o = n2058_o[71];
+  assign n1751_o = n2058_o[72];
+  assign n1752_o = n2058_o[76:73];
+  assign n1753_o = n2058_o[77];
+  assign n1754_o = n2058_o[78];
+  assign n1755_o = n2058_o[79];
+  assign n1756_o = {dev_12_rsp_i_err, dev_12_rsp_i_ack, dev_12_rsp_i_data};
+  assign n1758_o = n2059_o[31:0];
+  assign n1759_o = n2059_o[63:32];
+  assign n1760_o = n2059_o[67:64];
+  assign n1761_o = n2059_o[68];
+  assign n1762_o = n2059_o[69];
+  assign n1763_o = n2059_o[70];
+  assign n1764_o = n2059_o[71];
+  assign n1765_o = n2059_o[72];
+  assign n1766_o = n2059_o[76:73];
+  assign n1767_o = n2059_o[77];
+  assign n1768_o = n2059_o[78];
+  assign n1769_o = n2059_o[79];
+  assign n1770_o = {dev_13_rsp_i_err, dev_13_rsp_i_ack, dev_13_rsp_i_data};
+  assign n1772_o = n2060_o[31:0];
+  assign n1773_o = n2060_o[63:32];
+  assign n1774_o = n2060_o[67:64];
+  assign n1775_o = n2060_o[68];
+  assign n1776_o = n2060_o[69];
+  assign n1777_o = n2060_o[70];
+  assign n1778_o = n2060_o[71];
+  assign n1779_o = n2060_o[72];
+  assign n1780_o = n2060_o[76:73];
+  assign n1781_o = n2060_o[77];
+  assign n1782_o = n2060_o[78];
+  assign n1783_o = n2060_o[79];
+  assign n1784_o = {dev_14_rsp_i_err, dev_14_rsp_i_ack, dev_14_rsp_i_data};
+  assign n1786_o = n2061_o[31:0];
+  assign n1787_o = n2061_o[63:32];
+  assign n1788_o = n2061_o[67:64];
+  assign n1789_o = n2061_o[68];
+  assign n1790_o = n2061_o[69];
+  assign n1791_o = n2061_o[70];
+  assign n1792_o = n2061_o[71];
+  assign n1793_o = n2061_o[72];
+  assign n1794_o = n2061_o[76:73];
+  assign n1795_o = n2061_o[77];
+  assign n1796_o = n2061_o[78];
+  assign n1797_o = n2061_o[79];
+  assign n1798_o = {dev_15_rsp_i_err, dev_15_rsp_i_ack, dev_15_rsp_i_data};
+  assign n1800_o = n2062_o[31:0];
+  assign n1801_o = n2062_o[63:32];
+  assign n1802_o = n2062_o[67:64];
+  assign n1803_o = n2062_o[68];
+  assign n1804_o = n2062_o[69];
+  assign n1805_o = n2062_o[70];
+  assign n1806_o = n2062_o[71];
+  assign n1807_o = n2062_o[72];
+  assign n1808_o = n2062_o[76:73];
+  assign n1809_o = n2062_o[77];
+  assign n1810_o = n2062_o[78];
+  assign n1811_o = n2062_o[79];
+  assign n1812_o = {dev_16_rsp_i_err, dev_16_rsp_i_ack, dev_16_rsp_i_data};
+  assign n1814_o = n2063_o[31:0];
+  assign n1815_o = n2063_o[63:32];
+  assign n1816_o = n2063_o[67:64];
+  assign n1817_o = n2063_o[68];
+  assign n1818_o = n2063_o[69];
+  assign n1819_o = n2063_o[70];
+  assign n1820_o = n2063_o[71];
+  assign n1821_o = n2063_o[72];
+  assign n1822_o = n2063_o[76:73];
+  assign n1823_o = n2063_o[77];
+  assign n1824_o = n2063_o[78];
+  assign n1825_o = n2063_o[79];
+  assign n1826_o = {dev_17_rsp_i_err, dev_17_rsp_i_ack, dev_17_rsp_i_data};
+  assign n1828_o = n2064_o[31:0];
+  assign n1829_o = n2064_o[63:32];
+  assign n1830_o = n2064_o[67:64];
+  assign n1831_o = n2064_o[68];
+  assign n1832_o = n2064_o[69];
+  assign n1833_o = n2064_o[70];
+  assign n1834_o = n2064_o[71];
+  assign n1835_o = n2064_o[72];
+  assign n1836_o = n2064_o[76:73];
+  assign n1837_o = n2064_o[77];
+  assign n1838_o = n2064_o[78];
+  assign n1839_o = n2064_o[79];
+  assign n1840_o = {dev_18_rsp_i_err, dev_18_rsp_i_ack, dev_18_rsp_i_data};
+  assign n1842_o = n2065_o[31:0];
+  assign n1843_o = n2065_o[63:32];
+  assign n1844_o = n2065_o[67:64];
+  assign n1845_o = n2065_o[68];
+  assign n1846_o = n2065_o[69];
+  assign n1847_o = n2065_o[70];
+  assign n1848_o = n2065_o[71];
+  assign n1849_o = n2065_o[72];
+  assign n1850_o = n2065_o[76:73];
+  assign n1851_o = n2065_o[77];
+  assign n1852_o = n2065_o[78];
+  assign n1853_o = n2065_o[79];
+  assign n1854_o = {dev_19_rsp_i_err, dev_19_rsp_i_ack, dev_19_rsp_i_data};
+  assign n1856_o = n2066_o[31:0];
+  assign n1857_o = n2066_o[63:32];
+  assign n1858_o = n2066_o[67:64];
+  assign n1859_o = n2066_o[68];
+  assign n1860_o = n2066_o[69];
+  assign n1861_o = n2066_o[70];
+  assign n1862_o = n2066_o[71];
+  assign n1863_o = n2066_o[72];
+  assign n1864_o = n2066_o[76:73];
+  assign n1865_o = n2066_o[77];
+  assign n1866_o = n2066_o[78];
+  assign n1867_o = n2066_o[79];
+  assign n1868_o = {dev_20_rsp_i_err, dev_20_rsp_i_ack, dev_20_rsp_i_data};
+  assign n1870_o = n2067_o[31:0];
+  assign n1871_o = n2067_o[63:32];
+  assign n1872_o = n2067_o[67:64];
+  assign n1873_o = n2067_o[68];
+  assign n1874_o = n2067_o[69];
+  assign n1875_o = n2067_o[70];
+  assign n1876_o = n2067_o[71];
+  assign n1877_o = n2067_o[72];
+  assign n1878_o = n2067_o[76:73];
+  assign n1879_o = n2067_o[77];
+  assign n1880_o = n2067_o[78];
+  assign n1881_o = n2067_o[79];
+  assign n1882_o = {dev_21_rsp_i_err, dev_21_rsp_i_ack, dev_21_rsp_i_data};
+  assign n1884_o = n2068_o[31:0];
+  assign n1885_o = n2068_o[63:32];
+  assign n1886_o = n2068_o[67:64];
+  assign n1887_o = n2068_o[68];
+  assign n1888_o = n2068_o[69];
+  assign n1889_o = n2068_o[70];
+  assign n1890_o = n2068_o[71];
+  assign n1891_o = n2068_o[72];
+  assign n1892_o = n2068_o[76:73];
+  assign n1893_o = n2068_o[77];
+  assign n1894_o = n2068_o[78];
+  assign n1895_o = n2068_o[79];
+  assign n1896_o = {dev_22_rsp_i_err, dev_22_rsp_i_ack, dev_22_rsp_i_data};
+  assign n1898_o = n2069_o[31:0];
+  assign n1899_o = n2069_o[63:32];
+  assign n1900_o = n2069_o[67:64];
+  assign n1901_o = n2069_o[68];
+  assign n1902_o = n2069_o[69];
+  assign n1903_o = n2069_o[70];
+  assign n1904_o = n2069_o[71];
+  assign n1905_o = n2069_o[72];
+  assign n1906_o = n2069_o[76:73];
+  assign n1907_o = n2069_o[77];
+  assign n1908_o = n2069_o[78];
+  assign n1909_o = n2069_o[79];
+  assign n1910_o = {dev_23_rsp_i_err, dev_23_rsp_i_ack, dev_23_rsp_i_data};
+  assign n1912_o = n2070_o[31:0];
+  assign n1913_o = n2070_o[63:32];
+  assign n1914_o = n2070_o[67:64];
+  assign n1915_o = n2070_o[68];
+  assign n1916_o = n2070_o[69];
+  assign n1917_o = n2070_o[70];
+  assign n1918_o = n2070_o[71];
+  assign n1919_o = n2070_o[72];
+  assign n1920_o = n2070_o[76:73];
+  assign n1921_o = n2070_o[77];
+  assign n1922_o = n2070_o[78];
+  assign n1923_o = n2070_o[79];
+  assign n1924_o = {dev_24_rsp_i_err, dev_24_rsp_i_ack, dev_24_rsp_i_data};
+  assign n1926_o = n2071_o[31:0];
+  assign n1927_o = n2071_o[63:32];
+  assign n1928_o = n2071_o[67:64];
+  assign n1929_o = n2071_o[68];
+  assign n1930_o = n2071_o[69];
+  assign n1931_o = n2071_o[70];
+  assign n1932_o = n2071_o[71];
+  assign n1933_o = n2071_o[72];
+  assign n1934_o = n2071_o[76:73];
+  assign n1935_o = n2071_o[77];
+  assign n1936_o = n2071_o[78];
+  assign n1937_o = n2071_o[79];
+  assign n1938_o = {dev_25_rsp_i_err, dev_25_rsp_i_ack, dev_25_rsp_i_data};
+  assign n1940_o = n2072_o[31:0];
+  assign n1941_o = n2072_o[63:32];
+  assign n1942_o = n2072_o[67:64];
+  assign n1943_o = n2072_o[68];
+  assign n1944_o = n2072_o[69];
+  assign n1945_o = n2072_o[70];
+  assign n1946_o = n2072_o[71];
+  assign n1947_o = n2072_o[72];
+  assign n1948_o = n2072_o[76:73];
+  assign n1949_o = n2072_o[77];
+  assign n1950_o = n2072_o[78];
+  assign n1951_o = n2072_o[79];
+  assign n1952_o = {dev_26_rsp_i_err, dev_26_rsp_i_ack, dev_26_rsp_i_data};
+  assign n1954_o = n2073_o[31:0];
+  assign n1955_o = n2073_o[63:32];
+  assign n1956_o = n2073_o[67:64];
+  assign n1957_o = n2073_o[68];
+  assign n1958_o = n2073_o[69];
+  assign n1959_o = n2073_o[70];
+  assign n1960_o = n2073_o[71];
+  assign n1961_o = n2073_o[72];
+  assign n1962_o = n2073_o[76:73];
+  assign n1963_o = n2073_o[77];
+  assign n1964_o = n2073_o[78];
+  assign n1965_o = n2073_o[79];
+  assign n1966_o = {dev_27_rsp_i_err, dev_27_rsp_i_ack, dev_27_rsp_i_data};
+  assign n1968_o = n2074_o[31:0];
+  assign n1969_o = n2074_o[63:32];
+  assign n1970_o = n2074_o[67:64];
+  assign n1971_o = n2074_o[68];
+  assign n1972_o = n2074_o[69];
+  assign n1973_o = n2074_o[70];
+  assign n1974_o = n2074_o[71];
+  assign n1975_o = n2074_o[72];
+  assign n1976_o = n2074_o[76:73];
+  assign n1977_o = n2074_o[77];
+  assign n1978_o = n2074_o[78];
+  assign n1979_o = n2074_o[79];
+  assign n1980_o = {dev_28_rsp_i_err, dev_28_rsp_i_ack, dev_28_rsp_i_data};
+  assign n1982_o = n2075_o[31:0];
+  assign n1983_o = n2075_o[63:32];
+  assign n1984_o = n2075_o[67:64];
+  assign n1985_o = n2075_o[68];
+  assign n1986_o = n2075_o[69];
+  assign n1987_o = n2075_o[70];
+  assign n1988_o = n2075_o[71];
+  assign n1989_o = n2075_o[72];
+  assign n1990_o = n2075_o[76:73];
+  assign n1991_o = n2075_o[77];
+  assign n1992_o = n2075_o[78];
+  assign n1993_o = n2075_o[79];
+  assign n1994_o = {dev_29_rsp_i_err, dev_29_rsp_i_ack, dev_29_rsp_i_data};
+  assign n1996_o = n2076_o[31:0];
+  assign n1997_o = n2076_o[63:32];
+  assign n1998_o = n2076_o[67:64];
+  assign n1999_o = n2076_o[68];
+  assign n2000_o = n2076_o[69];
+  assign n2001_o = n2076_o[70];
+  assign n2002_o = n2076_o[71];
+  assign n2003_o = n2076_o[72];
+  assign n2004_o = n2076_o[76:73];
+  assign n2005_o = n2076_o[77];
+  assign n2006_o = n2076_o[78];
+  assign n2007_o = n2076_o[79];
+  assign n2008_o = {dev_30_rsp_i_err, dev_30_rsp_i_ack, dev_30_rsp_i_data};
+  assign n2010_o = n2077_o[31:0];
+  assign n2011_o = n2077_o[63:32];
+  assign n2012_o = n2077_o[67:64];
+  assign n2013_o = n2077_o[68];
+  assign n2014_o = n2077_o[69];
+  assign n2015_o = n2077_o[70];
+  assign n2016_o = n2077_o[71];
+  assign n2017_o = n2077_o[72];
+  assign n2018_o = n2077_o[76:73];
+  assign n2019_o = n2077_o[77];
+  assign n2020_o = n2077_o[78];
+  assign n2021_o = n2077_o[79];
+  assign n2022_o = {dev_31_rsp_i_err, dev_31_rsp_i_ack, dev_31_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:631:10  */
+  assign dev_req = n2137_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:632:10  */
+  assign dev_rsp = n2138_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:635:10  */
+  assign main_req = neorv32_bus_reg_inst_n2024; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:636:10  */
+  assign main_rsp = n2134_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:653:21  */
+  assign neorv32_bus_reg_inst_n2023 = n2037_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:654:21  */
+  assign neorv32_bus_reg_inst_n2024 = n2039_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:642:3  */
+  neorv32_bus_reg_9159cb8bcee7fcb95582f140960cdae72788d326 neorv32_bus_reg_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_i),
+    .host_req_i_addr(n2025_o),
+    .host_req_i_data(n2026_o),
+    .host_req_i_ben(n2027_o),
+    .host_req_i_stb(n2028_o),
+    .host_req_i_rw(n2029_o),
+    .host_req_i_src(n2030_o),
+    .host_req_i_priv(n2031_o),
+    .host_req_i_amo(n2032_o),
+    .host_req_i_amoop(n2033_o),
+    .host_req_i_fence(n2034_o),
+    .host_req_i_sleep(n2035_o),
+    .host_req_i_debug(n2036_o),
+    .device_rsp_i_data(n2041_o),
+    .device_rsp_i_ack(n2042_o),
+    .device_rsp_i_err(n2043_o),
+    .host_rsp_o_data(neorv32_bus_reg_inst_host_rsp_o_data),
+    .host_rsp_o_ack(neorv32_bus_reg_inst_host_rsp_o_ack),
+    .host_rsp_o_err(neorv32_bus_reg_inst_host_rsp_o_err),
+    .device_req_o_addr(neorv32_bus_reg_inst_device_req_o_addr),
+    .device_req_o_data(neorv32_bus_reg_inst_device_req_o_data),
+    .device_req_o_ben(neorv32_bus_reg_inst_device_req_o_ben),
+    .device_req_o_stb(neorv32_bus_reg_inst_device_req_o_stb),
+    .device_req_o_rw(neorv32_bus_reg_inst_device_req_o_rw),
+    .device_req_o_src(neorv32_bus_reg_inst_device_req_o_src),
+    .device_req_o_priv(neorv32_bus_reg_inst_device_req_o_priv),
+    .device_req_o_amo(neorv32_bus_reg_inst_device_req_o_amo),
+    .device_req_o_amoop(neorv32_bus_reg_inst_device_req_o_amoop),
+    .device_req_o_fence(neorv32_bus_reg_inst_device_req_o_fence),
+    .device_req_o_sleep(neorv32_bus_reg_inst_device_req_o_sleep),
+    .device_req_o_debug(neorv32_bus_reg_inst_device_req_o_debug));
+  assign n2025_o = n1570_o[31:0];
+  assign n2026_o = n1570_o[63:32];
+  assign n2027_o = n1570_o[67:64];
+  assign n2028_o = n1570_o[68];
+  assign n2029_o = n1570_o[69];
+  assign n2030_o = n1570_o[70];
+  assign n2031_o = n1570_o[71];
+  assign n2032_o = n1570_o[72];
+  assign n2033_o = n1570_o[76:73];
+  assign n2034_o = n1570_o[77];
+  assign n2035_o = n1570_o[78];
+  assign n2036_o = n1570_o[79];
+  assign n2037_o = {neorv32_bus_reg_inst_host_rsp_o_err, neorv32_bus_reg_inst_host_rsp_o_ack, neorv32_bus_reg_inst_host_rsp_o_data};
+  assign n2039_o = {neorv32_bus_reg_inst_device_req_o_debug, neorv32_bus_reg_inst_device_req_o_sleep, neorv32_bus_reg_inst_device_req_o_fence, neorv32_bus_reg_inst_device_req_o_amoop, neorv32_bus_reg_inst_device_req_o_amo, neorv32_bus_reg_inst_device_req_o_priv, neorv32_bus_reg_inst_device_req_o_src, neorv32_bus_reg_inst_device_req_o_rw, neorv32_bus_reg_inst_device_req_o_stb, neorv32_bus_reg_inst_device_req_o_ben, neorv32_bus_reg_inst_device_req_o_data, neorv32_bus_reg_inst_device_req_o_addr};
+  assign n2041_o = main_rsp[31:0];
+  assign n2042_o = main_rsp[32];
+  assign n2043_o = main_rsp[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:661:26  */
+  assign n2046_o = dev_req[2559:2480];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:662:26  */
+  assign n2047_o = dev_req[2479:2400];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:663:26  */
+  assign n2048_o = dev_req[2399:2320];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:664:26  */
+  assign n2049_o = dev_req[2319:2240];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:665:26  */
+  assign n2050_o = dev_req[2239:2160];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:666:26  */
+  assign n2051_o = dev_req[2159:2080];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:667:26  */
+  assign n2052_o = dev_req[2079:2000];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:668:26  */
+  assign n2053_o = dev_req[1999:1920];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:669:26  */
+  assign n2054_o = dev_req[1919:1840];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:670:26  */
+  assign n2055_o = dev_req[1839:1760];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:671:26  */
+  assign n2056_o = dev_req[1759:1680];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:672:26  */
+  assign n2057_o = dev_req[1679:1600];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:673:26  */
+  assign n2058_o = dev_req[1599:1520];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:674:26  */
+  assign n2059_o = dev_req[1519:1440];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:675:26  */
+  assign n2060_o = dev_req[1439:1360];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:676:26  */
+  assign n2061_o = dev_req[1359:1280];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:677:26  */
+  assign n2062_o = dev_req[1279:1200];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:678:26  */
+  assign n2063_o = dev_req[1199:1120];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:679:26  */
+  assign n2064_o = dev_req[1119:1040];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:680:26  */
+  assign n2065_o = dev_req[1039:960];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:681:26  */
+  assign n2066_o = dev_req[959:880];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:682:26  */
+  assign n2067_o = dev_req[879:800];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:683:26  */
+  assign n2068_o = dev_req[799:720];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:684:26  */
+  assign n2069_o = dev_req[719:640];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:685:26  */
+  assign n2070_o = dev_req[639:560];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:686:26  */
+  assign n2071_o = dev_req[559:480];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:687:26  */
+  assign n2072_o = dev_req[479:400];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:688:26  */
+  assign n2073_o = dev_req[399:320];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:689:26  */
+  assign n2074_o = dev_req[319:240];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:690:26  */
+  assign n2075_o = dev_req[239:160];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:691:26  */
+  assign n2076_o = dev_req[159:80];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:692:26  */
+  assign n2077_o = dev_req[79:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:26  */
+  assign n2079_o = main_req[20:16];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:55  */
+  assign n2081_o = n2079_o == 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:706:38  */
+  assign n2082_o = main_req[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:9  */
+  assign n2084_o = n2081_o ? n2082_o : 1'b0;
+  assign n2085_o = main_req[79:69];
+  assign n2086_o = main_req[67:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:26  */
+  assign n2090_o = main_req[20:16];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:55  */
+  assign n2092_o = n2090_o == 5'b11110;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:706:38  */
+  assign n2093_o = main_req[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:705:9  */
+  assign n2095_o = n2092_o ? n2093_o : 1'b0;
+  assign n2096_o = main_req[79:69];
+  assign n2097_o = main_req[67:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:29  */
+  assign n2102_o = n2101_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:44  */
+  assign n2103_o = dev_rsp[1087:1054];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:48  */
+  assign n2104_o = n2103_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:34  */
+  assign n2105_o = n2102_o | n2104_o;
+  assign n2107_o = n2106_o[33:32];
+  assign n2108_o = {n2107_o, n2105_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:29  */
+  assign n2109_o = n2108_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:44  */
+  assign n2110_o = dev_rsp[1087:1054];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:48  */
+  assign n2111_o = n2110_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:34  */
+  assign n2112_o = n2109_o | n2111_o;
+  assign n2113_o = n2106_o[33];
+  assign n2114_o = {n2113_o, n2112_o, n2105_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:29  */
+  assign n2115_o = n2114_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:44  */
+  assign n2116_o = dev_rsp[1087:1054];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:48  */
+  assign n2117_o = n2116_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:34  */
+  assign n2118_o = n2115_o | n2117_o;
+  assign n2119_o = {n2118_o, n2112_o, n2105_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:29  */
+  assign n2120_o = n2119_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:44  */
+  assign n2121_o = dev_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:48  */
+  assign n2122_o = n2121_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:729:34  */
+  assign n2123_o = n2120_o | n2122_o;
+  assign n2124_o = {n2118_o, n2112_o, n2123_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:29  */
+  assign n2125_o = n2124_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:44  */
+  assign n2126_o = dev_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:48  */
+  assign n2127_o = n2126_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:730:34  */
+  assign n2128_o = n2125_o | n2127_o;
+  assign n2129_o = {n2118_o, n2128_o, n2123_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:29  */
+  assign n2130_o = n2129_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:44  */
+  assign n2131_o = dev_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:48  */
+  assign n2132_o = n2131_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:731:34  */
+  assign n2133_o = n2130_o | n2132_o;
+  assign n2134_o = {n2133_o, n2128_o, n2123_o};
+  assign n2137_o = {n2085_o, n2084_o, n2086_o, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, n2096_o, n2095_o, n2097_o, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000};
+  assign n2138_o = {n1588_o, n1602_o, n1616_o, n1630_o, n1644_o, n1658_o, n1672_o, n1686_o, n1700_o, n1714_o, n1728_o, n1742_o, n1756_o, n1770_o, n1784_o, n1798_o, n1812_o, n1826_o, n1840_o, n1854_o, n1868_o, n1882_o, n1896_o, n1910_o, n1924_o, n1938_o, n1952_o, n1966_o, n1980_o, n1994_o, n2008_o, n2022_o};
+endmodule
+
+module neorv32_bus_gateway_15_524288_262144_268435456_2097152_be8e2975d2b8b8cba73ee62ad20a9c6f36bae27b
+  (input  clk_i,
+   input  rstn_i,
+   input  [31:0] req_i_addr,
+   input  [31:0] req_i_data,
+   input  [3:0] req_i_ben,
+   input  req_i_stb,
+   input  req_i_rw,
+   input  req_i_src,
+   input  req_i_priv,
+   input  req_i_amo,
+   input  [3:0] req_i_amoop,
+   input  req_i_fence,
+   input  req_i_sleep,
+   input  req_i_debug,
+   input  [31:0] a_rsp_i_data,
+   input  a_rsp_i_ack,
+   input  a_rsp_i_err,
+   input  [31:0] b_rsp_i_data,
+   input  b_rsp_i_ack,
+   input  b_rsp_i_err,
+   input  [31:0] c_rsp_i_data,
+   input  c_rsp_i_ack,
+   input  c_rsp_i_err,
+   input  [31:0] d_rsp_i_data,
+   input  d_rsp_i_ack,
+   input  d_rsp_i_err,
+   input  [31:0] x_rsp_i_data,
+   input  x_rsp_i_ack,
+   input  x_rsp_i_err,
+   output [31:0] rsp_o_data,
+   output rsp_o_ack,
+   output rsp_o_err,
+   output [31:0] a_req_o_addr,
+   output [31:0] a_req_o_data,
+   output [3:0] a_req_o_ben,
+   output a_req_o_stb,
+   output a_req_o_rw,
+   output a_req_o_src,
+   output a_req_o_priv,
+   output a_req_o_amo,
+   output [3:0] a_req_o_amoop,
+   output a_req_o_fence,
+   output a_req_o_sleep,
+   output a_req_o_debug,
+   output [31:0] b_req_o_addr,
+   output [31:0] b_req_o_data,
+   output [3:0] b_req_o_ben,
+   output b_req_o_stb,
+   output b_req_o_rw,
+   output b_req_o_src,
+   output b_req_o_priv,
+   output b_req_o_amo,
+   output [3:0] b_req_o_amoop,
+   output b_req_o_fence,
+   output b_req_o_sleep,
+   output b_req_o_debug,
+   output [31:0] c_req_o_addr,
+   output [31:0] c_req_o_data,
+   output [3:0] c_req_o_ben,
+   output c_req_o_stb,
+   output c_req_o_rw,
+   output c_req_o_src,
+   output c_req_o_priv,
+   output c_req_o_amo,
+   output [3:0] c_req_o_amoop,
+   output c_req_o_fence,
+   output c_req_o_sleep,
+   output c_req_o_debug,
+   output [31:0] d_req_o_addr,
+   output [31:0] d_req_o_data,
+   output [3:0] d_req_o_ben,
+   output d_req_o_stb,
+   output d_req_o_rw,
+   output d_req_o_src,
+   output d_req_o_priv,
+   output d_req_o_amo,
+   output [3:0] d_req_o_amoop,
+   output d_req_o_fence,
+   output d_req_o_sleep,
+   output d_req_o_debug,
+   output [31:0] x_req_o_addr,
+   output [31:0] x_req_o_data,
+   output [3:0] x_req_o_ben,
+   output x_req_o_stb,
+   output x_req_o_rw,
+   output x_req_o_src,
+   output x_req_o_priv,
+   output x_req_o_amo,
+   output [3:0] x_req_o_amoop,
+   output x_req_o_fence,
+   output x_req_o_sleep,
+   output x_req_o_debug);
+  wire [79:0] n1346_o;
+  wire [31:0] n1348_o;
+  wire n1349_o;
+  wire n1350_o;
+  wire [31:0] n1352_o;
+  wire [31:0] n1353_o;
+  wire [3:0] n1354_o;
+  wire n1355_o;
+  wire n1356_o;
+  wire n1357_o;
+  wire n1358_o;
+  wire n1359_o;
+  wire [3:0] n1360_o;
+  wire n1361_o;
+  wire n1362_o;
+  wire n1363_o;
+  wire [33:0] n1364_o;
+  wire [31:0] n1366_o;
+  wire [31:0] n1367_o;
+  wire [3:0] n1368_o;
+  wire n1369_o;
+  wire n1370_o;
+  wire n1371_o;
+  wire n1372_o;
+  wire n1373_o;
+  wire [3:0] n1374_o;
+  wire n1375_o;
+  wire n1376_o;
+  wire n1377_o;
+  wire [33:0] n1378_o;
+  wire [31:0] n1380_o;
+  wire [31:0] n1381_o;
+  wire [3:0] n1382_o;
+  wire n1383_o;
+  wire n1384_o;
+  wire n1385_o;
+  wire n1386_o;
+  wire n1387_o;
+  wire [3:0] n1388_o;
+  wire n1389_o;
+  wire n1390_o;
+  wire n1391_o;
+  wire [33:0] n1392_o;
+  wire [31:0] n1394_o;
+  wire [31:0] n1395_o;
+  wire [3:0] n1396_o;
+  wire n1397_o;
+  wire n1398_o;
+  wire n1399_o;
+  wire n1400_o;
+  wire n1401_o;
+  wire [3:0] n1402_o;
+  wire n1403_o;
+  wire n1404_o;
+  wire n1405_o;
+  wire [33:0] n1406_o;
+  wire [31:0] n1408_o;
+  wire [31:0] n1409_o;
+  wire [3:0] n1410_o;
+  wire n1411_o;
+  wire n1412_o;
+  wire n1413_o;
+  wire n1414_o;
+  wire n1415_o;
+  wire [3:0] n1416_o;
+  wire n1417_o;
+  wire n1418_o;
+  wire n1419_o;
+  wire [33:0] n1420_o;
+  wire [4:0] port_sel;
+  wire [399:0] port_req;
+  wire [169:0] port_rsp;
+  wire [33:0] int_rsp;
+  wire [7:0] keeper;
+  wire n1423_o;
+  wire n1427_o;
+  wire n1431_o;
+  wire [10:0] n1435_o;
+  wire n1438_o;
+  wire n1440_o;
+  wire n1441_o;
+  wire n1445_o;
+  wire [79:0] n1447_o;
+  wire [79:0] n1448_o;
+  wire [79:0] n1449_o;
+  wire [79:0] n1450_o;
+  wire [79:0] n1451_o;
+  wire n1454_o;
+  wire n1455_o;
+  wire n1456_o;
+  wire [10:0] n1457_o;
+  wire [67:0] n1458_o;
+  localparam [33:0] n1462_o = 34'b0000000000000000000000000000000000;
+  wire [31:0] n1463_o;
+  wire [33:0] n1464_o;
+  wire [31:0] n1465_o;
+  wire [31:0] n1466_o;
+  localparam [33:0] n1467_o = 34'b0000000000000000000000000000000000;
+  wire [1:0] n1468_o;
+  wire [33:0] n1469_o;
+  wire n1470_o;
+  wire [33:0] n1471_o;
+  wire n1472_o;
+  wire n1473_o;
+  wire n1474_o;
+  wire [33:0] n1475_o;
+  wire n1476_o;
+  wire [33:0] n1477_o;
+  wire n1478_o;
+  wire n1479_o;
+  wire [33:0] n1480_o;
+  wire [31:0] n1483_o;
+  wire n1484_o;
+  wire n1485_o;
+  wire n1487_o;
+  wire [4:0] n1496_o;
+  wire n1502_o;
+  wire n1504_o;
+  wire n1506_o;
+  wire n1507_o;
+  wire n1508_o;
+  wire n1509_o;
+  wire n1510_o;
+  wire n1511_o;
+  wire n1512_o;
+  wire n1513_o;
+  wire n1514_o;
+  wire n1515_o;
+  wire n1517_o;
+  wire [4:0] n1518_o;
+  wire [4:0] n1520_o;
+  wire n1521_o;
+  wire [4:0] n1523_o;
+  wire n1529_o;
+  wire n1531_o;
+  wire n1533_o;
+  wire n1534_o;
+  wire n1535_o;
+  wire n1536_o;
+  wire n1537_o;
+  wire n1538_o;
+  wire n1539_o;
+  wire n1540_o;
+  wire n1541_o;
+  wire n1542_o;
+  wire n1543_o;
+  wire n1544_o;
+  wire n1545_o;
+  wire n1548_o;
+  wire n1550_o;
+  wire n1551_o;
+  wire n1552_o;
+  wire n1553_o;
+  wire [6:0] n1554_o;
+  wire [5:0] n1555_o;
+  wire [5:0] n1556_o;
+  wire [5:0] n1557_o;
+  wire n1558_o;
+  wire n1559_o;
+  wire [7:0] n1560_o;
+  wire [7:0] n1562_o;
+  wire [4:0] n1565_o;
+  wire [399:0] n1566_o;
+  wire [169:0] n1567_o;
+  reg [7:0] n1568_q;
+  wire [33:0] n1569_o;
+  assign rsp_o_data = n1348_o;
+  assign rsp_o_ack = n1349_o;
+  assign rsp_o_err = n1350_o;
+  assign a_req_o_addr = n1352_o;
+  assign a_req_o_data = n1353_o;
+  assign a_req_o_ben = n1354_o;
+  assign a_req_o_stb = n1355_o;
+  assign a_req_o_rw = n1356_o;
+  assign a_req_o_src = n1357_o;
+  assign a_req_o_priv = n1358_o;
+  assign a_req_o_amo = n1359_o;
+  assign a_req_o_amoop = n1360_o;
+  assign a_req_o_fence = n1361_o;
+  assign a_req_o_sleep = n1362_o;
+  assign a_req_o_debug = n1363_o;
+  assign b_req_o_addr = n1366_o;
+  assign b_req_o_data = n1367_o;
+  assign b_req_o_ben = n1368_o;
+  assign b_req_o_stb = n1369_o;
+  assign b_req_o_rw = n1370_o;
+  assign b_req_o_src = n1371_o;
+  assign b_req_o_priv = n1372_o;
+  assign b_req_o_amo = n1373_o;
+  assign b_req_o_amoop = n1374_o;
+  assign b_req_o_fence = n1375_o;
+  assign b_req_o_sleep = n1376_o;
+  assign b_req_o_debug = n1377_o;
+  assign c_req_o_addr = n1380_o;
+  assign c_req_o_data = n1381_o;
+  assign c_req_o_ben = n1382_o;
+  assign c_req_o_stb = n1383_o;
+  assign c_req_o_rw = n1384_o;
+  assign c_req_o_src = n1385_o;
+  assign c_req_o_priv = n1386_o;
+  assign c_req_o_amo = n1387_o;
+  assign c_req_o_amoop = n1388_o;
+  assign c_req_o_fence = n1389_o;
+  assign c_req_o_sleep = n1390_o;
+  assign c_req_o_debug = n1391_o;
+  assign d_req_o_addr = n1394_o;
+  assign d_req_o_data = n1395_o;
+  assign d_req_o_ben = n1396_o;
+  assign d_req_o_stb = n1397_o;
+  assign d_req_o_rw = n1398_o;
+  assign d_req_o_src = n1399_o;
+  assign d_req_o_priv = n1400_o;
+  assign d_req_o_amo = n1401_o;
+  assign d_req_o_amoop = n1402_o;
+  assign d_req_o_fence = n1403_o;
+  assign d_req_o_sleep = n1404_o;
+  assign d_req_o_debug = n1405_o;
+  assign x_req_o_addr = n1408_o;
+  assign x_req_o_data = n1409_o;
+  assign x_req_o_ben = n1410_o;
+  assign x_req_o_stb = n1411_o;
+  assign x_req_o_rw = n1412_o;
+  assign x_req_o_src = n1413_o;
+  assign x_req_o_priv = n1414_o;
+  assign x_req_o_amo = n1415_o;
+  assign x_req_o_amoop = n1416_o;
+  assign x_req_o_fence = n1417_o;
+  assign x_req_o_sleep = n1418_o;
+  assign x_req_o_debug = n1419_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:30:5  */
+  assign n1346_o = {req_i_debug, req_i_sleep, req_i_fence, req_i_amoop, req_i_amo, req_i_priv, req_i_src, req_i_rw, req_i_stb, req_i_ben, req_i_data, req_i_addr};
+  assign n1348_o = n1569_o[31:0];
+  assign n1349_o = n1569_o[32];
+  assign n1350_o = n1569_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:74:5  */
+  assign n1352_o = n1447_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:48:3  */
+  assign n1353_o = n1447_o[63:32];
+  assign n1354_o = n1447_o[67:64];
+  assign n1355_o = n1447_o[68];
+  assign n1356_o = n1447_o[69];
+  assign n1357_o = n1447_o[70];
+  assign n1358_o = n1447_o[71];
+  assign n1359_o = n1447_o[72];
+  assign n1360_o = n1447_o[76:73];
+  assign n1361_o = n1447_o[77];
+  assign n1362_o = n1447_o[78];
+  assign n1363_o = n1447_o[79];
+  assign n1364_o = {a_rsp_i_err, a_rsp_i_ack, a_rsp_i_data};
+  assign n1366_o = n1448_o[31:0];
+  assign n1367_o = n1448_o[63:32];
+  assign n1368_o = n1448_o[67:64];
+  assign n1369_o = n1448_o[68];
+  assign n1370_o = n1448_o[69];
+  assign n1371_o = n1448_o[70];
+  assign n1372_o = n1448_o[71];
+  assign n1373_o = n1448_o[72];
+  assign n1374_o = n1448_o[76:73];
+  assign n1375_o = n1448_o[77];
+  assign n1376_o = n1448_o[78];
+  assign n1377_o = n1448_o[79];
+  assign n1378_o = {b_rsp_i_err, b_rsp_i_ack, b_rsp_i_data};
+  assign n1380_o = n1449_o[31:0];
+  assign n1381_o = n1449_o[63:32];
+  assign n1382_o = n1449_o[67:64];
+  assign n1383_o = n1449_o[68];
+  assign n1384_o = n1449_o[69];
+  assign n1385_o = n1449_o[70];
+  assign n1386_o = n1449_o[71];
+  assign n1387_o = n1449_o[72];
+  assign n1388_o = n1449_o[76:73];
+  assign n1389_o = n1449_o[77];
+  assign n1390_o = n1449_o[78];
+  assign n1391_o = n1449_o[79];
+  assign n1392_o = {c_rsp_i_err, c_rsp_i_ack, c_rsp_i_data};
+  assign n1394_o = n1450_o[31:0];
+  assign n1395_o = n1450_o[63:32];
+  assign n1396_o = n1450_o[67:64];
+  assign n1397_o = n1450_o[68];
+  assign n1398_o = n1450_o[69];
+  assign n1399_o = n1450_o[70];
+  assign n1400_o = n1450_o[71];
+  assign n1401_o = n1450_o[72];
+  assign n1402_o = n1450_o[76:73];
+  assign n1403_o = n1450_o[77];
+  assign n1404_o = n1450_o[78];
+  assign n1405_o = n1450_o[79];
+  assign n1406_o = {d_rsp_i_err, d_rsp_i_ack, d_rsp_i_data};
+  assign n1408_o = n1451_o[31:0];
+  assign n1409_o = n1451_o[63:32];
+  assign n1410_o = n1451_o[67:64];
+  assign n1411_o = n1451_o[68];
+  assign n1412_o = n1451_o[69];
+  assign n1413_o = n1451_o[70];
+  assign n1414_o = n1451_o[71];
+  assign n1415_o = n1451_o[72];
+  assign n1416_o = n1451_o[76:73];
+  assign n1417_o = n1451_o[77];
+  assign n1418_o = n1451_o[78];
+  assign n1419_o = n1451_o[79];
+  assign n1420_o = {x_rsp_i_err, x_rsp_i_ack, x_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:367:10  */
+  assign port_sel = n1565_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:381:10  */
+  assign port_req = n1566_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:382:10  */
+  assign port_rsp = n1567_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:385:10  */
+  assign int_rsp = n1480_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:394:10  */
+  assign keeper = n1568_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:400:22  */
+  assign n1423_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:401:22  */
+  assign n1427_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:402:22  */
+  assign n1431_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:403:51  */
+  assign n1435_o = n1346_o[31:21];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:403:84  */
+  assign n1438_o = n1435_o == 11'b11111111111;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:403:36  */
+  assign n1440_o = n1438_o & 1'b1;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:403:22  */
+  assign n1441_o = n1440_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:406:22  */
+  assign n1445_o = 1'b0 ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:411:22  */
+  assign n1447_o = port_req[399:320];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:412:22  */
+  assign n1448_o = port_req[319:240];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:413:22  */
+  assign n1449_o = port_req[239:160];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:414:22  */
+  assign n1450_o = port_req[159:80];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:415:22  */
+  assign n1451_o = port_req[79:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:424:36  */
+  assign n1454_o = port_sel[3];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:424:50  */
+  assign n1455_o = n1346_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:424:40  */
+  assign n1456_o = n1454_o & n1455_o;
+  assign n1457_o = n1346_o[79:69];
+  assign n1458_o = n1346_o[67:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:436:29  */
+  assign n1463_o = n1462_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:436:45  */
+  assign n1464_o = port_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:436:49  */
+  assign n1465_o = n1464_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:436:34  */
+  assign n1466_o = n1463_o | n1465_o;
+  assign n1468_o = n1467_o[33:32];
+  assign n1469_o = {n1468_o, n1466_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:437:29  */
+  assign n1470_o = n1469_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:437:45  */
+  assign n1471_o = port_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:437:49  */
+  assign n1472_o = n1471_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:437:34  */
+  assign n1473_o = n1470_o | n1472_o;
+  assign n1474_o = n1467_o[33];
+  assign n1475_o = {n1474_o, n1473_o, n1466_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:438:29  */
+  assign n1476_o = n1475_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:438:45  */
+  assign n1477_o = port_rsp[67:34];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:438:49  */
+  assign n1478_o = n1477_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:438:34  */
+  assign n1479_o = n1476_o | n1478_o;
+  assign n1480_o = {n1479_o, n1473_o, n1466_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:445:25  */
+  assign n1483_o = int_rsp[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:446:25  */
+  assign n1484_o = int_rsp[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:447:24  */
+  assign n1485_o = keeper[6];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:454:16  */
+  assign n1487_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:461:43  */
+  assign n1496_o = port_sel & 5'b10100;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1502_o = n1496_o[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1504_o = 1'b0 | n1502_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1506_o = n1496_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1507_o = n1504_o | n1506_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1508_o = n1496_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1509_o = n1507_o | n1508_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1510_o = n1496_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1511_o = n1509_o | n1510_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1512_o = n1496_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1513_o = n1511_o | n1512_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:462:18  */
+  assign n1514_o = keeper[0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:462:23  */
+  assign n1515_o = ~n1514_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:464:30  */
+  assign n1517_o = n1346_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:466:57  */
+  assign n1518_o = keeper[5:1];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:466:62  */
+  assign n1520_o = n1518_o - 5'b00001;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:21  */
+  assign n1521_o = int_rsp[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:56  */
+  assign n1523_o = keeper[5:1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1529_o = n1523_o[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1531_o = 1'b0 | n1529_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1533_o = n1523_o[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1534_o = n1531_o | n1533_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1535_o = n1523_o[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1536_o = n1534_o | n1535_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1537_o = n1523_o[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1538_o = n1536_o | n1537_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n1539_o = n1523_o[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n1540_o = n1538_o | n1539_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:61  */
+  assign n1541_o = ~n1540_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:80  */
+  assign n1542_o = keeper[7];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:85  */
+  assign n1543_o = ~n1542_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:68  */
+  assign n1544_o = n1543_o & n1541_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:32  */
+  assign n1545_o = n1521_o | n1544_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:470:24  */
+  assign n1548_o = int_rsp[32];
+  assign n1550_o = keeper[0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:470:9  */
+  assign n1551_o = n1548_o ? 1'b0 : n1550_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:9  */
+  assign n1552_o = n1545_o ? 1'b0 : n1551_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:467:9  */
+  assign n1553_o = n1545_o ? 1'b1 : 1'b0;
+  assign n1554_o = {n1553_o, n1520_o, n1552_o};
+  assign n1555_o = {5'b01111, n1517_o};
+  assign n1556_o = n1554_o[5:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:462:7  */
+  assign n1557_o = n1515_o ? n1555_o : n1556_o;
+  assign n1558_o = n1554_o[6];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:462:7  */
+  assign n1559_o = n1515_o ? 1'b0 : n1558_o;
+  assign n1560_o = {n1513_o, n1559_o, n1557_o};
+  assign n1562_o = {1'b0, 1'b0, 5'b00000, 1'b0};
+  assign n1565_o = {n1445_o, n1441_o, n1431_o, n1427_o, n1423_o};
+  assign n1566_o = {80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000, n1457_o, n1456_o, n1458_o, 80'b01000000000000000000000000000000000000000000000000000000000000000000000000000000};
+  assign n1567_o = {n1364_o, n1378_o, n1392_o, n1406_o, n1420_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:459:5  */
+  always @(posedge clk_i or posedge n1487_o)
+    if (n1487_o)
+      n1568_q <= n1562_o;
+    else
+      n1568_q <= n1560_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:454:5  */
+  assign n1569_o = {n1485_o, n1484_o, n1483_o};
+endmodule
+
+module neorv32_bus_switch_2547cc736e951fa4919853c43ae890861a3b3264
+  (input  clk_i,
+   input  rstn_i,
+   input  a_lock_i,
+   input  [31:0] a_req_i_addr,
+   input  [31:0] a_req_i_data,
+   input  [3:0] a_req_i_ben,
+   input  a_req_i_stb,
+   input  a_req_i_rw,
+   input  a_req_i_src,
+   input  a_req_i_priv,
+   input  a_req_i_amo,
+   input  [3:0] a_req_i_amoop,
+   input  a_req_i_fence,
+   input  a_req_i_sleep,
+   input  a_req_i_debug,
+   input  [31:0] b_req_i_addr,
+   input  [31:0] b_req_i_data,
+   input  [3:0] b_req_i_ben,
+   input  b_req_i_stb,
+   input  b_req_i_rw,
+   input  b_req_i_src,
+   input  b_req_i_priv,
+   input  b_req_i_amo,
+   input  [3:0] b_req_i_amoop,
+   input  b_req_i_fence,
+   input  b_req_i_sleep,
+   input  b_req_i_debug,
+   input  [31:0] x_rsp_i_data,
+   input  x_rsp_i_ack,
+   input  x_rsp_i_err,
+   output [31:0] a_rsp_o_data,
+   output a_rsp_o_ack,
+   output a_rsp_o_err,
+   output [31:0] b_rsp_o_data,
+   output b_rsp_o_ack,
+   output b_rsp_o_err,
+   output [31:0] x_req_o_addr,
+   output [31:0] x_req_o_data,
+   output [3:0] x_req_o_ben,
+   output x_req_o_stb,
+   output x_req_o_rw,
+   output x_req_o_src,
+   output x_req_o_priv,
+   output x_req_o_amo,
+   output [3:0] x_req_o_amoop,
+   output x_req_o_fence,
+   output x_req_o_sleep,
+   output x_req_o_debug);
+  wire [79:0] n1176_o;
+  wire [31:0] n1178_o;
+  wire n1179_o;
+  wire n1180_o;
+  wire [79:0] n1181_o;
+  wire [31:0] n1183_o;
+  wire n1184_o;
+  wire n1185_o;
+  wire [31:0] n1187_o;
+  wire [31:0] n1188_o;
+  wire [3:0] n1189_o;
+  wire n1190_o;
+  wire n1191_o;
+  wire n1192_o;
+  wire n1193_o;
+  wire n1194_o;
+  wire [3:0] n1195_o;
+  wire n1196_o;
+  wire n1197_o;
+  wire n1198_o;
+  wire [33:0] n1199_o;
+  wire [1:0] state;
+  wire [1:0] state_nxt;
+  wire a_req;
+  wire b_req;
+  wire sel;
+  wire stb;
+  wire n1201_o;
+  wire n1204_o;
+  wire n1205_o;
+  wire n1206_o;
+  wire n1208_o;
+  wire n1210_o;
+  wire n1211_o;
+  wire n1212_o;
+  wire n1214_o;
+  wire n1226_o;
+  wire n1227_o;
+  wire n1228_o;
+  wire [1:0] n1230_o;
+  wire n1232_o;
+  wire n1233_o;
+  wire n1234_o;
+  wire n1235_o;
+  wire [1:0] n1237_o;
+  wire n1239_o;
+  wire n1240_o;
+  wire n1241_o;
+  wire n1242_o;
+  wire n1243_o;
+  wire n1244_o;
+  wire n1245_o;
+  wire [1:0] n1247_o;
+  wire n1250_o;
+  wire n1253_o;
+  wire [1:0] n1255_o;
+  wire n1257_o;
+  wire n1259_o;
+  wire [1:0] n1260_o;
+  reg [1:0] n1261_o;
+  reg n1264_o;
+  reg n1267_o;
+  wire [31:0] n1270_o;
+  wire n1271_o;
+  wire [31:0] n1272_o;
+  wire [31:0] n1273_o;
+  wire n1274_o;
+  wire n1275_o;
+  wire n1276_o;
+  wire n1277_o;
+  wire [3:0] n1278_o;
+  wire n1279_o;
+  wire [3:0] n1280_o;
+  wire [3:0] n1281_o;
+  wire n1282_o;
+  wire n1283_o;
+  wire n1284_o;
+  wire n1285_o;
+  wire n1286_o;
+  wire n1287_o;
+  wire n1288_o;
+  wire n1289_o;
+  wire n1290_o;
+  wire n1291_o;
+  wire n1292_o;
+  wire n1293_o;
+  wire n1294_o;
+  wire n1295_o;
+  wire n1296_o;
+  wire n1297_o;
+  wire n1298_o;
+  wire n1299_o;
+  wire n1300_o;
+  wire n1301_o;
+  wire n1302_o;
+  wire n1303_o;
+  wire [31:0] n1304_o;
+  wire [31:0] n1306_o;
+  wire [31:0] n1307_o;
+  wire [31:0] n1309_o;
+  wire [31:0] n1310_o;
+  wire n1311_o;
+  wire [31:0] n1312_o;
+  wire [31:0] n1313_o;
+  wire [3:0] n1314_o;
+  wire [3:0] n1316_o;
+  wire [3:0] n1317_o;
+  wire [3:0] n1319_o;
+  wire [3:0] n1320_o;
+  wire n1321_o;
+  wire [3:0] n1322_o;
+  wire [3:0] n1323_o;
+  wire [31:0] n1324_o;
+  wire n1325_o;
+  wire n1326_o;
+  wire n1327_o;
+  wire n1329_o;
+  wire n1330_o;
+  wire n1331_o;
+  wire [31:0] n1333_o;
+  wire n1334_o;
+  wire n1335_o;
+  wire n1337_o;
+  wire n1338_o;
+  reg [1:0] n1340_q;
+  reg n1341_q;
+  reg n1342_q;
+  wire [33:0] n1343_o;
+  wire [33:0] n1344_o;
+  wire [79:0] n1345_o;
+  assign a_rsp_o_data = n1178_o;
+  assign a_rsp_o_ack = n1179_o;
+  assign a_rsp_o_err = n1180_o;
+  assign b_rsp_o_data = n1183_o;
+  assign b_rsp_o_ack = n1184_o;
+  assign b_rsp_o_err = n1185_o;
+  assign x_req_o_addr = n1187_o;
+  assign x_req_o_data = n1188_o;
+  assign x_req_o_ben = n1189_o;
+  assign x_req_o_stb = n1190_o;
+  assign x_req_o_rw = n1191_o;
+  assign x_req_o_src = n1192_o;
+  assign x_req_o_priv = n1193_o;
+  assign x_req_o_amo = n1194_o;
+  assign x_req_o_amoop = n1195_o;
+  assign x_req_o_fence = n1196_o;
+  assign x_req_o_sleep = n1197_o;
+  assign x_req_o_debug = n1198_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:479:22  */
+  assign n1176_o = {a_req_i_debug, a_req_i_sleep, a_req_i_fence, a_req_i_amoop, a_req_i_amo, a_req_i_priv, a_req_i_src, a_req_i_rw, a_req_i_stb, a_req_i_ben, a_req_i_data, a_req_i_addr};
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:451:20  */
+  assign n1178_o = n1343_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:450:20  */
+  assign n1179_o = n1343_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:449:20  */
+  assign n1180_o = n1343_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:448:20  */
+  assign n1181_o = {b_req_i_debug, b_req_i_sleep, b_req_i_fence, b_req_i_amoop, b_req_i_amo, b_req_i_priv, b_req_i_src, b_req_i_rw, b_req_i_stb, b_req_i_ben, b_req_i_data, b_req_i_addr};
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:428:20  */
+  assign n1183_o = n1344_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:427:20  */
+  assign n1184_o = n1344_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:426:20  */
+  assign n1185_o = n1344_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:377:15  */
+  assign n1187_o = n1345_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:376:15  */
+  assign n1188_o = n1345_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:375:15  */
+  assign n1189_o = n1345_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:341:22  */
+  assign n1190_o = n1345_o[68];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:340:22  */
+  assign n1191_o = n1345_o[69];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:338:22  */
+  assign n1192_o = n1345_o[70];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:336:22  */
+  assign n1193_o = n1345_o[71];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:335:22  */
+  assign n1194_o = n1345_o[72];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:334:22  */
+  assign n1195_o = n1345_o[76:73];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:333:22  */
+  assign n1196_o = n1345_o[77];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:331:22  */
+  assign n1197_o = n1345_o[78];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:323:22  */
+  assign n1198_o = n1345_o[79];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:321:22  */
+  assign n1199_o = {x_rsp_i_err, x_rsp_i_ack, x_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:40:10  */
+  assign state = n1340_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:40:17  */
+  assign state_nxt = n1261_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:41:10  */
+  assign a_req = n1341_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:41:17  */
+  assign b_req = n1342_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:42:10  */
+  assign sel = n1264_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:42:17  */
+  assign stb = n1267_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:50:16  */
+  assign n1201_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:56:17  */
+  assign n1204_o = state == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:59:35  */
+  assign n1205_o = n1176_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:59:24  */
+  assign n1206_o = a_req | n1205_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:56:7  */
+  assign n1208_o = n1204_o ? 1'b0 : n1206_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:61:17  */
+  assign n1210_o = state == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:64:35  */
+  assign n1211_o = n1181_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:64:24  */
+  assign n1212_o = b_req | n1211_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:61:7  */
+  assign n1214_o = n1210_o ? 1'b0 : n1212_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:87:23  */
+  assign n1226_o = n1199_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:87:46  */
+  assign n1227_o = n1199_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:87:34  */
+  assign n1228_o = n1226_o | n1227_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:87:11  */
+  assign n1230_o = n1228_o ? 2'b00 : state;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:84:9  */
+  assign n1232_o = state == 2'b01;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:94:23  */
+  assign n1233_o = n1199_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:94:46  */
+  assign n1234_o = n1199_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:94:34  */
+  assign n1235_o = n1233_o | n1234_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:94:11  */
+  assign n1237_o = n1235_o ? 2'b00 : state;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:91:9  */
+  assign n1239_o = state == 2'b11;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:100:23  */
+  assign n1240_o = n1176_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:100:34  */
+  assign n1241_o = n1240_o | a_req;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:27  */
+  assign n1242_o = n1181_o[68];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:38  */
+  assign n1243_o = n1242_o | b_req;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:70  */
+  assign n1244_o = ~a_lock_i;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:56  */
+  assign n1245_o = n1244_o & n1243_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:11  */
+  assign n1247_o = n1245_o ? 2'b11 : state;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:11  */
+  assign n1250_o = n1245_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:104:11  */
+  assign n1253_o = n1245_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:100:11  */
+  assign n1255_o = n1241_o ? 2'b01 : n1247_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:100:11  */
+  assign n1257_o = n1241_o ? 1'b0 : n1250_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:100:11  */
+  assign n1259_o = n1241_o ? 1'b1 : n1253_o;
+  assign n1260_o = {n1239_o, n1232_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:82:7  */
+  always @*
+    case (n1260_o)
+      2'b10: n1261_o = n1237_o;
+      2'b01: n1261_o = n1230_o;
+      default: n1261_o = n1255_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:82:7  */
+  always @*
+    case (n1260_o)
+      2'b10: n1264_o = 1'b1;
+      2'b01: n1264_o = 1'b0;
+      default: n1264_o = n1257_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:82:7  */
+  always @*
+    case (n1260_o)
+      2'b10: n1267_o = 1'b0;
+      2'b01: n1267_o = 1'b0;
+      default: n1267_o = n1259_o;
+    endcase
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:174:28  */
+  assign n1270_o = n1176_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:174:44  */
+  assign n1271_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:174:34  */
+  assign n1272_o = n1271_o ? n1270_o : n1273_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:174:64  */
+  assign n1273_o = n1181_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:175:28  */
+  assign n1274_o = n1176_o[72];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:175:44  */
+  assign n1275_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:175:34  */
+  assign n1276_o = n1275_o ? n1274_o : n1277_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:175:64  */
+  assign n1277_o = n1181_o[72];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:176:28  */
+  assign n1278_o = n1176_o[76:73];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:176:44  */
+  assign n1279_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:176:34  */
+  assign n1280_o = n1279_o ? n1278_o : n1281_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:176:64  */
+  assign n1281_o = n1181_o[76:73];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:177:28  */
+  assign n1282_o = n1176_o[71];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:177:44  */
+  assign n1283_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:177:34  */
+  assign n1284_o = n1283_o ? n1282_o : n1285_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:177:64  */
+  assign n1285_o = n1181_o[71];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:178:28  */
+  assign n1286_o = n1176_o[70];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:178:44  */
+  assign n1287_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:178:34  */
+  assign n1288_o = n1287_o ? n1286_o : n1289_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:178:64  */
+  assign n1289_o = n1181_o[70];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:179:28  */
+  assign n1290_o = n1176_o[69];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:179:44  */
+  assign n1291_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:179:34  */
+  assign n1292_o = n1291_o ? n1290_o : n1293_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:179:64  */
+  assign n1293_o = n1181_o[69];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:180:28  */
+  assign n1294_o = n1176_o[77];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:180:46  */
+  assign n1295_o = n1181_o[77];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:180:34  */
+  assign n1296_o = n1294_o | n1295_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:181:28  */
+  assign n1297_o = n1176_o[78];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:181:46  */
+  assign n1298_o = n1181_o[78];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:181:34  */
+  assign n1299_o = n1297_o & n1298_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:182:28  */
+  assign n1300_o = n1176_o[79];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:182:44  */
+  assign n1301_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:182:34  */
+  assign n1302_o = n1301_o ? n1300_o : n1303_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:182:64  */
+  assign n1303_o = n1181_o[79];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:184:28  */
+  assign n1304_o = n1181_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:184:34  */
+  assign n1306_o = 1'b0 ? n1304_o : n1309_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:185:28  */
+  assign n1307_o = n1176_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:184:59  */
+  assign n1309_o = 1'b1 ? n1307_o : n1312_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:186:28  */
+  assign n1310_o = n1176_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:186:44  */
+  assign n1311_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:185:59  */
+  assign n1312_o = n1311_o ? n1310_o : n1313_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:186:64  */
+  assign n1313_o = n1181_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:188:28  */
+  assign n1314_o = n1181_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:188:34  */
+  assign n1316_o = 1'b0 ? n1314_o : n1319_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:189:28  */
+  assign n1317_o = n1176_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:188:59  */
+  assign n1319_o = 1'b1 ? n1317_o : n1322_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:190:28  */
+  assign n1320_o = n1176_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:190:44  */
+  assign n1321_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:189:59  */
+  assign n1322_o = n1321_o ? n1320_o : n1323_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:190:64  */
+  assign n1323_o = n1181_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:197:27  */
+  assign n1324_o = n1199_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:198:27  */
+  assign n1325_o = n1199_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:198:41  */
+  assign n1326_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:198:31  */
+  assign n1327_o = n1326_o ? n1325_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:199:27  */
+  assign n1329_o = n1199_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:199:41  */
+  assign n1330_o = ~sel;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:199:31  */
+  assign n1331_o = n1330_o ? n1329_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:201:27  */
+  assign n1333_o = n1199_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:202:27  */
+  assign n1334_o = n1199_o[32];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:202:31  */
+  assign n1335_o = sel ? n1334_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:203:27  */
+  assign n1337_o = n1199_o[33];
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:203:31  */
+  assign n1338_o = sel ? n1337_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:54:5  */
+  always @(posedge clk_i or posedge n1201_o)
+    if (n1201_o)
+      n1340_q <= 2'b00;
+    else
+      n1340_q <= state_nxt;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:54:5  */
+  always @(posedge clk_i or posedge n1201_o)
+    if (n1201_o)
+      n1341_q <= 1'b0;
+    else
+      n1341_q <= n1208_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:54:5  */
+  always @(posedge clk_i or posedge n1201_o)
+    if (n1201_o)
+      n1342_q <= 1'b0;
+    else
+      n1342_q <= n1214_o;
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:50:5  */
+  assign n1343_o = {n1331_o, n1327_o, n1324_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:50:5  */
+  assign n1344_o = {n1338_o, n1335_o, n1333_o};
+  /* ../neorv32/rtl/core/neorv32_bus.vhd:50:5  */
+  assign n1345_o = {n1302_o, n1299_o, n1296_o, n1280_o, n1276_o, n1284_o, n1288_o, n1292_o, stb, n1316_o, n1306_o, n1272_o};
+endmodule
+
+module neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87
+  (input  clk_i,
+   input  rstn_i,
+   input  msi_i,
+   input  mei_i,
+   input  mti_i,
+   input  [15:0] firq_i,
+   input  dbi_i,
+   input  [31:0] ibus_rsp_i_data,
+   input  ibus_rsp_i_ack,
+   input  ibus_rsp_i_err,
+   input  [31:0] dbus_rsp_i_data,
+   input  dbus_rsp_i_ack,
+   input  dbus_rsp_i_err,
+   output fpmi_fetch,
+   output [31:0] fpmi_fetchedinstruction,
+   output [31:0] fpmi_fetchedpc,
+   output fpmi_execute,
+   output [31:0] fpmi_executedinstruction,
+   output [31:0] fpmi_executedpc,
+   output fpmi_nop,
+   output fpmi_trap,
+   output fpmi_halt,
+   output fpmi_intr,
+   output [4:0] fpmi_rs1,
+   output [4:0] fpmi_rs2,
+   output [31:0] fpmi_rs1_data,
+   output [31:0] fpmi_rs2_data,
+   output [4:0] fpmi_rd,
+   output [31:0] fpmi_rd_data,
+   output [31:0] fpmi_pc_next,
+   output [31:0] fpmi_mem_addr,
+   output [3:0] fpmi_mem_rsize,
+   output [3:0] fpmi_mem_wsize,
+   output [31:0] fpmi_mem_rdata,
+   output [31:0] fpmi_mem_wdata,
+   output [3:0] fpmi_execute_state,
+   output [3:0] fpmi_execute_state_next,
+   output [3:0] fpmi_execute_state_last,
+   output [1:0] fpmi_fetch_state,
+   output fpmi_exception,
+   output [6:0] fpmi_exception_cause,
+   output [31:0] fpmi_mtvec,
+   output [31:0] ibus_req_o_addr,
+   output [31:0] ibus_req_o_data,
+   output [3:0] ibus_req_o_ben,
+   output ibus_req_o_stb,
+   output ibus_req_o_rw,
+   output ibus_req_o_src,
+   output ibus_req_o_priv,
+   output ibus_req_o_amo,
+   output [3:0] ibus_req_o_amoop,
+   output ibus_req_o_fence,
+   output ibus_req_o_sleep,
+   output ibus_req_o_debug,
+   output [31:0] dbus_req_o_addr,
+   output [31:0] dbus_req_o_data,
+   output [3:0] dbus_req_o_ben,
+   output dbus_req_o_stb,
+   output dbus_req_o_rw,
+   output dbus_req_o_src,
+   output dbus_req_o_priv,
+   output dbus_req_o_amo,
+   output [3:0] dbus_req_o_amoop,
+   output dbus_req_o_fence,
+   output dbus_req_o_sleep,
+   output dbus_req_o_debug);
+  wire [31:0] n779_o;
+  wire [31:0] n780_o;
+  wire [3:0] n781_o;
+  wire n782_o;
+  wire n783_o;
+  wire n784_o;
+  wire n785_o;
+  wire n786_o;
+  wire [3:0] n787_o;
+  wire n788_o;
+  wire n789_o;
+  wire n790_o;
+  wire [33:0] n791_o;
+  wire [31:0] n793_o;
+  wire [31:0] n794_o;
+  wire [3:0] n795_o;
+  wire n796_o;
+  wire n797_o;
+  wire n798_o;
+  wire n799_o;
+  wire n800_o;
+  wire [3:0] n801_o;
+  wire n802_o;
+  wire n803_o;
+  wire n804_o;
+  wire [33:0] n805_o;
+  wire xcsr_we;
+  wire [11:0] xcsr_addr;
+  wire [31:0] xcsr_wdata;
+  wire [31:0] xcsr_rdata_pmp;
+  wire [31:0] xcsr_rdata_alu;
+  wire [31:0] xcsr_rdata_res;
+  wire clk_gated;
+  wire [57:0] ctrl;
+  wire [31:0] alu_imm;
+  wire [31:0] rf_wdata;
+  wire [31:0] rs1;
+  wire [31:0] rs2;
+  wire [31:0] rs3;
+  wire [31:0] alu_res;
+  wire [31:0] alu_add;
+  wire [1:0] alu_cmp;
+  wire [31:0] lsu_rdata;
+  wire alu_cp_done;
+  wire lsu_wait;
+  wire [31:0] csr_rdata;
+  wire [31:0] lsu_mar;
+  wire [3:0] lsu_err;
+  wire [31:0] pc_curr;
+  wire [31:0] pc_next;
+  wire [31:0] pc_ret;
+  wire pmp_fault;
+  wire [2:0] irq_machine;
+  wire [146:0] fpmi_signals;
+  wire fpmi_execute_result;
+  wire fpmi_execute_result_delayed;
+  wire fpmi_trap_result;
+  wire fpmi_trap_result_delayed;
+  reg firstnop;
+  wire fpmi_nop_result;
+  wire fpmi_nop_result_delayed;
+  wire fpmi_rdwrite_delayed;
+  wire [31:0] fpmi_rs1_data_delayed;
+  wire [4:0] fpmi_rd_delayed;
+  wire [31:0] fpmi_rd_data_delayed;
+  wire [3:0] fpmi_execute_state_delayed;
+  wire [31:0] fpmi_mem_addr_delayed;
+  wire [3:0] fpmi_mem_rsize_delayed;
+  wire [3:0] fpmi_mem_wsize_delayed;
+  wire [31:0] fpmi_mem_rdata_delayed;
+  wire [31:0] fpmi_mem_wdata_delayed;
+  wire [31:0] neorv32_cpu_control_inst_fpmi_signals_fpmi_fetchedpc;
+  wire [1:0] neorv32_cpu_control_inst_fpmi_signals_fetchstate;
+  wire [31:0] neorv32_cpu_control_inst_fpmi_signals_fpmi_executedinstruction;
+  wire [31:0] neorv32_cpu_control_inst_fpmi_signals_fpmi_executedpc;
+  wire [3:0] neorv32_cpu_control_inst_fpmi_signals_executestate;
+  wire [3:0] neorv32_cpu_control_inst_fpmi_signals_executestate_next;
+  wire neorv32_cpu_control_inst_fpmi_signals_fpmi_exception;
+  wire [6:0] neorv32_cpu_control_inst_fpmi_signals_fpmi_exception_cause;
+  wire [31:0] neorv32_cpu_control_inst_fpmi_signals_fpmi_mtvec;
+  wire neorv32_cpu_control_inst_fpmi_signals_fpmi_trap;
+  wire neorv32_cpu_control_inst_ctrl_o_rf_wb_en;
+  wire [4:0] neorv32_cpu_control_inst_ctrl_o_rf_rs1;
+  wire [4:0] neorv32_cpu_control_inst_ctrl_o_rf_rs2;
+  wire [4:0] neorv32_cpu_control_inst_ctrl_o_rf_rd;
+  wire neorv32_cpu_control_inst_ctrl_o_rf_zero_we;
+  wire [2:0] neorv32_cpu_control_inst_ctrl_o_alu_op;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_sub;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_opa_mux;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_opb_mux;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_unsigned;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_cp_alu;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_cp_cfu;
+  wire neorv32_cpu_control_inst_ctrl_o_alu_cp_fpu;
+  wire neorv32_cpu_control_inst_ctrl_o_lsu_req;
+  wire neorv32_cpu_control_inst_ctrl_o_lsu_rw;
+  wire neorv32_cpu_control_inst_ctrl_o_lsu_mo_we;
+  wire neorv32_cpu_control_inst_ctrl_o_lsu_fence;
+  wire neorv32_cpu_control_inst_ctrl_o_lsu_priv;
+  wire [2:0] neorv32_cpu_control_inst_ctrl_o_ir_funct3;
+  wire [11:0] neorv32_cpu_control_inst_ctrl_o_ir_funct12;
+  wire [6:0] neorv32_cpu_control_inst_ctrl_o_ir_opcode;
+  wire neorv32_cpu_control_inst_ctrl_o_cpu_priv;
+  wire neorv32_cpu_control_inst_ctrl_o_cpu_sleep;
+  wire neorv32_cpu_control_inst_ctrl_o_cpu_trap;
+  wire neorv32_cpu_control_inst_ctrl_o_cpu_debug;
+  wire [31:0] neorv32_cpu_control_inst_ibus_req_o_addr;
+  wire [31:0] neorv32_cpu_control_inst_ibus_req_o_data;
+  wire [3:0] neorv32_cpu_control_inst_ibus_req_o_ben;
+  wire neorv32_cpu_control_inst_ibus_req_o_stb;
+  wire neorv32_cpu_control_inst_ibus_req_o_rw;
+  wire neorv32_cpu_control_inst_ibus_req_o_src;
+  wire neorv32_cpu_control_inst_ibus_req_o_priv;
+  wire neorv32_cpu_control_inst_ibus_req_o_amo;
+  wire [3:0] neorv32_cpu_control_inst_ibus_req_o_amoop;
+  wire neorv32_cpu_control_inst_ibus_req_o_fence;
+  wire neorv32_cpu_control_inst_ibus_req_o_sleep;
+  wire neorv32_cpu_control_inst_ibus_req_o_debug;
+  wire [31:0] neorv32_cpu_control_inst_alu_imm_o;
+  wire [31:0] neorv32_cpu_control_inst_pc_curr_o;
+  wire [31:0] neorv32_cpu_control_inst_pc_next_o;
+  wire [31:0] neorv32_cpu_control_inst_pc_ret_o;
+  wire [31:0] neorv32_cpu_control_inst_csr_rdata_o;
+  wire neorv32_cpu_control_inst_xcsr_we_o;
+  wire neorv32_cpu_control_inst_xcsr_re_o;
+  wire [11:0] neorv32_cpu_control_inst_xcsr_addr_o;
+  wire [31:0] neorv32_cpu_control_inst_xcsr_wdata_o;
+  wire [146:0] n843_o;
+  wire [57:0] n845_o;
+  wire [79:0] n847_o;
+  wire [31:0] n849_o;
+  wire n850_o;
+  wire n851_o;
+  wire [1:0] n860_o;
+  wire [2:0] n861_o;
+  wire [31:0] n862_o;
+  wire [31:0] neorv32_cpu_regfile_inst_rs1_o;
+  wire [31:0] neorv32_cpu_regfile_inst_rs2_o;
+  wire [31:0] neorv32_cpu_regfile_inst_rs3_o;
+  wire n863_o;
+  wire [4:0] n864_o;
+  wire [4:0] n865_o;
+  wire [4:0] n866_o;
+  wire n867_o;
+  wire [2:0] n868_o;
+  wire n869_o;
+  wire n870_o;
+  wire n871_o;
+  wire n872_o;
+  wire n873_o;
+  wire n874_o;
+  wire n875_o;
+  wire n876_o;
+  wire n877_o;
+  wire n878_o;
+  wire n879_o;
+  wire n880_o;
+  wire [2:0] n881_o;
+  wire [11:0] n882_o;
+  wire [6:0] n883_o;
+  wire n884_o;
+  wire n885_o;
+  wire n886_o;
+  wire n887_o;
+  wire [31:0] n891_o;
+  wire [31:0] n892_o;
+  wire [31:0] n893_o;
+  wire [31:0] neorv32_cpu_alu_inst_csr_rdata_o;
+  wire [1:0] neorv32_cpu_alu_inst_cmp_o;
+  wire [31:0] neorv32_cpu_alu_inst_res_o;
+  wire [31:0] neorv32_cpu_alu_inst_add_o;
+  wire neorv32_cpu_alu_inst_cp_done_o;
+  wire n894_o;
+  wire [4:0] n895_o;
+  wire [4:0] n896_o;
+  wire [4:0] n897_o;
+  wire n898_o;
+  wire [2:0] n899_o;
+  wire n900_o;
+  wire n901_o;
+  wire n902_o;
+  wire n903_o;
+  wire n904_o;
+  wire n905_o;
+  wire n906_o;
+  wire n907_o;
+  wire n908_o;
+  wire n909_o;
+  wire n910_o;
+  wire n911_o;
+  wire [2:0] n912_o;
+  wire [11:0] n913_o;
+  wire [6:0] n914_o;
+  wire n915_o;
+  wire n916_o;
+  wire n917_o;
+  wire n918_o;
+  wire [31:0] neorv32_cpu_lsu_inst_rdata_o;
+  wire [31:0] neorv32_cpu_lsu_inst_mar_o;
+  wire neorv32_cpu_lsu_inst_wait_o;
+  wire [3:0] neorv32_cpu_lsu_inst_err_o;
+  wire [31:0] neorv32_cpu_lsu_inst_dbus_req_o_addr;
+  wire [31:0] neorv32_cpu_lsu_inst_dbus_req_o_data;
+  wire [3:0] neorv32_cpu_lsu_inst_dbus_req_o_ben;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_stb;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_rw;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_src;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_priv;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_amo;
+  wire [3:0] neorv32_cpu_lsu_inst_dbus_req_o_amoop;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_fence;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_sleep;
+  wire neorv32_cpu_lsu_inst_dbus_req_o_debug;
+  wire n924_o;
+  wire [4:0] n925_o;
+  wire [4:0] n926_o;
+  wire [4:0] n927_o;
+  wire n928_o;
+  wire [2:0] n929_o;
+  wire n930_o;
+  wire n931_o;
+  wire n932_o;
+  wire n933_o;
+  wire n934_o;
+  wire n935_o;
+  wire n936_o;
+  wire n937_o;
+  wire n938_o;
+  wire n939_o;
+  wire n940_o;
+  wire n941_o;
+  wire [2:0] n942_o;
+  wire [11:0] n943_o;
+  wire [6:0] n944_o;
+  wire n945_o;
+  wire n946_o;
+  wire n947_o;
+  wire n948_o;
+  wire [79:0] n953_o;
+  wire [31:0] n955_o;
+  wire n956_o;
+  wire n957_o;
+  wire [31:0] pmp_inst_true_neorv32_cpu_pmp_inst_csr_rdata_o;
+  wire pmp_inst_true_neorv32_cpu_pmp_inst_fault_o;
+  wire n958_o;
+  wire [4:0] n959_o;
+  wire [4:0] n960_o;
+  wire [4:0] n961_o;
+  wire n962_o;
+  wire [2:0] n963_o;
+  wire n964_o;
+  wire n965_o;
+  wire n966_o;
+  wire n967_o;
+  wire n968_o;
+  wire n969_o;
+  wire n970_o;
+  wire n971_o;
+  wire n972_o;
+  wire n973_o;
+  wire n974_o;
+  wire n975_o;
+  wire [2:0] n976_o;
+  wire [11:0] n977_o;
+  wire [6:0] n978_o;
+  wire n979_o;
+  wire n980_o;
+  wire n981_o;
+  wire n982_o;
+  wire [3:0] n986_o;
+  wire [3:0] n987_o;
+  wire [1:0] n988_o;
+  wire n989_o;
+  wire n990_o;
+  wire n991_o;
+  wire [1:0] n993_o;
+  wire n995_o;
+  wire n996_o;
+  wire n999_o;
+  wire [31:0] n1000_o;
+  wire [31:0] n1001_o;
+  wire n1002_o;
+  wire [6:0] n1003_o;
+  wire [31:0] n1004_o;
+  wire [3:0] n1005_o;
+  wire n1007_o;
+  wire [3:0] n1008_o;
+  wire n1010_o;
+  wire n1011_o;
+  wire [31:0] n1012_o;
+  wire n1013_o;
+  wire n1014_o;
+  wire n1015_o;
+  wire n1018_o;
+  wire n1021_o;
+  wire n1023_o;
+  wire n1025_o;
+  wire [3:0] n1026_o;
+  wire n1028_o;
+  wire [3:0] n1029_o;
+  wire n1031_o;
+  wire n1032_o;
+  wire n1034_o;
+  wire n1035_o;
+  wire n1037_o;
+  wire n1038_o;
+  wire n1041_o;
+  wire n1044_o;
+  wire [3:0] n1045_o;
+  wire [31:0] n1051_o;
+  wire [31:0] n1052_o;
+  wire n1053_o;
+  wire n1055_o;
+  wire [4:0] n1056_o;
+  wire [31:0] n1061_o;
+  wire [4:0] n1062_o;
+  wire [4:0] n1063_o;
+  wire n1064_o;
+  wire [4:0] n1065_o;
+  wire [4:0] n1067_o;
+  wire [31:0] n1069_o;
+  wire [4:0] n1070_o;
+  wire [31:0] n1071_o;
+  wire n1073_o;
+  wire n1075_o;
+  wire [3:0] n1076_o;
+  wire [31:0] n1077_o;
+  wire [3:0] n1078_o;
+  wire [3:0] n1080_o;
+  wire [3:0] n1082_o;
+  wire [31:0] n1084_o;
+  wire [31:0] n1086_o;
+  wire [3:0] n1088_o;
+  wire [3:0] n1090_o;
+  wire [31:0] n1092_o;
+  wire n1098_o;
+  wire n1099_o;
+  wire n1101_o;
+  wire [31:0] n1102_o;
+  wire [31:0] n1104_o;
+  wire n1106_o;
+  wire [31:0] n1107_o;
+  wire [31:0] n1109_o;
+  wire n1111_o;
+  wire [31:0] n1112_o;
+  wire [31:0] n1114_o;
+  wire n1116_o;
+  wire [31:0] n1117_o;
+  wire [31:0] n1119_o;
+  wire n1121_o;
+  wire [31:0] n1122_o;
+  wire [31:0] n1124_o;
+  wire [31:0] n1125_o;
+  wire [31:0] n1126_o;
+  wire [31:0] n1127_o;
+  wire [31:0] n1128_o;
+  wire [31:0] n1129_o;
+  wire [31:0] n1130_o;
+  wire [31:0] n1132_o;
+  wire [31:0] n1134_o;
+  wire [3:0] n1136_o;
+  wire n1138_o;
+  wire [3:0] n1139_o;
+  wire n1141_o;
+  wire n1142_o;
+  wire [3:0] n1143_o;
+  wire n1145_o;
+  wire n1146_o;
+  wire [3:0] n1147_o;
+  wire n1149_o;
+  wire n1150_o;
+  wire [3:0] n1151_o;
+  wire n1153_o;
+  wire n1154_o;
+  wire n1156_o;
+  localparam n1158_o = 1'b0;
+  reg n1159_q;
+  reg n1160_q;
+  wire n1161_o;
+  reg n1162_q;
+  reg n1163_q;
+  reg n1164_q;
+  reg [31:0] n1165_q;
+  reg [4:0] n1166_q;
+  reg [31:0] n1167_q;
+  reg [3:0] n1168_q;
+  reg [31:0] n1171_q;
+  reg [3:0] n1172_q;
+  reg [3:0] n1173_q;
+  reg [31:0] n1174_q;
+  reg [31:0] n1175_q;
+  assign fpmi_fetch = n999_o;
+  assign fpmi_fetchedinstruction = n1000_o;
+  assign fpmi_fetchedpc = n1001_o;
+  assign fpmi_execute = fpmi_execute_result_delayed;
+  assign fpmi_executedinstruction = n1051_o;
+  assign fpmi_executedpc = n1052_o;
+  assign fpmi_nop = n1156_o;
+  assign fpmi_trap = fpmi_trap_result_delayed;
+  assign fpmi_halt = n1053_o;
+  assign fpmi_intr = n1158_o;
+  assign fpmi_rs1 = n1062_o;
+  assign fpmi_rs2 = n1063_o;
+  assign fpmi_rs1_data = n1061_o;
+  assign fpmi_rs2_data = rs2;
+  assign fpmi_rd = n1070_o;
+  assign fpmi_rd_data = n1071_o;
+  assign fpmi_pc_next = pc_next;
+  assign fpmi_mem_addr = fpmi_mem_addr_delayed;
+  assign fpmi_mem_rsize = fpmi_mem_rsize_delayed;
+  assign fpmi_mem_wsize = fpmi_mem_wsize_delayed;
+  assign fpmi_mem_rdata = fpmi_mem_rdata_delayed;
+  assign fpmi_mem_wdata = fpmi_mem_wdata_delayed;
+  assign fpmi_execute_state = n986_o;
+  assign fpmi_execute_state_next = n987_o;
+  assign fpmi_execute_state_last = fpmi_execute_state_delayed;
+  assign fpmi_fetch_state = n988_o;
+  assign fpmi_exception = n1002_o;
+  assign fpmi_exception_cause = n1003_o;
+  assign fpmi_mtvec = n1004_o;
+  assign ibus_req_o_addr = n779_o;
+  assign ibus_req_o_data = n780_o;
+  assign ibus_req_o_ben = n781_o;
+  assign ibus_req_o_stb = n782_o;
+  assign ibus_req_o_rw = n783_o;
+  assign ibus_req_o_src = n784_o;
+  assign ibus_req_o_priv = n785_o;
+  assign ibus_req_o_amo = n786_o;
+  assign ibus_req_o_amoop = n787_o;
+  assign ibus_req_o_fence = n788_o;
+  assign ibus_req_o_sleep = n789_o;
+  assign ibus_req_o_debug = n790_o;
+  assign dbus_req_o_addr = n793_o;
+  assign dbus_req_o_data = n794_o;
+  assign dbus_req_o_ben = n795_o;
+  assign dbus_req_o_stb = n796_o;
+  assign dbus_req_o_rw = n797_o;
+  assign dbus_req_o_src = n798_o;
+  assign dbus_req_o_priv = n799_o;
+  assign dbus_req_o_amo = n800_o;
+  assign dbus_req_o_amoop = n801_o;
+  assign dbus_req_o_fence = n802_o;
+  assign dbus_req_o_sleep = n803_o;
+  assign dbus_req_o_debug = n804_o;
+  assign n779_o = n847_o[31:0];
+  assign n780_o = n847_o[63:32];
+  assign n781_o = n847_o[67:64];
+  assign n782_o = n847_o[68];
+  assign n783_o = n847_o[69];
+  assign n784_o = n847_o[70];
+  assign n785_o = n847_o[71];
+  assign n786_o = n847_o[72];
+  assign n787_o = n847_o[76:73];
+  assign n788_o = n847_o[77];
+  assign n789_o = n847_o[78];
+  assign n790_o = n847_o[79];
+  assign n791_o = {ibus_rsp_i_err, ibus_rsp_i_ack, ibus_rsp_i_data};
+  assign n793_o = n953_o[31:0];
+  assign n794_o = n953_o[63:32];
+  assign n795_o = n953_o[67:64];
+  assign n796_o = n953_o[68];
+  assign n797_o = n953_o[69];
+  assign n798_o = n953_o[70];
+  assign n799_o = n953_o[71];
+  assign n800_o = n953_o[72];
+  assign n801_o = n953_o[76:73];
+  assign n802_o = n953_o[77];
+  assign n803_o = n953_o[78];
+  assign n804_o = n953_o[79];
+  assign n805_o = {dbus_rsp_i_err, dbus_rsp_i_ack, dbus_rsp_i_data};
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:143:10  */
+  assign xcsr_we = neorv32_cpu_control_inst_xcsr_we_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:144:10  */
+  assign xcsr_addr = neorv32_cpu_control_inst_xcsr_addr_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:145:10  */
+  assign xcsr_wdata = neorv32_cpu_control_inst_xcsr_wdata_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:146:10  */
+  assign xcsr_rdata_pmp = pmp_inst_true_neorv32_cpu_pmp_inst_csr_rdata_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:147:10  */
+  assign xcsr_rdata_alu = neorv32_cpu_alu_inst_csr_rdata_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:148:10  */
+  assign xcsr_rdata_res = n862_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:151:10  */
+  assign clk_gated = clk_i; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:152:10  */
+  assign ctrl = n845_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:153:10  */
+  assign alu_imm = neorv32_cpu_control_inst_alu_imm_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:154:10  */
+  assign rf_wdata = n893_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:155:10  */
+  assign rs1 = neorv32_cpu_regfile_inst_rs1_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:155:15  */
+  assign rs2 = neorv32_cpu_regfile_inst_rs2_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:155:20  */
+  assign rs3 = neorv32_cpu_regfile_inst_rs3_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:156:10  */
+  assign alu_res = neorv32_cpu_alu_inst_res_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:157:10  */
+  assign alu_add = neorv32_cpu_alu_inst_add_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:158:10  */
+  assign alu_cmp = neorv32_cpu_alu_inst_cmp_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:159:10  */
+  assign lsu_rdata = neorv32_cpu_lsu_inst_rdata_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:160:10  */
+  assign alu_cp_done = neorv32_cpu_alu_inst_cp_done_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:161:10  */
+  assign lsu_wait = neorv32_cpu_lsu_inst_wait_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:162:10  */
+  assign csr_rdata = neorv32_cpu_control_inst_csr_rdata_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:163:10  */
+  assign lsu_mar = neorv32_cpu_lsu_inst_mar_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:164:10  */
+  assign lsu_err = neorv32_cpu_lsu_inst_err_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:165:10  */
+  assign pc_curr = neorv32_cpu_control_inst_pc_curr_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:166:10  */
+  assign pc_next = neorv32_cpu_control_inst_pc_next_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:167:10  */
+  assign pc_ret = neorv32_cpu_control_inst_pc_ret_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:168:10  */
+  assign pmp_fault = pmp_inst_true_neorv32_cpu_pmp_inst_fault_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:169:10  */
+  assign irq_machine = n861_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:172:10  */
+  assign fpmi_signals = n843_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:173:10  */
+  assign fpmi_execute_result = n1023_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:174:10  */
+  assign fpmi_execute_result_delayed = n1159_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:175:10  */
+  assign fpmi_trap_result = n1025_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:176:10  */
+  assign fpmi_trap_result_delayed = n1160_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:177:10  */
+  always @*
+    firstnop = n1162_q; // (isignal)
+  initial
+    firstnop = 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:178:10  */
+  assign fpmi_nop_result = n1041_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:179:10  */
+  assign fpmi_nop_result_delayed = n1163_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:180:10  */
+  assign fpmi_rdwrite_delayed = n1164_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:181:10  */
+  assign fpmi_rs1_data_delayed = n1165_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:182:10  */
+  assign fpmi_rd_delayed = n1166_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:183:10  */
+  assign fpmi_rd_data_delayed = n1167_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:184:10  */
+  assign fpmi_execute_state_delayed = n1168_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:188:10  */
+  assign fpmi_mem_addr_delayed = n1171_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:189:10  */
+  assign fpmi_mem_rsize_delayed = n1172_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:190:10  */
+  assign fpmi_mem_wsize_delayed = n1173_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:191:10  */
+  assign fpmi_mem_rdata_delayed = n1174_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:192:10  */
+  assign fpmi_mem_wdata_delayed = n1175_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:266:3  */
+  neorv32_cpu_control_0_6_40_2fa0f41af34c6e03db998663cb937f6fb29dd0b0 neorv32_cpu_control_inst (
+    .clk_i(clk_gated),
+    .clk_aux_i(clk_i),
+    .rstn_i(rstn_i),
+    .ibus_rsp_i_data(n849_o),
+    .ibus_rsp_i_ack(n850_o),
+    .ibus_rsp_i_err(n851_o),
+    .pmp_fault_i(pmp_fault),
+    .alu_cp_done_i(alu_cp_done),
+    .alu_cmp_i(alu_cmp),
+    .alu_add_i(alu_add),
+    .rf_rs1_i(rs1),
+    .xcsr_rdata_i(xcsr_rdata_res),
+    .irq_dbg_i(dbi_i),
+    .irq_machine_i(irq_machine),
+    .irq_fast_i(firq_i),
+    .lsu_wait_i(lsu_wait),
+    .lsu_mar_i(lsu_mar),
+    .lsu_err_i(lsu_err),
+    .fpmi_signals_fpmi_fetchedpc(neorv32_cpu_control_inst_fpmi_signals_fpmi_fetchedpc),
+    .fpmi_signals_fetchstate(neorv32_cpu_control_inst_fpmi_signals_fetchstate),
+    .fpmi_signals_fpmi_executedinstruction(neorv32_cpu_control_inst_fpmi_signals_fpmi_executedinstruction),
+    .fpmi_signals_fpmi_executedpc(neorv32_cpu_control_inst_fpmi_signals_fpmi_executedpc),
+    .fpmi_signals_executestate(neorv32_cpu_control_inst_fpmi_signals_executestate),
+    .fpmi_signals_executestate_next(neorv32_cpu_control_inst_fpmi_signals_executestate_next),
+    .fpmi_signals_fpmi_exception(neorv32_cpu_control_inst_fpmi_signals_fpmi_exception),
+    .fpmi_signals_fpmi_exception_cause(neorv32_cpu_control_inst_fpmi_signals_fpmi_exception_cause),
+    .fpmi_signals_fpmi_mtvec(neorv32_cpu_control_inst_fpmi_signals_fpmi_mtvec),
+    .fpmi_signals_fpmi_trap(neorv32_cpu_control_inst_fpmi_signals_fpmi_trap),
+    .ctrl_o_rf_wb_en(neorv32_cpu_control_inst_ctrl_o_rf_wb_en),
+    .ctrl_o_rf_rs1(neorv32_cpu_control_inst_ctrl_o_rf_rs1),
+    .ctrl_o_rf_rs2(neorv32_cpu_control_inst_ctrl_o_rf_rs2),
+    .ctrl_o_rf_rd(neorv32_cpu_control_inst_ctrl_o_rf_rd),
+    .ctrl_o_rf_zero_we(neorv32_cpu_control_inst_ctrl_o_rf_zero_we),
+    .ctrl_o_alu_op(neorv32_cpu_control_inst_ctrl_o_alu_op),
+    .ctrl_o_alu_sub(neorv32_cpu_control_inst_ctrl_o_alu_sub),
+    .ctrl_o_alu_opa_mux(neorv32_cpu_control_inst_ctrl_o_alu_opa_mux),
+    .ctrl_o_alu_opb_mux(neorv32_cpu_control_inst_ctrl_o_alu_opb_mux),
+    .ctrl_o_alu_unsigned(neorv32_cpu_control_inst_ctrl_o_alu_unsigned),
+    .ctrl_o_alu_cp_alu(neorv32_cpu_control_inst_ctrl_o_alu_cp_alu),
+    .ctrl_o_alu_cp_cfu(neorv32_cpu_control_inst_ctrl_o_alu_cp_cfu),
+    .ctrl_o_alu_cp_fpu(neorv32_cpu_control_inst_ctrl_o_alu_cp_fpu),
+    .ctrl_o_lsu_req(neorv32_cpu_control_inst_ctrl_o_lsu_req),
+    .ctrl_o_lsu_rw(neorv32_cpu_control_inst_ctrl_o_lsu_rw),
+    .ctrl_o_lsu_mo_we(neorv32_cpu_control_inst_ctrl_o_lsu_mo_we),
+    .ctrl_o_lsu_fence(neorv32_cpu_control_inst_ctrl_o_lsu_fence),
+    .ctrl_o_lsu_priv(neorv32_cpu_control_inst_ctrl_o_lsu_priv),
+    .ctrl_o_ir_funct3(neorv32_cpu_control_inst_ctrl_o_ir_funct3),
+    .ctrl_o_ir_funct12(neorv32_cpu_control_inst_ctrl_o_ir_funct12),
+    .ctrl_o_ir_opcode(neorv32_cpu_control_inst_ctrl_o_ir_opcode),
+    .ctrl_o_cpu_priv(neorv32_cpu_control_inst_ctrl_o_cpu_priv),
+    .ctrl_o_cpu_sleep(neorv32_cpu_control_inst_ctrl_o_cpu_sleep),
+    .ctrl_o_cpu_trap(neorv32_cpu_control_inst_ctrl_o_cpu_trap),
+    .ctrl_o_cpu_debug(neorv32_cpu_control_inst_ctrl_o_cpu_debug),
+    .ibus_req_o_addr(neorv32_cpu_control_inst_ibus_req_o_addr),
+    .ibus_req_o_data(neorv32_cpu_control_inst_ibus_req_o_data),
+    .ibus_req_o_ben(neorv32_cpu_control_inst_ibus_req_o_ben),
+    .ibus_req_o_stb(neorv32_cpu_control_inst_ibus_req_o_stb),
+    .ibus_req_o_rw(neorv32_cpu_control_inst_ibus_req_o_rw),
+    .ibus_req_o_src(neorv32_cpu_control_inst_ibus_req_o_src),
+    .ibus_req_o_priv(neorv32_cpu_control_inst_ibus_req_o_priv),
+    .ibus_req_o_amo(neorv32_cpu_control_inst_ibus_req_o_amo),
+    .ibus_req_o_amoop(neorv32_cpu_control_inst_ibus_req_o_amoop),
+    .ibus_req_o_fence(neorv32_cpu_control_inst_ibus_req_o_fence),
+    .ibus_req_o_sleep(neorv32_cpu_control_inst_ibus_req_o_sleep),
+    .ibus_req_o_debug(neorv32_cpu_control_inst_ibus_req_o_debug),
+    .alu_imm_o(neorv32_cpu_control_inst_alu_imm_o),
+    .pc_curr_o(neorv32_cpu_control_inst_pc_curr_o),
+    .pc_next_o(neorv32_cpu_control_inst_pc_next_o),
+    .pc_ret_o(neorv32_cpu_control_inst_pc_ret_o),
+    .csr_rdata_o(neorv32_cpu_control_inst_csr_rdata_o),
+    .xcsr_we_o(neorv32_cpu_control_inst_xcsr_we_o),
+    .xcsr_re_o(),
+    .xcsr_addr_o(neorv32_cpu_control_inst_xcsr_addr_o),
+    .xcsr_wdata_o(neorv32_cpu_control_inst_xcsr_wdata_o));
+  assign n843_o = {neorv32_cpu_control_inst_fpmi_signals_fpmi_trap, neorv32_cpu_control_inst_fpmi_signals_fpmi_mtvec, neorv32_cpu_control_inst_fpmi_signals_fpmi_exception_cause, neorv32_cpu_control_inst_fpmi_signals_fpmi_exception, neorv32_cpu_control_inst_fpmi_signals_executestate_next, neorv32_cpu_control_inst_fpmi_signals_executestate, neorv32_cpu_control_inst_fpmi_signals_fpmi_executedpc, neorv32_cpu_control_inst_fpmi_signals_fpmi_executedinstruction, neorv32_cpu_control_inst_fpmi_signals_fetchstate, neorv32_cpu_control_inst_fpmi_signals_fpmi_fetchedpc};
+  assign n845_o = {neorv32_cpu_control_inst_ctrl_o_cpu_debug, neorv32_cpu_control_inst_ctrl_o_cpu_trap, neorv32_cpu_control_inst_ctrl_o_cpu_sleep, neorv32_cpu_control_inst_ctrl_o_cpu_priv, neorv32_cpu_control_inst_ctrl_o_ir_opcode, neorv32_cpu_control_inst_ctrl_o_ir_funct12, neorv32_cpu_control_inst_ctrl_o_ir_funct3, neorv32_cpu_control_inst_ctrl_o_lsu_priv, neorv32_cpu_control_inst_ctrl_o_lsu_fence, neorv32_cpu_control_inst_ctrl_o_lsu_mo_we, neorv32_cpu_control_inst_ctrl_o_lsu_rw, neorv32_cpu_control_inst_ctrl_o_lsu_req, neorv32_cpu_control_inst_ctrl_o_alu_cp_fpu, neorv32_cpu_control_inst_ctrl_o_alu_cp_cfu, neorv32_cpu_control_inst_ctrl_o_alu_cp_alu, neorv32_cpu_control_inst_ctrl_o_alu_unsigned, neorv32_cpu_control_inst_ctrl_o_alu_opb_mux, neorv32_cpu_control_inst_ctrl_o_alu_opa_mux, neorv32_cpu_control_inst_ctrl_o_alu_sub, neorv32_cpu_control_inst_ctrl_o_alu_op, neorv32_cpu_control_inst_ctrl_o_rf_zero_we, neorv32_cpu_control_inst_ctrl_o_rf_rd, neorv32_cpu_control_inst_ctrl_o_rf_rs2, neorv32_cpu_control_inst_ctrl_o_rf_rs1, neorv32_cpu_control_inst_ctrl_o_rf_wb_en};
+  assign n847_o = {neorv32_cpu_control_inst_ibus_req_o_debug, neorv32_cpu_control_inst_ibus_req_o_sleep, neorv32_cpu_control_inst_ibus_req_o_fence, neorv32_cpu_control_inst_ibus_req_o_amoop, neorv32_cpu_control_inst_ibus_req_o_amo, neorv32_cpu_control_inst_ibus_req_o_priv, neorv32_cpu_control_inst_ibus_req_o_src, neorv32_cpu_control_inst_ibus_req_o_rw, neorv32_cpu_control_inst_ibus_req_o_stb, neorv32_cpu_control_inst_ibus_req_o_ben, neorv32_cpu_control_inst_ibus_req_o_data, neorv32_cpu_control_inst_ibus_req_o_addr};
+  assign n849_o = n791_o[31:0];
+  assign n850_o = n791_o[32];
+  assign n851_o = n791_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:354:24  */
+  assign n860_o = {mti_i, mei_i};
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:354:32  */
+  assign n861_o = {n860_o, msi_i};
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:357:36  */
+  assign n862_o = xcsr_rdata_pmp | xcsr_rdata_alu;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:362:3  */
+  neorv32_cpu_regfile_29e2dcfbb16f63bb0254df7585a15bb6fb5e927d neorv32_cpu_regfile_inst (
+    .clk_i(clk_gated),
+    .rstn_i(rstn_i),
+    .ctrl_i_rf_wb_en(n863_o),
+    .ctrl_i_rf_rs1(n864_o),
+    .ctrl_i_rf_rs2(n865_o),
+    .ctrl_i_rf_rd(n866_o),
+    .ctrl_i_rf_zero_we(n867_o),
+    .ctrl_i_alu_op(n868_o),
+    .ctrl_i_alu_sub(n869_o),
+    .ctrl_i_alu_opa_mux(n870_o),
+    .ctrl_i_alu_opb_mux(n871_o),
+    .ctrl_i_alu_unsigned(n872_o),
+    .ctrl_i_alu_cp_alu(n873_o),
+    .ctrl_i_alu_cp_cfu(n874_o),
+    .ctrl_i_alu_cp_fpu(n875_o),
+    .ctrl_i_lsu_req(n876_o),
+    .ctrl_i_lsu_rw(n877_o),
+    .ctrl_i_lsu_mo_we(n878_o),
+    .ctrl_i_lsu_fence(n879_o),
+    .ctrl_i_lsu_priv(n880_o),
+    .ctrl_i_ir_funct3(n881_o),
+    .ctrl_i_ir_funct12(n882_o),
+    .ctrl_i_ir_opcode(n883_o),
+    .ctrl_i_cpu_priv(n884_o),
+    .ctrl_i_cpu_sleep(n885_o),
+    .ctrl_i_cpu_trap(n886_o),
+    .ctrl_i_cpu_debug(n887_o),
+    .rd_i(rf_wdata),
+    .rs1_o(neorv32_cpu_regfile_inst_rs1_o),
+    .rs2_o(neorv32_cpu_regfile_inst_rs2_o),
+    .rs3_o(neorv32_cpu_regfile_inst_rs3_o));
+  assign n863_o = ctrl[0];
+  assign n864_o = ctrl[5:1];
+  assign n865_o = ctrl[10:6];
+  assign n866_o = ctrl[15:11];
+  assign n867_o = ctrl[16];
+  assign n868_o = ctrl[19:17];
+  assign n869_o = ctrl[20];
+  assign n870_o = ctrl[21];
+  assign n871_o = ctrl[22];
+  assign n872_o = ctrl[23];
+  assign n873_o = ctrl[24];
+  assign n874_o = ctrl[25];
+  assign n875_o = ctrl[26];
+  assign n876_o = ctrl[27];
+  assign n877_o = ctrl[28];
+  assign n878_o = ctrl[29];
+  assign n879_o = ctrl[30];
+  assign n880_o = ctrl[31];
+  assign n881_o = ctrl[34:32];
+  assign n882_o = ctrl[46:35];
+  assign n883_o = ctrl[53:47];
+  assign n884_o = ctrl[54];
+  assign n885_o = ctrl[55];
+  assign n886_o = ctrl[56];
+  assign n887_o = ctrl[57];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:381:23  */
+  assign n891_o = alu_res | lsu_rdata;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:381:36  */
+  assign n892_o = n891_o | csr_rdata;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:381:49  */
+  assign n893_o = n892_o | pc_ret;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:386:3  */
+  neorv32_cpu_alu_1406c769ae97e111cbd2718456f3d6a02c099cd2 neorv32_cpu_alu_inst (
+    .clk_i(clk_gated),
+    .rstn_i(rstn_i),
+    .ctrl_i_rf_wb_en(n894_o),
+    .ctrl_i_rf_rs1(n895_o),
+    .ctrl_i_rf_rs2(n896_o),
+    .ctrl_i_rf_rd(n897_o),
+    .ctrl_i_rf_zero_we(n898_o),
+    .ctrl_i_alu_op(n899_o),
+    .ctrl_i_alu_sub(n900_o),
+    .ctrl_i_alu_opa_mux(n901_o),
+    .ctrl_i_alu_opb_mux(n902_o),
+    .ctrl_i_alu_unsigned(n903_o),
+    .ctrl_i_alu_cp_alu(n904_o),
+    .ctrl_i_alu_cp_cfu(n905_o),
+    .ctrl_i_alu_cp_fpu(n906_o),
+    .ctrl_i_lsu_req(n907_o),
+    .ctrl_i_lsu_rw(n908_o),
+    .ctrl_i_lsu_mo_we(n909_o),
+    .ctrl_i_lsu_fence(n910_o),
+    .ctrl_i_lsu_priv(n911_o),
+    .ctrl_i_ir_funct3(n912_o),
+    .ctrl_i_ir_funct12(n913_o),
+    .ctrl_i_ir_opcode(n914_o),
+    .ctrl_i_cpu_priv(n915_o),
+    .ctrl_i_cpu_sleep(n916_o),
+    .ctrl_i_cpu_trap(n917_o),
+    .ctrl_i_cpu_debug(n918_o),
+    .csr_we_i(xcsr_we),
+    .csr_addr_i(xcsr_addr),
+    .csr_wdata_i(xcsr_wdata),
+    .rs1_i(rs1),
+    .rs2_i(rs2),
+    .rs3_i(rs3),
+    .pc_i(pc_curr),
+    .imm_i(alu_imm),
+    .csr_rdata_o(neorv32_cpu_alu_inst_csr_rdata_o),
+    .cmp_o(neorv32_cpu_alu_inst_cmp_o),
+    .res_o(neorv32_cpu_alu_inst_res_o),
+    .add_o(neorv32_cpu_alu_inst_add_o),
+    .cp_done_o(neorv32_cpu_alu_inst_cp_done_o));
+  assign n894_o = ctrl[0];
+  assign n895_o = ctrl[5:1];
+  assign n896_o = ctrl[10:6];
+  assign n897_o = ctrl[15:11];
+  assign n898_o = ctrl[16];
+  assign n899_o = ctrl[19:17];
+  assign n900_o = ctrl[20];
+  assign n901_o = ctrl[21];
+  assign n902_o = ctrl[22];
+  assign n903_o = ctrl[23];
+  assign n904_o = ctrl[24];
+  assign n905_o = ctrl[25];
+  assign n906_o = ctrl[26];
+  assign n907_o = ctrl[27];
+  assign n908_o = ctrl[28];
+  assign n909_o = ctrl[29];
+  assign n910_o = ctrl[30];
+  assign n911_o = ctrl[31];
+  assign n912_o = ctrl[34:32];
+  assign n913_o = ctrl[46:35];
+  assign n914_o = ctrl[53:47];
+  assign n915_o = ctrl[54];
+  assign n916_o = ctrl[55];
+  assign n917_o = ctrl[56];
+  assign n918_o = ctrl[57];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:436:3  */
+  neorv32_cpu_lsu_5ba93c9db0cff93f52b521d7420e43f6eda2784f neorv32_cpu_lsu_inst (
+    .clk_i(clk_gated),
+    .rstn_i(rstn_i),
+    .ctrl_i_rf_wb_en(n924_o),
+    .ctrl_i_rf_rs1(n925_o),
+    .ctrl_i_rf_rs2(n926_o),
+    .ctrl_i_rf_rd(n927_o),
+    .ctrl_i_rf_zero_we(n928_o),
+    .ctrl_i_alu_op(n929_o),
+    .ctrl_i_alu_sub(n930_o),
+    .ctrl_i_alu_opa_mux(n931_o),
+    .ctrl_i_alu_opb_mux(n932_o),
+    .ctrl_i_alu_unsigned(n933_o),
+    .ctrl_i_alu_cp_alu(n934_o),
+    .ctrl_i_alu_cp_cfu(n935_o),
+    .ctrl_i_alu_cp_fpu(n936_o),
+    .ctrl_i_lsu_req(n937_o),
+    .ctrl_i_lsu_rw(n938_o),
+    .ctrl_i_lsu_mo_we(n939_o),
+    .ctrl_i_lsu_fence(n940_o),
+    .ctrl_i_lsu_priv(n941_o),
+    .ctrl_i_ir_funct3(n942_o),
+    .ctrl_i_ir_funct12(n943_o),
+    .ctrl_i_ir_opcode(n944_o),
+    .ctrl_i_cpu_priv(n945_o),
+    .ctrl_i_cpu_sleep(n946_o),
+    .ctrl_i_cpu_trap(n947_o),
+    .ctrl_i_cpu_debug(n948_o),
+    .addr_i(alu_add),
+    .wdata_i(rs2),
+    .pmp_fault_i(pmp_fault),
+    .dbus_rsp_i_data(n955_o),
+    .dbus_rsp_i_ack(n956_o),
+    .dbus_rsp_i_err(n957_o),
+    .rdata_o(neorv32_cpu_lsu_inst_rdata_o),
+    .mar_o(neorv32_cpu_lsu_inst_mar_o),
+    .wait_o(neorv32_cpu_lsu_inst_wait_o),
+    .err_o(neorv32_cpu_lsu_inst_err_o),
+    .dbus_req_o_addr(neorv32_cpu_lsu_inst_dbus_req_o_addr),
+    .dbus_req_o_data(neorv32_cpu_lsu_inst_dbus_req_o_data),
+    .dbus_req_o_ben(neorv32_cpu_lsu_inst_dbus_req_o_ben),
+    .dbus_req_o_stb(neorv32_cpu_lsu_inst_dbus_req_o_stb),
+    .dbus_req_o_rw(neorv32_cpu_lsu_inst_dbus_req_o_rw),
+    .dbus_req_o_src(neorv32_cpu_lsu_inst_dbus_req_o_src),
+    .dbus_req_o_priv(neorv32_cpu_lsu_inst_dbus_req_o_priv),
+    .dbus_req_o_amo(neorv32_cpu_lsu_inst_dbus_req_o_amo),
+    .dbus_req_o_amoop(neorv32_cpu_lsu_inst_dbus_req_o_amoop),
+    .dbus_req_o_fence(neorv32_cpu_lsu_inst_dbus_req_o_fence),
+    .dbus_req_o_sleep(neorv32_cpu_lsu_inst_dbus_req_o_sleep),
+    .dbus_req_o_debug(neorv32_cpu_lsu_inst_dbus_req_o_debug));
+  assign n924_o = ctrl[0];
+  assign n925_o = ctrl[5:1];
+  assign n926_o = ctrl[10:6];
+  assign n927_o = ctrl[15:11];
+  assign n928_o = ctrl[16];
+  assign n929_o = ctrl[19:17];
+  assign n930_o = ctrl[20];
+  assign n931_o = ctrl[21];
+  assign n932_o = ctrl[22];
+  assign n933_o = ctrl[23];
+  assign n934_o = ctrl[24];
+  assign n935_o = ctrl[25];
+  assign n936_o = ctrl[26];
+  assign n937_o = ctrl[27];
+  assign n938_o = ctrl[28];
+  assign n939_o = ctrl[29];
+  assign n940_o = ctrl[30];
+  assign n941_o = ctrl[31];
+  assign n942_o = ctrl[34:32];
+  assign n943_o = ctrl[46:35];
+  assign n944_o = ctrl[53:47];
+  assign n945_o = ctrl[54];
+  assign n946_o = ctrl[55];
+  assign n947_o = ctrl[56];
+  assign n948_o = ctrl[57];
+  assign n953_o = {neorv32_cpu_lsu_inst_dbus_req_o_debug, neorv32_cpu_lsu_inst_dbus_req_o_sleep, neorv32_cpu_lsu_inst_dbus_req_o_fence, neorv32_cpu_lsu_inst_dbus_req_o_amoop, neorv32_cpu_lsu_inst_dbus_req_o_amo, neorv32_cpu_lsu_inst_dbus_req_o_priv, neorv32_cpu_lsu_inst_dbus_req_o_src, neorv32_cpu_lsu_inst_dbus_req_o_rw, neorv32_cpu_lsu_inst_dbus_req_o_stb, neorv32_cpu_lsu_inst_dbus_req_o_ben, neorv32_cpu_lsu_inst_dbus_req_o_data, neorv32_cpu_lsu_inst_dbus_req_o_addr};
+  assign n955_o = n805_o[31:0];
+  assign n956_o = n805_o[32];
+  assign n957_o = n805_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:463:5  */
+  neorv32_cpu_pmp_2_64_9159cb8bcee7fcb95582f140960cdae72788d326 pmp_inst_true_neorv32_cpu_pmp_inst (
+    .clk_i(clk_gated),
+    .rstn_i(rstn_i),
+    .ctrl_i_rf_wb_en(n958_o),
+    .ctrl_i_rf_rs1(n959_o),
+    .ctrl_i_rf_rs2(n960_o),
+    .ctrl_i_rf_rd(n961_o),
+    .ctrl_i_rf_zero_we(n962_o),
+    .ctrl_i_alu_op(n963_o),
+    .ctrl_i_alu_sub(n964_o),
+    .ctrl_i_alu_opa_mux(n965_o),
+    .ctrl_i_alu_opb_mux(n966_o),
+    .ctrl_i_alu_unsigned(n967_o),
+    .ctrl_i_alu_cp_alu(n968_o),
+    .ctrl_i_alu_cp_cfu(n969_o),
+    .ctrl_i_alu_cp_fpu(n970_o),
+    .ctrl_i_lsu_req(n971_o),
+    .ctrl_i_lsu_rw(n972_o),
+    .ctrl_i_lsu_mo_we(n973_o),
+    .ctrl_i_lsu_fence(n974_o),
+    .ctrl_i_lsu_priv(n975_o),
+    .ctrl_i_ir_funct3(n976_o),
+    .ctrl_i_ir_funct12(n977_o),
+    .ctrl_i_ir_opcode(n978_o),
+    .ctrl_i_cpu_priv(n979_o),
+    .ctrl_i_cpu_sleep(n980_o),
+    .ctrl_i_cpu_trap(n981_o),
+    .ctrl_i_cpu_debug(n982_o),
+    .csr_we_i(xcsr_we),
+    .csr_addr_i(xcsr_addr),
+    .csr_wdata_i(xcsr_wdata),
+    .addr_if_i(pc_next),
+    .addr_ls_i(alu_add),
+    .csr_rdata_o(pmp_inst_true_neorv32_cpu_pmp_inst_csr_rdata_o),
+    .fault_o(pmp_inst_true_neorv32_cpu_pmp_inst_fault_o));
+  assign n958_o = ctrl[0];
+  assign n959_o = ctrl[5:1];
+  assign n960_o = ctrl[10:6];
+  assign n961_o = ctrl[15:11];
+  assign n962_o = ctrl[16];
+  assign n963_o = ctrl[19:17];
+  assign n964_o = ctrl[20];
+  assign n965_o = ctrl[21];
+  assign n966_o = ctrl[22];
+  assign n967_o = ctrl[23];
+  assign n968_o = ctrl[24];
+  assign n969_o = ctrl[25];
+  assign n970_o = ctrl[26];
+  assign n971_o = ctrl[27];
+  assign n972_o = ctrl[28];
+  assign n973_o = ctrl[29];
+  assign n974_o = ctrl[30];
+  assign n975_o = ctrl[31];
+  assign n976_o = ctrl[34:32];
+  assign n977_o = ctrl[46:35];
+  assign n978_o = ctrl[53:47];
+  assign n979_o = ctrl[54];
+  assign n980_o = ctrl[55];
+  assign n981_o = ctrl[56];
+  assign n982_o = ctrl[57];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:499:40  */
+  assign n986_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:500:45  */
+  assign n987_o = fpmi_signals[105:102];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:501:38  */
+  assign n988_o = fpmi_signals[33:32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:505:20  */
+  assign n989_o = n791_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:505:38  */
+  assign n990_o = n791_o[33];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:505:24  */
+  assign n991_o = n989_o | n990_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:506:44  */
+  assign n993_o = fpmi_signals[33:32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:506:55  */
+  assign n995_o = n993_o == 2'b10;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:506:25  */
+  assign n996_o = n995_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:505:5  */
+  assign n999_o = n991_o ? n996_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:510:43  */
+  assign n1000_o = n791_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:511:34  */
+  assign n1001_o = n847_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:513:36  */
+  assign n1002_o = fpmi_signals[106];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:514:42  */
+  assign n1003_o = fpmi_signals[113:107];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:515:32  */
+  assign n1004_o = fpmi_signals[145:114];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:22  */
+  assign n1005_o = fpmi_signals[105:102];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:40  */
+  assign n1007_o = n1005_o == 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:66  */
+  assign n1008_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:79  */
+  assign n1010_o = n1008_o != 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:49  */
+  assign n1011_o = n1010_o & n1007_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:106  */
+  assign n1012_o = fpmi_signals[97:66];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:122  */
+  assign n1013_o = n1012_o != pc_next;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:89  */
+  assign n1014_o = n1013_o & n1011_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:519:24  */
+  assign n1015_o = fpmi_signals[106];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:519:7  */
+  assign n1018_o = n1015_o ? 1'b0 : 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:519:7  */
+  assign n1021_o = n1015_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:5  */
+  assign n1023_o = n1014_o ? n1018_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:517:5  */
+  assign n1025_o = n1014_o ? n1021_o : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:22  */
+  assign n1026_o = fpmi_signals[105:102];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:40  */
+  assign n1028_o = n1026_o == 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:66  */
+  assign n1029_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:79  */
+  assign n1031_o = n1029_o != 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:49  */
+  assign n1032_o = n1031_o & n1028_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:113  */
+  assign n1034_o = fpmi_execute_result != 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:89  */
+  assign n1035_o = n1034_o & n1032_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:142  */
+  assign n1037_o = fpmi_trap_result != 1'b1;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:120  */
+  assign n1038_o = n1037_o & n1035_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:531:5  */
+  assign n1041_o = n1038_o ? 1'b1 : 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:543:44  */
+  assign n1044_o = firstnop & fpmi_nop_result;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:544:50  */
+  assign n1045_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:549:46  */
+  assign n1051_o = fpmi_signals[65:34];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:550:37  */
+  assign n1052_o = fpmi_signals[97:66];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:552:23  */
+  assign n1053_o = ctrl[55];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:556:36  */
+  assign n1055_o = ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:558:31  */
+  assign n1056_o = ctrl[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:562:5  */
+  assign n1061_o = fpmi_rdwrite_delayed ? fpmi_rs1_data_delayed : rs1;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:568:22  */
+  assign n1062_o = ctrl[5:1];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:569:22  */
+  assign n1063_o = ctrl[10:6];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:572:14  */
+  assign n1064_o = ctrl[0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:573:23  */
+  assign n1065_o = ctrl[15:11];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:576:7  */
+  assign n1067_o = fpmi_rdwrite_delayed ? fpmi_rd_delayed : 5'b00000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:576:7  */
+  assign n1069_o = fpmi_rdwrite_delayed ? fpmi_rd_data_delayed : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:572:5  */
+  assign n1070_o = n1064_o ? n1065_o : n1067_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:572:5  */
+  assign n1071_o = n1064_o ? rf_wdata : n1069_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:646:22  */
+  assign n1073_o = n805_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:648:24  */
+  assign n1075_o = n953_o[69];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:649:48  */
+  assign n1076_o = n953_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:650:48  */
+  assign n1077_o = n953_o[63:32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:657:48  */
+  assign n1078_o = n953_o[67:64];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:648:9  */
+  assign n1080_o = n1075_o ? 4'b0000 : n1078_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:648:9  */
+  assign n1082_o = n1075_o ? n1076_o : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:648:9  */
+  assign n1084_o = n1075_o ? n1077_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:646:7  */
+  assign n1086_o = n1073_o ? lsu_mar : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:646:7  */
+  assign n1088_o = n1073_o ? n1080_o : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:646:7  */
+  assign n1090_o = n1073_o ? n1082_o : 4'b0000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:646:7  */
+  assign n1092_o = n1073_o ? n1084_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:669:22  */
+  assign n1098_o = n805_o[32];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:670:24  */
+  assign n1099_o = n953_o[69];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:674:38  */
+  assign n1101_o = fpmi_mem_rsize_delayed == 4'b0010;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:675:87  */
+  assign n1102_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:675:56  */
+  assign n1104_o = n1102_o << 31'b0000000000000000000000000001000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:676:41  */
+  assign n1106_o = fpmi_mem_rsize_delayed == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:677:87  */
+  assign n1107_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:677:56  */
+  assign n1109_o = n1107_o << 31'b0000000000000000000000000010000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:678:41  */
+  assign n1111_o = fpmi_mem_rsize_delayed == 4'b1000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:679:87  */
+  assign n1112_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:679:56  */
+  assign n1114_o = n1112_o << 31'b0000000000000000000000000011000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:680:41  */
+  assign n1116_o = fpmi_mem_rsize_delayed == 4'b0110;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:681:87  */
+  assign n1117_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:681:56  */
+  assign n1119_o = n1117_o << 31'b0000000000000000000000000001000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:682:41  */
+  assign n1121_o = fpmi_mem_rsize_delayed == 4'b1100;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:683:87  */
+  assign n1122_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:683:56  */
+  assign n1124_o = n1122_o << 31'b0000000000000000000000000010000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:685:50  */
+  assign n1125_o = n805_o[31:0];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:682:11  */
+  assign n1126_o = n1121_o ? n1124_o : n1125_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:680:11  */
+  assign n1127_o = n1116_o ? n1119_o : n1126_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:678:11  */
+  assign n1128_o = n1111_o ? n1114_o : n1127_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:676:11  */
+  assign n1129_o = n1106_o ? n1109_o : n1128_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:674:11  */
+  assign n1130_o = n1101_o ? n1104_o : n1129_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:670:9  */
+  assign n1132_o = n1099_o ? 32'b00000000000000000000000000000000 : n1130_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:669:7  */
+  assign n1134_o = n1098_o ? n1132_o : 32'b00000000000000000000000000000000;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:22  */
+  assign n1136_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:35  */
+  assign n1138_o = n1136_o == 4'b0001;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:60  */
+  assign n1139_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:73  */
+  assign n1141_o = n1139_o == 4'b0010;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:44  */
+  assign n1142_o = n1138_o | n1141_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:98  */
+  assign n1143_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:111  */
+  assign n1145_o = n1143_o == 4'b0011;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:82  */
+  assign n1146_o = n1142_o | n1145_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:136  */
+  assign n1147_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:149  */
+  assign n1149_o = n1147_o == 4'b0100;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:120  */
+  assign n1150_o = n1146_o | n1149_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:174  */
+  assign n1151_o = fpmi_signals[101:98];
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:187  */
+  assign n1153_o = n1151_o == 4'b1001;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:158  */
+  assign n1154_o = n1150_o | n1153_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:700:5  */
+  assign n1156_o = n1154_o ? 1'b1 : fpmi_nop_result_delayed;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  always @(posedge clk_i)
+    n1159_q <= fpmi_execute_result;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  always @(posedge clk_i)
+    n1160_q <= fpmi_trap_result;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  assign n1161_o = fpmi_nop_result ? fpmi_nop_result : firstnop;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  always @(posedge clk_i)
+    n1162_q <= n1161_o;
+  initial
+    n1162_q = 1'b0;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  always @(posedge clk_i)
+    n1163_q <= n1044_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:555:5  */
+  always @(posedge clk_i)
+    n1164_q <= n1055_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:555:5  */
+  always @(posedge clk_i)
+    n1165_q <= rs1;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:555:5  */
+  always @(posedge clk_i)
+    n1166_q <= n1056_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:555:5  */
+  always @(posedge clk_i)
+    n1167_q <= rf_wdata;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:537:5  */
+  always @(posedge clk_i)
+    n1168_q <= n1045_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:644:5  */
+  always @(posedge clk_i)
+    n1171_q <= n1086_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:644:5  */
+  always @(posedge clk_i)
+    n1172_q <= n1088_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:644:5  */
+  always @(posedge clk_i)
+    n1173_q <= n1090_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:668:5  */
+  always @(posedge clk_i)
+    n1174_q <= n1134_o;
+  /* ../neorv32/rtl/core/neorv32_cpu.vhd:644:5  */
+  always @(posedge clk_i)
+    n1175_q <= n1092_o;
+endmodule
+
+module neorv32_sys_clock_12
+  (input  clk_i,
+   input  rstn_i,
+   input  [11:0] enable_i,
+   output [7:0] clk_en_o);
+  wire en;
+  wire [11:0] cnt;
+  wire [11:0] cnt2;
+  wire n665_o;
+  wire n673_o;
+  wire n675_o;
+  wire n677_o;
+  wire n678_o;
+  wire n679_o;
+  wire n680_o;
+  wire n681_o;
+  wire n682_o;
+  wire n683_o;
+  wire n684_o;
+  wire n685_o;
+  wire n686_o;
+  wire n687_o;
+  wire n688_o;
+  wire n689_o;
+  wire n690_o;
+  wire n691_o;
+  wire n692_o;
+  wire n693_o;
+  wire n694_o;
+  wire n695_o;
+  wire n696_o;
+  wire n697_o;
+  wire n698_o;
+  wire [11:0] n700_o;
+  wire [11:0] n702_o;
+  wire n713_o;
+  wire n714_o;
+  wire n715_o;
+  wire n716_o;
+  wire n717_o;
+  wire n718_o;
+  wire n719_o;
+  wire n720_o;
+  wire n721_o;
+  wire n722_o;
+  wire n723_o;
+  wire n724_o;
+  wire n725_o;
+  wire n726_o;
+  wire n727_o;
+  wire n728_o;
+  wire n729_o;
+  wire n730_o;
+  wire n731_o;
+  wire n732_o;
+  wire n733_o;
+  wire n734_o;
+  wire n735_o;
+  wire n736_o;
+  wire n737_o;
+  wire n738_o;
+  wire n739_o;
+  wire n740_o;
+  wire n741_o;
+  wire n742_o;
+  wire n743_o;
+  wire n744_o;
+  reg n745_q;
+  reg [11:0] n746_q;
+  reg [11:0] n747_q;
+  wire [7:0] n748_o;
+  assign clk_en_o = n748_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:98:10  */
+  assign en = n745_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:99:10  */
+  assign cnt = n746_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:99:15  */
+  assign cnt2 = n747_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:107:16  */
+  assign n665_o = ~rstn_i;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n673_o = enable_i[11];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n675_o = 1'b0 | n673_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n677_o = enable_i[10];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n678_o = n675_o | n677_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n679_o = enable_i[9];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n680_o = n678_o | n679_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n681_o = enable_i[8];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n682_o = n680_o | n681_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n683_o = enable_i[7];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n684_o = n682_o | n683_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n685_o = enable_i[6];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n686_o = n684_o | n685_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n687_o = enable_i[5];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n688_o = n686_o | n687_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n689_o = enable_i[4];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n690_o = n688_o | n689_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n691_o = enable_i[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n692_o = n690_o | n691_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n693_o = enable_i[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n694_o = n692_o | n693_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n695_o = enable_i[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n696_o = n694_o | n695_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:30  */
+  assign n697_o = enable_i[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1059:22  */
+  assign n698_o = n696_o | n697_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:114:48  */
+  assign n700_o = cnt + 12'b000000000001;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:113:7  */
+  assign n702_o = en ? n700_o : 12'b000000000000;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:123:33  */
+  assign n713_o = cnt[0];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:123:51  */
+  assign n714_o = cnt2[0];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:123:43  */
+  assign n715_o = ~n714_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:123:38  */
+  assign n716_o = n713_o & n715_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:124:33  */
+  assign n717_o = cnt[1];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:124:51  */
+  assign n718_o = cnt2[1];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:124:43  */
+  assign n719_o = ~n718_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:124:38  */
+  assign n720_o = n717_o & n719_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:125:33  */
+  assign n721_o = cnt[2];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:125:51  */
+  assign n722_o = cnt2[2];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:125:43  */
+  assign n723_o = ~n722_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:125:38  */
+  assign n724_o = n721_o & n723_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:126:33  */
+  assign n725_o = cnt[5];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:126:51  */
+  assign n726_o = cnt2[5];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:126:43  */
+  assign n727_o = ~n726_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:126:38  */
+  assign n728_o = n725_o & n727_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:127:33  */
+  assign n729_o = cnt[6];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:127:51  */
+  assign n730_o = cnt2[6];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:127:43  */
+  assign n731_o = ~n730_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:127:38  */
+  assign n732_o = n729_o & n731_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:128:33  */
+  assign n733_o = cnt[9];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:128:51  */
+  assign n734_o = cnt2[9];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:128:43  */
+  assign n735_o = ~n734_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:128:38  */
+  assign n736_o = n733_o & n735_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:129:33  */
+  assign n737_o = cnt[10];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:129:51  */
+  assign n738_o = cnt2[10];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:129:43  */
+  assign n739_o = ~n738_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:129:38  */
+  assign n740_o = n737_o & n739_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:130:33  */
+  assign n741_o = cnt[11];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:130:51  */
+  assign n742_o = cnt2[11];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:130:43  */
+  assign n743_o = ~n742_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:130:38  */
+  assign n744_o = n741_o & n743_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:111:5  */
+  always @(posedge clk_i or posedge n665_o)
+    if (n665_o)
+      n745_q <= 1'b0;
+    else
+      n745_q <= n698_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:111:5  */
+  always @(posedge clk_i or posedge n665_o)
+    if (n665_o)
+      n746_q <= 12'b000000000000;
+    else
+      n746_q <= n702_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:111:5  */
+  always @(posedge clk_i or posedge n665_o)
+    if (n665_o)
+      n747_q <= 12'b000000000000;
+    else
+      n747_q <= cnt;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:107:5  */
+  assign n748_o = {n744_o, n740_o, n736_o, n732_o, n728_o, n724_o, n720_o, n716_o};
+endmodule
+
+module neorv32_sys_reset
+  (input  clk_i,
+   input  rstn_ext_i,
+   input  rstn_wdt_i,
+   input  rstn_dbg_i,
+   output rstn_ext_o,
+   output rstn_sys_o);
+  wire [3:0] sreg_sys;
+  wire [3:0] sreg_ext;
+  wire n601_o;
+  wire [2:0] n603_o;
+  wire [3:0] n605_o;
+  wire n612_o;
+  wire n614_o;
+  wire n616_o;
+  wire n617_o;
+  wire n618_o;
+  wire n619_o;
+  wire n620_o;
+  wire n621_o;
+  wire n622_o;
+  wire n623_o;
+  wire n624_o;
+  wire [2:0] n625_o;
+  wire [3:0] n627_o;
+  wire [3:0] n629_o;
+  wire n636_o;
+  wire n638_o;
+  wire n640_o;
+  wire n641_o;
+  wire n642_o;
+  wire n643_o;
+  wire n644_o;
+  wire n645_o;
+  reg [3:0] n659_q;
+  reg [3:0] n660_q;
+  reg n661_q;
+  reg n662_q;
+  assign rstn_ext_o = n661_q;
+  assign rstn_sys_o = n662_q;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:33:10  */
+  assign sreg_sys = n659_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:33:20  */
+  assign sreg_ext = n660_q; // (signal)
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:41:20  */
+  assign n601_o = ~rstn_ext_i;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:48:29  */
+  assign n603_o = sreg_ext[2:0];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:48:56  */
+  assign n605_o = {n603_o, 1'b1};
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n612_o = sreg_ext[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n614_o = 1'b1 & n612_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n616_o = sreg_ext[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n617_o = n614_o & n616_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n618_o = sreg_ext[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n619_o = n617_o & n618_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n620_o = sreg_ext[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n621_o = n619_o & n620_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:51:22  */
+  assign n622_o = ~rstn_wdt_i;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:51:44  */
+  assign n623_o = ~rstn_dbg_i;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:51:29  */
+  assign n624_o = n622_o | n623_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:54:29  */
+  assign n625_o = sreg_sys[2:0];
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:54:56  */
+  assign n627_o = {n625_o, 1'b1};
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:51:7  */
+  assign n629_o = n624_o ? 4'b0000 : n627_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n636_o = sreg_sys[3];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n638_o = 1'b1 & n636_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n640_o = sreg_sys[2];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n641_o = n638_o & n640_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n642_o = sreg_sys[1];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n643_o = n641_o & n642_o;
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:31  */
+  assign n644_o = sreg_sys[0];
+  /* ../neorv32/rtl/core/neorv32_package.vhd:1071:22  */
+  assign n645_o = n643_o & n644_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:46:5  */
+  always @(posedge clk_i or posedge n601_o)
+    if (n601_o)
+      n659_q <= 4'b0000;
+    else
+      n659_q <= n629_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:46:5  */
+  always @(posedge clk_i or posedge n601_o)
+    if (n601_o)
+      n660_q <= 4'b0000;
+    else
+      n660_q <= n605_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:46:5  */
+  always @(posedge clk_i or posedge n601_o)
+    if (n601_o)
+      n661_q <= 1'b0;
+    else
+      n661_q <= n621_o;
+  /* ../neorv32/rtl/core/neorv32_sys.vhd:46:5  */
+  always @(posedge clk_i or posedge n601_o)
+    if (n601_o)
+      n662_q <= 1'b0;
+    else
+      n662_q <= n645_o;
+endmodule
+
+module neorv32_top_100000000_0_2_64_6_40_524288_262144_4_64_4_64_255_64_32_8_256_0_0_64_64_1_1_1_1_1_1_0_1_32_32_1_1_1_1_5a9154c6b8ada6c7bb429ffe61a1b46a3129f063
+  (input  clk_i,
+   input  rstn_i,
+   input  jtag_tck_i,
+   input  jtag_tdi_i,
+   input  jtag_tms_i,
+   input  [31:0] xbus_dat_i,
+   input  xbus_ack_i,
+   input  xbus_err_i,
+   input  [31:0] slink_rx_dat_i,
+   input  [3:0] slink_rx_src_i,
+   input  slink_rx_val_i,
+   input  slink_rx_lst_i,
+   input  slink_tx_rdy_i,
+   input  xip_dat_i,
+   input  [63:0] gpio_i,
+   input  uart0_rxd_i,
+   input  uart0_cts_i,
+   input  uart1_rxd_i,
+   input  uart1_cts_i,
+   input  spi_dat_i,
+   input  sdi_clk_i,
+   input  sdi_dat_i,
+   input  sdi_csn_i,
+   input  twi_sda_i,
+   input  twi_scl_i,
+   input  twd_sda_i,
+   input  twd_scl_i,
+   input  onewire_i,
+   input  [31:0] cfs_in_i,
+   input  [31:0] xirq_i,
+   input  mtime_irq_i,
+   input  msw_irq_i,
+   input  mext_irq_i,
+   output jtag_tdo_o,
+   output [31:0] xbus_adr_o,
+   output [31:0] xbus_dat_o,
+   output [2:0] xbus_tag_o,
+   output xbus_we_o,
+   output [3:0] xbus_sel_o,
+   output xbus_stb_o,
+   output xbus_cyc_o,
+   output slink_rx_rdy_o,
+   output [31:0] slink_tx_dat_o,
+   output [3:0] slink_tx_dst_o,
+   output slink_tx_val_o,
+   output slink_tx_lst_o,
+   output xip_csn_o,
+   output xip_clk_o,
+   output xip_dat_o,
+   output [63:0] gpio_o,
+   output uart0_txd_o,
+   output uart0_rts_o,
+   output uart1_txd_o,
+   output uart1_rts_o,
+   output spi_clk_o,
+   output spi_dat_o,
+   output [7:0] spi_csn_o,
+   output sdi_dat_o,
+   output twi_sda_o,
+   output twi_scl_o,
+   output twd_sda_o,
+   output twd_scl_o,
+   output onewire_o,
+   output [15:0] pwm_o,
+   output [31:0] cfs_out_o,
+   output neoled_o,
+   output [63:0] mtime_time_o);
+  wire rstn_wdt;
+  wire rstn_sys;
+  wire [11:0] clk_gen_en;
+  wire [11:0] clk_gen_en2;
+  wire dci_ndmrstn;
+  wire dci_haltreq;
+  wire [79:0] cpu_i_req;
+  wire [79:0] cpu_d_req;
+  wire [79:0] icache_req;
+  wire [79:0] dcache_req;
+  wire [79:0] core_req;
+  wire [33:0] cpu_i_rsp;
+  wire [33:0] cpu_d_rsp;
+  wire [33:0] icache_rsp;
+  wire [33:0] dcache_rsp;
+  wire [33:0] core_rsp;
+  wire [79:0] complex_req;
+  wire [79:0] main_req;
+  wire [79:0] main2_req;
+  wire [33:0] complex_rsp;
+  wire [33:0] main_rsp;
+  wire [33:0] main2_rsp;
+  wire [79:0] io_req;
+  wire [33:0] imem_rsp;
+  wire [33:0] dmem_rsp;
+  wire [33:0] xip_rsp;
+  wire [33:0] io_rsp;
+  wire [33:0] xbus_rsp;
+  wire [1839:0] iodev_req;
+  wire [781:0] iodev_rsp;
+  wire [15:0] firq;
+  wire [15:0] cpu_firq;
+  wire mtime_irq;
+  wire msw_irq;
+  wire generators_neorv32_sys_reset_inst_rstn_ext_o;
+  wire generators_neorv32_sys_reset_inst_rstn_sys_o;
+  wire [7:0] generators_neorv32_sys_clock_inst_clk_en_o;
+  wire n176_o;
+  wire n177_o;
+  wire [1:0] n178_o;
+  wire n179_o;
+  wire [2:0] n180_o;
+  wire n181_o;
+  wire [3:0] n182_o;
+  wire n183_o;
+  wire [4:0] n184_o;
+  wire n185_o;
+  wire [5:0] n186_o;
+  wire n187_o;
+  wire [6:0] n188_o;
+  wire n189_o;
+  wire [7:0] n190_o;
+  wire n191_o;
+  wire [8:0] n192_o;
+  wire n193_o;
+  wire [9:0] n194_o;
+  wire n195_o;
+  wire [10:0] n196_o;
+  wire n197_o;
+  wire [11:0] n198_o;
+  wire n199_o;
+  wire n200_o;
+  wire n201_o;
+  wire n202_o;
+  wire n203_o;
+  wire n204_o;
+  wire n205_o;
+  wire n206_o;
+  wire n207_o;
+  wire n208_o;
+  wire n209_o;
+  wire n210_o;
+  wire n211_o;
+  wire n212_o;
+  wire n213_o;
+  wire n214_o;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_fetch;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_fetchedinstruction;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_fetchedpc;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_execute;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_executedinstruction;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_executedpc;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_nop;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_trap;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_halt;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_intr;
+  wire [4:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rs1;
+  wire [4:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rs2;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rs1_data;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rs2_data;
+  wire [4:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rd;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_rd_data;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_pc_next;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mem_addr;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mem_rsize;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mem_wsize;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mem_rdata;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mem_wdata;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_execute_state;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_execute_state_next;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_execute_state_last;
+  wire [1:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_fetch_state;
+  wire core_complex_gen_n1_neorv32_cpu_inst_fpmi_exception;
+  wire [6:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_exception_cause;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_fpmi_mtvec;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_addr;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_data;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_ben;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_stb;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_rw;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_src;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_priv;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amo;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amoop;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_fence;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_sleep;
+  wire core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_debug;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_addr;
+  wire [31:0] core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_data;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_ben;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_stb;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_rw;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_src;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_priv;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amo;
+  wire [3:0] core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amoop;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_fence;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_sleep;
+  wire core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_debug;
+  wire [79:0] n215_o;
+  wire [31:0] n217_o;
+  wire n218_o;
+  wire n219_o;
+  wire [79:0] n220_o;
+  wire [31:0] n222_o;
+  wire n223_o;
+  wire n224_o;
+  wire [31:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_data;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_ack;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_err;
+  wire [31:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_data;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_ack;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_err;
+  wire [31:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_addr;
+  wire [31:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_data;
+  wire [3:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_ben;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_stb;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_rw;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_src;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_priv;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amo;
+  wire [3:0] core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amoop;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_fence;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_sleep;
+  wire core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_debug;
+  localparam n225_o = 1'b0;
+  wire [31:0] n226_o;
+  wire [31:0] n227_o;
+  wire [3:0] n228_o;
+  wire n229_o;
+  wire n230_o;
+  wire n231_o;
+  wire n232_o;
+  wire n233_o;
+  wire [3:0] n234_o;
+  wire n235_o;
+  wire n236_o;
+  wire n237_o;
+  wire [33:0] n238_o;
+  wire [31:0] n240_o;
+  wire [31:0] n241_o;
+  wire [3:0] n242_o;
+  wire n243_o;
+  wire n244_o;
+  wire n245_o;
+  wire n246_o;
+  wire n247_o;
+  wire [3:0] n248_o;
+  wire n249_o;
+  wire n250_o;
+  wire n251_o;
+  wire [33:0] n252_o;
+  wire [79:0] n254_o;
+  wire [31:0] n256_o;
+  wire n257_o;
+  wire n258_o;
+  localparam [33:0] n259_o = 34'b0000000000000000000000000000000000;
+  wire [31:0] neorv32_bus_gateway_inst_rsp_o_data;
+  wire neorv32_bus_gateway_inst_rsp_o_ack;
+  wire neorv32_bus_gateway_inst_rsp_o_err;
+  wire [31:0] neorv32_bus_gateway_inst_a_req_o_addr;
+  wire [31:0] neorv32_bus_gateway_inst_a_req_o_data;
+  wire [3:0] neorv32_bus_gateway_inst_a_req_o_ben;
+  wire neorv32_bus_gateway_inst_a_req_o_stb;
+  wire neorv32_bus_gateway_inst_a_req_o_rw;
+  wire neorv32_bus_gateway_inst_a_req_o_src;
+  wire neorv32_bus_gateway_inst_a_req_o_priv;
+  wire neorv32_bus_gateway_inst_a_req_o_amo;
+  wire [3:0] neorv32_bus_gateway_inst_a_req_o_amoop;
+  wire neorv32_bus_gateway_inst_a_req_o_fence;
+  wire neorv32_bus_gateway_inst_a_req_o_sleep;
+  wire neorv32_bus_gateway_inst_a_req_o_debug;
+  wire [31:0] neorv32_bus_gateway_inst_b_req_o_addr;
+  wire [31:0] neorv32_bus_gateway_inst_b_req_o_data;
+  wire [3:0] neorv32_bus_gateway_inst_b_req_o_ben;
+  wire neorv32_bus_gateway_inst_b_req_o_stb;
+  wire neorv32_bus_gateway_inst_b_req_o_rw;
+  wire neorv32_bus_gateway_inst_b_req_o_src;
+  wire neorv32_bus_gateway_inst_b_req_o_priv;
+  wire neorv32_bus_gateway_inst_b_req_o_amo;
+  wire [3:0] neorv32_bus_gateway_inst_b_req_o_amoop;
+  wire neorv32_bus_gateway_inst_b_req_o_fence;
+  wire neorv32_bus_gateway_inst_b_req_o_sleep;
+  wire neorv32_bus_gateway_inst_b_req_o_debug;
+  wire [31:0] neorv32_bus_gateway_inst_c_req_o_addr;
+  wire [31:0] neorv32_bus_gateway_inst_c_req_o_data;
+  wire [3:0] neorv32_bus_gateway_inst_c_req_o_ben;
+  wire neorv32_bus_gateway_inst_c_req_o_stb;
+  wire neorv32_bus_gateway_inst_c_req_o_rw;
+  wire neorv32_bus_gateway_inst_c_req_o_src;
+  wire neorv32_bus_gateway_inst_c_req_o_priv;
+  wire neorv32_bus_gateway_inst_c_req_o_amo;
+  wire [3:0] neorv32_bus_gateway_inst_c_req_o_amoop;
+  wire neorv32_bus_gateway_inst_c_req_o_fence;
+  wire neorv32_bus_gateway_inst_c_req_o_sleep;
+  wire neorv32_bus_gateway_inst_c_req_o_debug;
+  wire [31:0] neorv32_bus_gateway_inst_d_req_o_addr;
+  wire [31:0] neorv32_bus_gateway_inst_d_req_o_data;
+  wire [3:0] neorv32_bus_gateway_inst_d_req_o_ben;
+  wire neorv32_bus_gateway_inst_d_req_o_stb;
+  wire neorv32_bus_gateway_inst_d_req_o_rw;
+  wire neorv32_bus_gateway_inst_d_req_o_src;
+  wire neorv32_bus_gateway_inst_d_req_o_priv;
+  wire neorv32_bus_gateway_inst_d_req_o_amo;
+  wire [3:0] neorv32_bus_gateway_inst_d_req_o_amoop;
+  wire neorv32_bus_gateway_inst_d_req_o_fence;
+  wire neorv32_bus_gateway_inst_d_req_o_sleep;
+  wire neorv32_bus_gateway_inst_d_req_o_debug;
+  wire [31:0] neorv32_bus_gateway_inst_x_req_o_addr;
+  wire [31:0] neorv32_bus_gateway_inst_x_req_o_data;
+  wire [3:0] neorv32_bus_gateway_inst_x_req_o_ben;
+  wire neorv32_bus_gateway_inst_x_req_o_stb;
+  wire neorv32_bus_gateway_inst_x_req_o_rw;
+  wire neorv32_bus_gateway_inst_x_req_o_src;
+  wire neorv32_bus_gateway_inst_x_req_o_priv;
+  wire neorv32_bus_gateway_inst_x_req_o_amo;
+  wire [3:0] neorv32_bus_gateway_inst_x_req_o_amoop;
+  wire neorv32_bus_gateway_inst_x_req_o_fence;
+  wire neorv32_bus_gateway_inst_x_req_o_sleep;
+  wire neorv32_bus_gateway_inst_x_req_o_debug;
+  wire [31:0] n261_o;
+  wire [31:0] n262_o;
+  wire [3:0] n263_o;
+  wire n264_o;
+  wire n265_o;
+  wire n266_o;
+  wire n267_o;
+  wire n268_o;
+  wire [3:0] n269_o;
+  wire n270_o;
+  wire n271_o;
+  wire n272_o;
+  wire [33:0] n273_o;
+  wire [31:0] n277_o;
+  wire n278_o;
+  wire n279_o;
+  wire [31:0] n282_o;
+  wire n283_o;
+  wire n284_o;
+  wire [31:0] n287_o;
+  wire n288_o;
+  wire n289_o;
+  wire [79:0] n290_o;
+  wire [31:0] n292_o;
+  wire n293_o;
+  wire n294_o;
+  wire [31:0] n297_o;
+  wire n298_o;
+  wire n299_o;
+  localparam n304_o = 1'b1;
+  localparam n305_o = 1'b0;
+  localparam n306_o = 1'b0;
+  localparam [31:0] n308_o = 32'b00000000000000000000000000000000;
+  localparam [31:0] n309_o = 32'b00000000000000000000000000000000;
+  localparam [2:0] n310_o = 3'b000;
+  localparam n311_o = 1'b0;
+  localparam [3:0] n312_o = 4'b0000;
+  localparam n313_o = 1'b0;
+  localparam n314_o = 1'b0;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_main_rsp_o_data;
+  wire io_system_neorv32_bus_io_switch_inst_main_rsp_o_ack;
+  wire io_system_neorv32_bus_io_switch_inst_main_rsp_o_err;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_00_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_00_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_00_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_00_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_01_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_01_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_01_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_01_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_01_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_02_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_02_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_02_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_02_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_02_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_03_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_03_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_03_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_03_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_03_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_04_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_04_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_04_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_04_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_04_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_05_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_05_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_05_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_05_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_05_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_06_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_06_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_06_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_06_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_06_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_07_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_07_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_07_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_07_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_07_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_08_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_08_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_08_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_08_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_08_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_09_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_09_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_09_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_09_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_09_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_10_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_10_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_10_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_10_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_11_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_11_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_11_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_11_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_12_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_12_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_12_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_12_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_13_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_13_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_13_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_13_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_14_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_14_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_14_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_14_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_15_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_15_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_15_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_15_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_16_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_16_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_16_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_16_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_17_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_17_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_17_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_17_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_18_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_18_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_18_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_18_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_19_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_19_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_19_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_19_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_20_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_20_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_20_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_20_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_21_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_21_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_21_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_21_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_22_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_22_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_22_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_22_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_23_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_23_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_23_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_23_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_24_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_24_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_24_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_24_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_25_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_25_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_25_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_25_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_26_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_26_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_26_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_26_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_27_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_27_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_27_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_27_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_28_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_28_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_28_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_28_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_29_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_29_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_29_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_29_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_30_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_30_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_30_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_30_req_o_debug;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_31_req_o_addr;
+  wire [31:0] io_system_neorv32_bus_io_switch_inst_dev_31_req_o_data;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_31_req_o_ben;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_stb;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_rw;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_src;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_priv;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amo;
+  wire [3:0] io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amoop;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_fence;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_sleep;
+  wire io_system_neorv32_bus_io_switch_inst_dev_31_req_o_debug;
+  wire [31:0] n315_o;
+  wire [31:0] n316_o;
+  wire [3:0] n317_o;
+  wire n318_o;
+  wire n319_o;
+  wire n320_o;
+  wire n321_o;
+  wire n322_o;
+  wire [3:0] n323_o;
+  wire n324_o;
+  wire n325_o;
+  wire n326_o;
+  wire [33:0] n327_o;
+  wire [79:0] n329_o;
+  wire [33:0] n331_o;
+  wire [31:0] n332_o;
+  wire n333_o;
+  wire n334_o;
+  wire [31:0] n336_o;
+  wire n337_o;
+  wire n338_o;
+  wire [31:0] n340_o;
+  wire n341_o;
+  wire n342_o;
+  wire [31:0] n344_o;
+  wire n345_o;
+  wire n346_o;
+  wire [31:0] n348_o;
+  wire n349_o;
+  wire n350_o;
+  wire [31:0] n352_o;
+  wire n353_o;
+  wire n354_o;
+  wire [31:0] n356_o;
+  wire n357_o;
+  wire n358_o;
+  wire [31:0] n360_o;
+  wire n361_o;
+  wire n362_o;
+  wire [31:0] n364_o;
+  wire n365_o;
+  wire n366_o;
+  wire [31:0] n368_o;
+  wire n369_o;
+  wire n370_o;
+  wire [79:0] n371_o;
+  wire [33:0] n373_o;
+  wire [31:0] n374_o;
+  wire n375_o;
+  wire n376_o;
+  wire [79:0] n377_o;
+  wire [33:0] n379_o;
+  wire [31:0] n380_o;
+  wire n381_o;
+  wire n382_o;
+  wire [79:0] n383_o;
+  wire [33:0] n385_o;
+  wire [31:0] n386_o;
+  wire n387_o;
+  wire n388_o;
+  wire [79:0] n389_o;
+  wire [33:0] n391_o;
+  wire [31:0] n392_o;
+  wire n393_o;
+  wire n394_o;
+  wire [79:0] n395_o;
+  wire [33:0] n397_o;
+  wire [31:0] n398_o;
+  wire n399_o;
+  wire n400_o;
+  wire [79:0] n401_o;
+  wire [33:0] n403_o;
+  wire [31:0] n404_o;
+  wire n405_o;
+  wire n406_o;
+  wire [79:0] n407_o;
+  wire [33:0] n409_o;
+  wire [31:0] n410_o;
+  wire n411_o;
+  wire n412_o;
+  wire [79:0] n413_o;
+  wire [33:0] n415_o;
+  wire [31:0] n416_o;
+  wire n417_o;
+  wire n418_o;
+  wire [79:0] n419_o;
+  wire [33:0] n421_o;
+  wire [31:0] n422_o;
+  wire n423_o;
+  wire n424_o;
+  wire [79:0] n425_o;
+  wire [33:0] n427_o;
+  wire [31:0] n428_o;
+  wire n429_o;
+  wire n430_o;
+  wire [79:0] n431_o;
+  wire [33:0] n433_o;
+  wire [31:0] n434_o;
+  wire n435_o;
+  wire n436_o;
+  wire [79:0] n437_o;
+  wire [33:0] n439_o;
+  wire [31:0] n440_o;
+  wire n441_o;
+  wire n442_o;
+  wire [79:0] n443_o;
+  wire [33:0] n445_o;
+  wire [31:0] n446_o;
+  wire n447_o;
+  wire n448_o;
+  wire [79:0] n449_o;
+  wire [33:0] n451_o;
+  wire [31:0] n452_o;
+  wire n453_o;
+  wire n454_o;
+  wire [79:0] n455_o;
+  wire [33:0] n457_o;
+  wire [31:0] n458_o;
+  wire n459_o;
+  wire n460_o;
+  wire [79:0] n461_o;
+  wire [33:0] n463_o;
+  wire [31:0] n464_o;
+  wire n465_o;
+  wire n466_o;
+  wire [79:0] n467_o;
+  wire [33:0] n469_o;
+  wire [31:0] n470_o;
+  wire n471_o;
+  wire n472_o;
+  wire [79:0] n473_o;
+  wire [33:0] n475_o;
+  wire [31:0] n476_o;
+  wire n477_o;
+  wire n478_o;
+  wire [79:0] n479_o;
+  wire [33:0] n481_o;
+  wire [31:0] n482_o;
+  wire n483_o;
+  wire n484_o;
+  wire [79:0] n485_o;
+  wire [33:0] n487_o;
+  wire [31:0] n488_o;
+  wire n489_o;
+  wire n490_o;
+  wire [79:0] n491_o;
+  wire [33:0] n493_o;
+  wire [31:0] n494_o;
+  wire n495_o;
+  wire n496_o;
+  wire [79:0] n497_o;
+  wire [33:0] n499_o;
+  wire [31:0] n500_o;
+  wire n501_o;
+  wire n502_o;
+  wire [31:0] io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_data;
+  wire io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_ack;
+  wire io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_err;
+  wire [79:0] n503_o;
+  wire [31:0] n504_o;
+  wire [31:0] n505_o;
+  wire [3:0] n506_o;
+  wire n507_o;
+  wire n508_o;
+  wire n509_o;
+  wire n510_o;
+  wire n511_o;
+  wire [3:0] n512_o;
+  wire n513_o;
+  wire n514_o;
+  wire n515_o;
+  wire [33:0] n516_o;
+  localparam [31:0] n520_o = 32'b00000000000000000000000000000000;
+  localparam n521_o = 1'b0;
+  localparam [63:0] n523_o = 64'b0000000000000000000000000000000000000000000000000000000000000000;
+  localparam [63:0] n526_o = 64'b0000000000000000000000000000000000000000000000000000000000000000;
+  localparam n527_o = 1'b0;
+  localparam n528_o = 1'b1;
+  localparam n532_o = 1'b0;
+  localparam n533_o = 1'b1;
+  localparam n537_o = 1'b0;
+  localparam n538_o = 1'b0;
+  localparam [7:0] n539_o = 8'b11111111;
+  localparam n542_o = 1'b1;
+  localparam n543_o = 1'b1;
+  localparam n546_o = 1'b1;
+  localparam n547_o = 1'b1;
+  localparam [15:0] n551_o = 16'b0000000000000000;
+  localparam n554_o = 1'b0;
+  localparam n558_o = 1'b1;
+  localparam n563_o = 1'b0;
+  localparam [31:0] n564_o = 32'b00000000000000000000000000000000;
+  localparam [3:0] n565_o = 4'b0000;
+  localparam n566_o = 1'b0;
+  localparam n567_o = 1'b0;
+  wire [31:0] io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_data;
+  wire io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_ack;
+  wire io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_err;
+  wire [79:0] n568_o;
+  wire [31:0] n569_o;
+  wire [31:0] n570_o;
+  wire [3:0] n571_o;
+  wire n572_o;
+  wire n573_o;
+  wire n574_o;
+  wire n575_o;
+  wire n576_o;
+  wire [3:0] n577_o;
+  wire n578_o;
+  wire n579_o;
+  wire n580_o;
+  wire [33:0] n581_o;
+  wire [11:0] n585_o;
+  wire [1839:0] n594_o;
+  wire [781:0] n595_o;
+  wire [15:0] n596_o;
+  wire [15:0] n597_o;
+  assign jtag_tdo_o = jtag_tdi_i;
+  assign xbus_adr_o = n308_o;
+  assign xbus_dat_o = n309_o;
+  assign xbus_tag_o = n310_o;
+  assign xbus_we_o = n311_o;
+  assign xbus_sel_o = n312_o;
+  assign xbus_stb_o = n313_o;
+  assign xbus_cyc_o = n314_o;
+  assign slink_rx_rdy_o = n563_o;
+  assign slink_tx_dat_o = n564_o;
+  assign slink_tx_dst_o = n565_o;
+  assign slink_tx_val_o = n566_o;
+  assign slink_tx_lst_o = n567_o;
+  assign xip_csn_o = n304_o;
+  assign xip_clk_o = n305_o;
+  assign xip_dat_o = n306_o;
+  assign gpio_o = n523_o;
+  assign uart0_txd_o = n527_o;
+  assign uart0_rts_o = n528_o;
+  assign uart1_txd_o = n532_o;
+  assign uart1_rts_o = n533_o;
+  assign spi_clk_o = n537_o;
+  assign spi_dat_o = n538_o;
+  assign spi_csn_o = n539_o;
+  assign sdi_dat_o = n521_o;
+  assign twi_sda_o = n542_o;
+  assign twi_scl_o = n543_o;
+  assign twd_sda_o = n546_o;
+  assign twd_scl_o = n547_o;
+  assign onewire_o = n558_o;
+  assign pwm_o = n551_o;
+  assign cfs_out_o = n520_o;
+  assign neoled_o = n554_o;
+  assign mtime_time_o = n526_o;
+  /* ../neorv32/rtl/core/neorv32_top.vhd:293:10  */
+  assign rstn_wdt = 1'b1; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:293:20  */
+  assign rstn_sys = generators_neorv32_sys_reset_inst_rstn_sys_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:302:10  */
+  assign clk_gen_en = n585_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:303:10  */
+  assign clk_gen_en2 = n198_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:310:10  */
+  assign dci_ndmrstn = 1'b1; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:311:10  */
+  assign dci_haltreq = 1'b0; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:316:10  */
+  assign cpu_i_req = n215_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:316:21  */
+  assign cpu_d_req = n220_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:316:32  */
+  assign icache_req = cpu_i_req; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:316:44  */
+  assign dcache_req = cpu_d_req; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:316:56  */
+  assign core_req = n254_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:317:10  */
+  assign cpu_i_rsp = icache_rsp; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:317:21  */
+  assign cpu_d_rsp = dcache_rsp; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:317:32  */
+  assign icache_rsp = n252_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:317:44  */
+  assign dcache_rsp = n238_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:317:56  */
+  assign core_rsp = complex_rsp; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:320:10  */
+  assign complex_req = core_req; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:320:23  */
+  assign main_req = complex_req; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:320:33  */
+  assign main2_req = main_req; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:321:10  */
+  assign complex_rsp = main_rsp; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:321:23  */
+  assign main_rsp = main2_rsp; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:321:33  */
+  assign main2_rsp = n273_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:324:53  */
+  assign io_req = n290_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:325:10  */
+  assign imem_rsp = 34'b0000000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:325:20  */
+  assign dmem_rsp = 34'b0000000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:325:44  */
+  assign xip_rsp = 34'b0000000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:325:53  */
+  assign io_rsp = n327_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:325:73  */
+  assign xbus_rsp = 34'b0000000000000000000000000000000000; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:335:10  */
+  assign iodev_req = n594_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:336:10  */
+  assign iodev_rsp = n595_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:344:10  */
+  assign firq = n596_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:345:10  */
+  assign cpu_firq = n597_o; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:346:10  */
+  assign mtime_irq = mtime_irq_i; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:347:10  */
+  assign msw_irq = msw_irq_i; // (signal)
+  /* ../neorv32/rtl/core/neorv32_top.vhd:438:5  */
+  neorv32_sys_reset generators_neorv32_sys_reset_inst (
+    .clk_i(clk_i),
+    .rstn_ext_i(rstn_i),
+    .rstn_wdt_i(rstn_wdt),
+    .rstn_dbg_i(dci_ndmrstn),
+    .rstn_ext_o(),
+    .rstn_sys_o(generators_neorv32_sys_reset_inst_rstn_sys_o));
+  /* ../neorv32/rtl/core/neorv32_top.vhd:451:5  */
+  neorv32_sys_clock_12 generators_neorv32_sys_clock_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .enable_i(clk_gen_en2),
+    .clk_en_o());
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:30  */
+  assign n176_o = clk_gen_en[4];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:54  */
+  assign n177_o = clk_gen_en[10];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:42  */
+  assign n178_o = {n176_o, n177_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:77  */
+  assign n179_o = clk_gen_en[9];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:65  */
+  assign n180_o = {n178_o, n179_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:100  */
+  assign n181_o = clk_gen_en[8];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:88  */
+  assign n182_o = {n180_o, n181_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:30  */
+  assign n183_o = clk_gen_en[7];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:463:109  */
+  assign n184_o = {n182_o, n183_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:54  */
+  assign n185_o = clk_gen_en[6];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:42  */
+  assign n186_o = {n184_o, n185_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:77  */
+  assign n187_o = clk_gen_en[5];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:65  */
+  assign n188_o = {n186_o, n187_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:100  */
+  assign n189_o = clk_gen_en[4];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:88  */
+  assign n190_o = {n188_o, n189_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:30  */
+  assign n191_o = clk_gen_en[3];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:464:109  */
+  assign n192_o = {n190_o, n191_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:54  */
+  assign n193_o = clk_gen_en[2];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:42  */
+  assign n194_o = {n192_o, n193_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:77  */
+  assign n195_o = clk_gen_en[1];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:65  */
+  assign n196_o = {n194_o, n195_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:100  */
+  assign n197_o = clk_gen_en[0];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:465:88  */
+  assign n198_o = {n196_o, n197_o};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:475:23  */
+  assign n199_o = firq[15];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:476:23  */
+  assign n200_o = firq[7];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:477:23  */
+  assign n201_o = firq[14];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:478:23  */
+  assign n202_o = firq[13];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:479:23  */
+  assign n203_o = firq[12];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:480:23  */
+  assign n204_o = firq[11];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:481:23  */
+  assign n205_o = firq[10];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:482:23  */
+  assign n206_o = firq[8];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:483:23  */
+  assign n207_o = firq[5];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:484:23  */
+  assign n208_o = firq[6];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:485:23  */
+  assign n209_o = firq[2];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:486:23  */
+  assign n210_o = firq[9];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:487:23  */
+  assign n211_o = firq[4];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:488:23  */
+  assign n212_o = firq[3];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:489:23  */
+  assign n213_o = firq[1];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:490:23  */
+  assign n214_o = firq[0];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:498:5  */
+  neorv32_cpu_0_2_64_6_40_9fa4d2565fd0076aec69ba7f533094d9c9e84a87 core_complex_gen_n1_neorv32_cpu_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .msi_i(msw_irq),
+    .mei_i(mext_irq_i),
+    .mti_i(mtime_irq),
+    .firq_i(cpu_firq),
+    .dbi_i(dci_haltreq),
+    .ibus_rsp_i_data(n217_o),
+    .ibus_rsp_i_ack(n218_o),
+    .ibus_rsp_i_err(n219_o),
+    .dbus_rsp_i_data(n222_o),
+    .dbus_rsp_i_ack(n223_o),
+    .dbus_rsp_i_err(n224_o),
+    .fpmi_fetch(),
+    .fpmi_fetchedinstruction(),
+    .fpmi_fetchedpc(),
+    .fpmi_execute(),
+    .fpmi_executedinstruction(),
+    .fpmi_executedpc(),
+    .fpmi_nop(),
+    .fpmi_trap(),
+    .fpmi_halt(),
+    .fpmi_intr(),
+    .fpmi_rs1(),
+    .fpmi_rs2(),
+    .fpmi_rs1_data(),
+    .fpmi_rs2_data(),
+    .fpmi_rd(),
+    .fpmi_rd_data(),
+    .fpmi_pc_next(),
+    .fpmi_mem_addr(),
+    .fpmi_mem_rsize(),
+    .fpmi_mem_wsize(),
+    .fpmi_mem_rdata(),
+    .fpmi_mem_wdata(),
+    .fpmi_execute_state(),
+    .fpmi_execute_state_next(),
+    .fpmi_execute_state_last(),
+    .fpmi_fetch_state(),
+    .fpmi_exception(),
+    .fpmi_exception_cause(),
+    .fpmi_mtvec(),
+    .ibus_req_o_addr(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_addr),
+    .ibus_req_o_data(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_data),
+    .ibus_req_o_ben(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_ben),
+    .ibus_req_o_stb(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_stb),
+    .ibus_req_o_rw(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_rw),
+    .ibus_req_o_src(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_src),
+    .ibus_req_o_priv(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_priv),
+    .ibus_req_o_amo(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amo),
+    .ibus_req_o_amoop(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amoop),
+    .ibus_req_o_fence(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_fence),
+    .ibus_req_o_sleep(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_sleep),
+    .ibus_req_o_debug(core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_debug),
+    .dbus_req_o_addr(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_addr),
+    .dbus_req_o_data(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_data),
+    .dbus_req_o_ben(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_ben),
+    .dbus_req_o_stb(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_stb),
+    .dbus_req_o_rw(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_rw),
+    .dbus_req_o_src(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_src),
+    .dbus_req_o_priv(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_priv),
+    .dbus_req_o_amo(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amo),
+    .dbus_req_o_amoop(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amoop),
+    .dbus_req_o_fence(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_fence),
+    .dbus_req_o_sleep(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_sleep),
+    .dbus_req_o_debug(core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_debug));
+  assign n215_o = {core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_debug, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_sleep, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_fence, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amoop, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_amo, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_priv, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_src, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_rw, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_stb, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_ben, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_data, core_complex_gen_n1_neorv32_cpu_inst_ibus_req_o_addr};
+  assign n217_o = cpu_i_rsp[31:0];
+  assign n218_o = cpu_i_rsp[32];
+  assign n219_o = cpu_i_rsp[33];
+  assign n220_o = {core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_debug, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_sleep, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_fence, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amoop, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_amo, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_priv, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_src, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_rw, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_stb, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_ben, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_data, core_complex_gen_n1_neorv32_cpu_inst_dbus_req_o_addr};
+  assign n222_o = cpu_d_rsp[31:0];
+  assign n223_o = cpu_d_rsp[32];
+  assign n224_o = cpu_d_rsp[33];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:625:5  */
+  neorv32_bus_switch_2547cc736e951fa4919853c43ae890861a3b3264 core_complex_gen_n1_neorv32_core_bus_switch_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .a_lock_i(n225_o),
+    .a_req_i_addr(n226_o),
+    .a_req_i_data(n227_o),
+    .a_req_i_ben(n228_o),
+    .a_req_i_stb(n229_o),
+    .a_req_i_rw(n230_o),
+    .a_req_i_src(n231_o),
+    .a_req_i_priv(n232_o),
+    .a_req_i_amo(n233_o),
+    .a_req_i_amoop(n234_o),
+    .a_req_i_fence(n235_o),
+    .a_req_i_sleep(n236_o),
+    .a_req_i_debug(n237_o),
+    .b_req_i_addr(n240_o),
+    .b_req_i_data(n241_o),
+    .b_req_i_ben(n242_o),
+    .b_req_i_stb(n243_o),
+    .b_req_i_rw(n244_o),
+    .b_req_i_src(n245_o),
+    .b_req_i_priv(n246_o),
+    .b_req_i_amo(n247_o),
+    .b_req_i_amoop(n248_o),
+    .b_req_i_fence(n249_o),
+    .b_req_i_sleep(n250_o),
+    .b_req_i_debug(n251_o),
+    .x_rsp_i_data(n256_o),
+    .x_rsp_i_ack(n257_o),
+    .x_rsp_i_err(n258_o),
+    .a_rsp_o_data(core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_data),
+    .a_rsp_o_ack(core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_ack),
+    .a_rsp_o_err(core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_err),
+    .b_rsp_o_data(core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_data),
+    .b_rsp_o_ack(core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_ack),
+    .b_rsp_o_err(core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_err),
+    .x_req_o_addr(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_addr),
+    .x_req_o_data(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_data),
+    .x_req_o_ben(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_ben),
+    .x_req_o_stb(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_stb),
+    .x_req_o_rw(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_rw),
+    .x_req_o_src(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_src),
+    .x_req_o_priv(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_priv),
+    .x_req_o_amo(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amo),
+    .x_req_o_amoop(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amoop),
+    .x_req_o_fence(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_fence),
+    .x_req_o_sleep(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_sleep),
+    .x_req_o_debug(core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_debug));
+  assign n226_o = dcache_req[31:0];
+  assign n227_o = dcache_req[63:32];
+  assign n228_o = dcache_req[67:64];
+  assign n229_o = dcache_req[68];
+  assign n230_o = dcache_req[69];
+  assign n231_o = dcache_req[70];
+  assign n232_o = dcache_req[71];
+  assign n233_o = dcache_req[72];
+  assign n234_o = dcache_req[76:73];
+  assign n235_o = dcache_req[77];
+  assign n236_o = dcache_req[78];
+  assign n237_o = dcache_req[79];
+  assign n238_o = {core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_err, core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_ack, core_complex_gen_n1_neorv32_core_bus_switch_inst_a_rsp_o_data};
+  assign n240_o = icache_req[31:0];
+  assign n241_o = icache_req[63:32];
+  assign n242_o = icache_req[67:64];
+  assign n243_o = icache_req[68];
+  assign n244_o = icache_req[69];
+  assign n245_o = icache_req[70];
+  assign n246_o = icache_req[71];
+  assign n247_o = icache_req[72];
+  assign n248_o = icache_req[76:73];
+  assign n249_o = icache_req[77];
+  assign n250_o = icache_req[78];
+  assign n251_o = icache_req[79];
+  assign n252_o = {core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_err, core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_ack, core_complex_gen_n1_neorv32_core_bus_switch_inst_b_rsp_o_data};
+  assign n254_o = {core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_debug, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_sleep, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_fence, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amoop, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_amo, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_priv, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_src, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_rw, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_stb, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_ben, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_data, core_complex_gen_n1_neorv32_core_bus_switch_inst_x_req_o_addr};
+  assign n256_o = core_rsp[31:0];
+  assign n257_o = core_rsp[32];
+  assign n258_o = core_rsp[33];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:757:3  */
+  neorv32_bus_gateway_15_524288_262144_268435456_2097152_be8e2975d2b8b8cba73ee62ad20a9c6f36bae27b neorv32_bus_gateway_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .req_i_addr(n261_o),
+    .req_i_data(n262_o),
+    .req_i_ben(n263_o),
+    .req_i_stb(n264_o),
+    .req_i_rw(n265_o),
+    .req_i_src(n266_o),
+    .req_i_priv(n267_o),
+    .req_i_amo(n268_o),
+    .req_i_amoop(n269_o),
+    .req_i_fence(n270_o),
+    .req_i_sleep(n271_o),
+    .req_i_debug(n272_o),
+    .a_rsp_i_data(n277_o),
+    .a_rsp_i_ack(n278_o),
+    .a_rsp_i_err(n279_o),
+    .b_rsp_i_data(n282_o),
+    .b_rsp_i_ack(n283_o),
+    .b_rsp_i_err(n284_o),
+    .c_rsp_i_data(n287_o),
+    .c_rsp_i_ack(n288_o),
+    .c_rsp_i_err(n289_o),
+    .d_rsp_i_data(n292_o),
+    .d_rsp_i_ack(n293_o),
+    .d_rsp_i_err(n294_o),
+    .x_rsp_i_data(n297_o),
+    .x_rsp_i_ack(n298_o),
+    .x_rsp_i_err(n299_o),
+    .rsp_o_data(neorv32_bus_gateway_inst_rsp_o_data),
+    .rsp_o_ack(neorv32_bus_gateway_inst_rsp_o_ack),
+    .rsp_o_err(neorv32_bus_gateway_inst_rsp_o_err),
+    .a_req_o_addr(),
+    .a_req_o_data(),
+    .a_req_o_ben(),
+    .a_req_o_stb(),
+    .a_req_o_rw(),
+    .a_req_o_src(),
+    .a_req_o_priv(),
+    .a_req_o_amo(),
+    .a_req_o_amoop(),
+    .a_req_o_fence(),
+    .a_req_o_sleep(),
+    .a_req_o_debug(),
+    .b_req_o_addr(),
+    .b_req_o_data(),
+    .b_req_o_ben(),
+    .b_req_o_stb(),
+    .b_req_o_rw(),
+    .b_req_o_src(),
+    .b_req_o_priv(),
+    .b_req_o_amo(),
+    .b_req_o_amoop(),
+    .b_req_o_fence(),
+    .b_req_o_sleep(),
+    .b_req_o_debug(),
+    .c_req_o_addr(),
+    .c_req_o_data(),
+    .c_req_o_ben(),
+    .c_req_o_stb(),
+    .c_req_o_rw(),
+    .c_req_o_src(),
+    .c_req_o_priv(),
+    .c_req_o_amo(),
+    .c_req_o_amoop(),
+    .c_req_o_fence(),
+    .c_req_o_sleep(),
+    .c_req_o_debug(),
+    .d_req_o_addr(neorv32_bus_gateway_inst_d_req_o_addr),
+    .d_req_o_data(neorv32_bus_gateway_inst_d_req_o_data),
+    .d_req_o_ben(neorv32_bus_gateway_inst_d_req_o_ben),
+    .d_req_o_stb(neorv32_bus_gateway_inst_d_req_o_stb),
+    .d_req_o_rw(neorv32_bus_gateway_inst_d_req_o_rw),
+    .d_req_o_src(neorv32_bus_gateway_inst_d_req_o_src),
+    .d_req_o_priv(neorv32_bus_gateway_inst_d_req_o_priv),
+    .d_req_o_amo(neorv32_bus_gateway_inst_d_req_o_amo),
+    .d_req_o_amoop(neorv32_bus_gateway_inst_d_req_o_amoop),
+    .d_req_o_fence(neorv32_bus_gateway_inst_d_req_o_fence),
+    .d_req_o_sleep(neorv32_bus_gateway_inst_d_req_o_sleep),
+    .d_req_o_debug(neorv32_bus_gateway_inst_d_req_o_debug),
+    .x_req_o_addr(),
+    .x_req_o_data(),
+    .x_req_o_ben(),
+    .x_req_o_stb(),
+    .x_req_o_rw(),
+    .x_req_o_src(),
+    .x_req_o_priv(),
+    .x_req_o_amo(),
+    .x_req_o_amoop(),
+    .x_req_o_fence(),
+    .x_req_o_sleep(),
+    .x_req_o_debug());
+  assign n261_o = main2_req[31:0];
+  assign n262_o = main2_req[63:32];
+  assign n263_o = main2_req[67:64];
+  assign n264_o = main2_req[68];
+  assign n265_o = main2_req[69];
+  assign n266_o = main2_req[70];
+  assign n267_o = main2_req[71];
+  assign n268_o = main2_req[72];
+  assign n269_o = main2_req[76:73];
+  assign n270_o = main2_req[77];
+  assign n271_o = main2_req[78];
+  assign n272_o = main2_req[79];
+  assign n273_o = {neorv32_bus_gateway_inst_rsp_o_err, neorv32_bus_gateway_inst_rsp_o_ack, neorv32_bus_gateway_inst_rsp_o_data};
+  assign n277_o = imem_rsp[31:0];
+  assign n278_o = imem_rsp[32];
+  assign n279_o = imem_rsp[33];
+  assign n282_o = dmem_rsp[31:0];
+  assign n283_o = dmem_rsp[32];
+  assign n284_o = dmem_rsp[33];
+  assign n287_o = xip_rsp[31:0];
+  assign n288_o = xip_rsp[32];
+  assign n289_o = xip_rsp[33];
+  assign n290_o = {neorv32_bus_gateway_inst_d_req_o_debug, neorv32_bus_gateway_inst_d_req_o_sleep, neorv32_bus_gateway_inst_d_req_o_fence, neorv32_bus_gateway_inst_d_req_o_amoop, neorv32_bus_gateway_inst_d_req_o_amo, neorv32_bus_gateway_inst_d_req_o_priv, neorv32_bus_gateway_inst_d_req_o_src, neorv32_bus_gateway_inst_d_req_o_rw, neorv32_bus_gateway_inst_d_req_o_stb, neorv32_bus_gateway_inst_d_req_o_ben, neorv32_bus_gateway_inst_d_req_o_data, neorv32_bus_gateway_inst_d_req_o_addr};
+  assign n292_o = io_rsp[31:0];
+  assign n293_o = io_rsp[32];
+  assign n294_o = io_rsp[33];
+  assign n297_o = xbus_rsp[31:0];
+  assign n298_o = xbus_rsp[32];
+  assign n299_o = xbus_rsp[33];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1004:5  */
+  neorv32_bus_io_switch_65536_5ac180ff7f766b61e4f33c407b3bcda9bd021f06 io_system_neorv32_bus_io_switch_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .main_req_i_addr(n315_o),
+    .main_req_i_data(n316_o),
+    .main_req_i_ben(n317_o),
+    .main_req_i_stb(n318_o),
+    .main_req_i_rw(n319_o),
+    .main_req_i_src(n320_o),
+    .main_req_i_priv(n321_o),
+    .main_req_i_amo(n322_o),
+    .main_req_i_amoop(n323_o),
+    .main_req_i_fence(n324_o),
+    .main_req_i_sleep(n325_o),
+    .main_req_i_debug(n326_o),
+    .dev_00_rsp_i_data(n332_o),
+    .dev_00_rsp_i_ack(n333_o),
+    .dev_00_rsp_i_err(n334_o),
+    .dev_01_rsp_i_data(n336_o),
+    .dev_01_rsp_i_ack(n337_o),
+    .dev_01_rsp_i_err(n338_o),
+    .dev_02_rsp_i_data(n340_o),
+    .dev_02_rsp_i_ack(n341_o),
+    .dev_02_rsp_i_err(n342_o),
+    .dev_03_rsp_i_data(n344_o),
+    .dev_03_rsp_i_ack(n345_o),
+    .dev_03_rsp_i_err(n346_o),
+    .dev_04_rsp_i_data(n348_o),
+    .dev_04_rsp_i_ack(n349_o),
+    .dev_04_rsp_i_err(n350_o),
+    .dev_05_rsp_i_data(n352_o),
+    .dev_05_rsp_i_ack(n353_o),
+    .dev_05_rsp_i_err(n354_o),
+    .dev_06_rsp_i_data(n356_o),
+    .dev_06_rsp_i_ack(n357_o),
+    .dev_06_rsp_i_err(n358_o),
+    .dev_07_rsp_i_data(n360_o),
+    .dev_07_rsp_i_ack(n361_o),
+    .dev_07_rsp_i_err(n362_o),
+    .dev_08_rsp_i_data(n364_o),
+    .dev_08_rsp_i_ack(n365_o),
+    .dev_08_rsp_i_err(n366_o),
+    .dev_09_rsp_i_data(n368_o),
+    .dev_09_rsp_i_ack(n369_o),
+    .dev_09_rsp_i_err(n370_o),
+    .dev_10_rsp_i_data(n374_o),
+    .dev_10_rsp_i_ack(n375_o),
+    .dev_10_rsp_i_err(n376_o),
+    .dev_11_rsp_i_data(n380_o),
+    .dev_11_rsp_i_ack(n381_o),
+    .dev_11_rsp_i_err(n382_o),
+    .dev_12_rsp_i_data(n386_o),
+    .dev_12_rsp_i_ack(n387_o),
+    .dev_12_rsp_i_err(n388_o),
+    .dev_13_rsp_i_data(n392_o),
+    .dev_13_rsp_i_ack(n393_o),
+    .dev_13_rsp_i_err(n394_o),
+    .dev_14_rsp_i_data(n398_o),
+    .dev_14_rsp_i_ack(n399_o),
+    .dev_14_rsp_i_err(n400_o),
+    .dev_15_rsp_i_data(n404_o),
+    .dev_15_rsp_i_ack(n405_o),
+    .dev_15_rsp_i_err(n406_o),
+    .dev_16_rsp_i_data(n410_o),
+    .dev_16_rsp_i_ack(n411_o),
+    .dev_16_rsp_i_err(n412_o),
+    .dev_17_rsp_i_data(n416_o),
+    .dev_17_rsp_i_ack(n417_o),
+    .dev_17_rsp_i_err(n418_o),
+    .dev_18_rsp_i_data(n422_o),
+    .dev_18_rsp_i_ack(n423_o),
+    .dev_18_rsp_i_err(n424_o),
+    .dev_19_rsp_i_data(n428_o),
+    .dev_19_rsp_i_ack(n429_o),
+    .dev_19_rsp_i_err(n430_o),
+    .dev_20_rsp_i_data(n434_o),
+    .dev_20_rsp_i_ack(n435_o),
+    .dev_20_rsp_i_err(n436_o),
+    .dev_21_rsp_i_data(n440_o),
+    .dev_21_rsp_i_ack(n441_o),
+    .dev_21_rsp_i_err(n442_o),
+    .dev_22_rsp_i_data(n446_o),
+    .dev_22_rsp_i_ack(n447_o),
+    .dev_22_rsp_i_err(n448_o),
+    .dev_23_rsp_i_data(n452_o),
+    .dev_23_rsp_i_ack(n453_o),
+    .dev_23_rsp_i_err(n454_o),
+    .dev_24_rsp_i_data(n458_o),
+    .dev_24_rsp_i_ack(n459_o),
+    .dev_24_rsp_i_err(n460_o),
+    .dev_25_rsp_i_data(n464_o),
+    .dev_25_rsp_i_ack(n465_o),
+    .dev_25_rsp_i_err(n466_o),
+    .dev_26_rsp_i_data(n470_o),
+    .dev_26_rsp_i_ack(n471_o),
+    .dev_26_rsp_i_err(n472_o),
+    .dev_27_rsp_i_data(n476_o),
+    .dev_27_rsp_i_ack(n477_o),
+    .dev_27_rsp_i_err(n478_o),
+    .dev_28_rsp_i_data(n482_o),
+    .dev_28_rsp_i_ack(n483_o),
+    .dev_28_rsp_i_err(n484_o),
+    .dev_29_rsp_i_data(n488_o),
+    .dev_29_rsp_i_ack(n489_o),
+    .dev_29_rsp_i_err(n490_o),
+    .dev_30_rsp_i_data(n494_o),
+    .dev_30_rsp_i_ack(n495_o),
+    .dev_30_rsp_i_err(n496_o),
+    .dev_31_rsp_i_data(n500_o),
+    .dev_31_rsp_i_ack(n501_o),
+    .dev_31_rsp_i_err(n502_o),
+    .main_rsp_o_data(io_system_neorv32_bus_io_switch_inst_main_rsp_o_data),
+    .main_rsp_o_ack(io_system_neorv32_bus_io_switch_inst_main_rsp_o_ack),
+    .main_rsp_o_err(io_system_neorv32_bus_io_switch_inst_main_rsp_o_err),
+    .dev_00_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_addr),
+    .dev_00_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_data),
+    .dev_00_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_ben),
+    .dev_00_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_stb),
+    .dev_00_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_rw),
+    .dev_00_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_src),
+    .dev_00_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_priv),
+    .dev_00_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amo),
+    .dev_00_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amoop),
+    .dev_00_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_fence),
+    .dev_00_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_sleep),
+    .dev_00_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_00_req_o_debug),
+    .dev_01_req_o_addr(),
+    .dev_01_req_o_data(),
+    .dev_01_req_o_ben(),
+    .dev_01_req_o_stb(),
+    .dev_01_req_o_rw(),
+    .dev_01_req_o_src(),
+    .dev_01_req_o_priv(),
+    .dev_01_req_o_amo(),
+    .dev_01_req_o_amoop(),
+    .dev_01_req_o_fence(),
+    .dev_01_req_o_sleep(),
+    .dev_01_req_o_debug(),
+    .dev_02_req_o_addr(),
+    .dev_02_req_o_data(),
+    .dev_02_req_o_ben(),
+    .dev_02_req_o_stb(),
+    .dev_02_req_o_rw(),
+    .dev_02_req_o_src(),
+    .dev_02_req_o_priv(),
+    .dev_02_req_o_amo(),
+    .dev_02_req_o_amoop(),
+    .dev_02_req_o_fence(),
+    .dev_02_req_o_sleep(),
+    .dev_02_req_o_debug(),
+    .dev_03_req_o_addr(),
+    .dev_03_req_o_data(),
+    .dev_03_req_o_ben(),
+    .dev_03_req_o_stb(),
+    .dev_03_req_o_rw(),
+    .dev_03_req_o_src(),
+    .dev_03_req_o_priv(),
+    .dev_03_req_o_amo(),
+    .dev_03_req_o_amoop(),
+    .dev_03_req_o_fence(),
+    .dev_03_req_o_sleep(),
+    .dev_03_req_o_debug(),
+    .dev_04_req_o_addr(),
+    .dev_04_req_o_data(),
+    .dev_04_req_o_ben(),
+    .dev_04_req_o_stb(),
+    .dev_04_req_o_rw(),
+    .dev_04_req_o_src(),
+    .dev_04_req_o_priv(),
+    .dev_04_req_o_amo(),
+    .dev_04_req_o_amoop(),
+    .dev_04_req_o_fence(),
+    .dev_04_req_o_sleep(),
+    .dev_04_req_o_debug(),
+    .dev_05_req_o_addr(),
+    .dev_05_req_o_data(),
+    .dev_05_req_o_ben(),
+    .dev_05_req_o_stb(),
+    .dev_05_req_o_rw(),
+    .dev_05_req_o_src(),
+    .dev_05_req_o_priv(),
+    .dev_05_req_o_amo(),
+    .dev_05_req_o_amoop(),
+    .dev_05_req_o_fence(),
+    .dev_05_req_o_sleep(),
+    .dev_05_req_o_debug(),
+    .dev_06_req_o_addr(),
+    .dev_06_req_o_data(),
+    .dev_06_req_o_ben(),
+    .dev_06_req_o_stb(),
+    .dev_06_req_o_rw(),
+    .dev_06_req_o_src(),
+    .dev_06_req_o_priv(),
+    .dev_06_req_o_amo(),
+    .dev_06_req_o_amoop(),
+    .dev_06_req_o_fence(),
+    .dev_06_req_o_sleep(),
+    .dev_06_req_o_debug(),
+    .dev_07_req_o_addr(),
+    .dev_07_req_o_data(),
+    .dev_07_req_o_ben(),
+    .dev_07_req_o_stb(),
+    .dev_07_req_o_rw(),
+    .dev_07_req_o_src(),
+    .dev_07_req_o_priv(),
+    .dev_07_req_o_amo(),
+    .dev_07_req_o_amoop(),
+    .dev_07_req_o_fence(),
+    .dev_07_req_o_sleep(),
+    .dev_07_req_o_debug(),
+    .dev_08_req_o_addr(),
+    .dev_08_req_o_data(),
+    .dev_08_req_o_ben(),
+    .dev_08_req_o_stb(),
+    .dev_08_req_o_rw(),
+    .dev_08_req_o_src(),
+    .dev_08_req_o_priv(),
+    .dev_08_req_o_amo(),
+    .dev_08_req_o_amoop(),
+    .dev_08_req_o_fence(),
+    .dev_08_req_o_sleep(),
+    .dev_08_req_o_debug(),
+    .dev_09_req_o_addr(),
+    .dev_09_req_o_data(),
+    .dev_09_req_o_ben(),
+    .dev_09_req_o_stb(),
+    .dev_09_req_o_rw(),
+    .dev_09_req_o_src(),
+    .dev_09_req_o_priv(),
+    .dev_09_req_o_amo(),
+    .dev_09_req_o_amoop(),
+    .dev_09_req_o_fence(),
+    .dev_09_req_o_sleep(),
+    .dev_09_req_o_debug(),
+    .dev_10_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_addr),
+    .dev_10_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_data),
+    .dev_10_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_ben),
+    .dev_10_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_stb),
+    .dev_10_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_rw),
+    .dev_10_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_src),
+    .dev_10_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_priv),
+    .dev_10_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amo),
+    .dev_10_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amoop),
+    .dev_10_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_fence),
+    .dev_10_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_sleep),
+    .dev_10_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_10_req_o_debug),
+    .dev_11_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_addr),
+    .dev_11_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_data),
+    .dev_11_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_ben),
+    .dev_11_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_stb),
+    .dev_11_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_rw),
+    .dev_11_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_src),
+    .dev_11_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_priv),
+    .dev_11_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amo),
+    .dev_11_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amoop),
+    .dev_11_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_fence),
+    .dev_11_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_sleep),
+    .dev_11_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_11_req_o_debug),
+    .dev_12_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_addr),
+    .dev_12_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_data),
+    .dev_12_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_ben),
+    .dev_12_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_stb),
+    .dev_12_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_rw),
+    .dev_12_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_src),
+    .dev_12_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_priv),
+    .dev_12_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amo),
+    .dev_12_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amoop),
+    .dev_12_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_fence),
+    .dev_12_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_sleep),
+    .dev_12_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_12_req_o_debug),
+    .dev_13_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_addr),
+    .dev_13_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_data),
+    .dev_13_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_ben),
+    .dev_13_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_stb),
+    .dev_13_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_rw),
+    .dev_13_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_src),
+    .dev_13_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_priv),
+    .dev_13_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amo),
+    .dev_13_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amoop),
+    .dev_13_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_fence),
+    .dev_13_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_sleep),
+    .dev_13_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_13_req_o_debug),
+    .dev_14_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_addr),
+    .dev_14_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_data),
+    .dev_14_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_ben),
+    .dev_14_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_stb),
+    .dev_14_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_rw),
+    .dev_14_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_src),
+    .dev_14_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_priv),
+    .dev_14_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amo),
+    .dev_14_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amoop),
+    .dev_14_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_fence),
+    .dev_14_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_sleep),
+    .dev_14_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_14_req_o_debug),
+    .dev_15_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_addr),
+    .dev_15_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_data),
+    .dev_15_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_ben),
+    .dev_15_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_stb),
+    .dev_15_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_rw),
+    .dev_15_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_src),
+    .dev_15_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_priv),
+    .dev_15_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amo),
+    .dev_15_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amoop),
+    .dev_15_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_fence),
+    .dev_15_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_sleep),
+    .dev_15_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_15_req_o_debug),
+    .dev_16_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_addr),
+    .dev_16_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_data),
+    .dev_16_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_ben),
+    .dev_16_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_stb),
+    .dev_16_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_rw),
+    .dev_16_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_src),
+    .dev_16_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_priv),
+    .dev_16_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amo),
+    .dev_16_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amoop),
+    .dev_16_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_fence),
+    .dev_16_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_sleep),
+    .dev_16_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_16_req_o_debug),
+    .dev_17_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_addr),
+    .dev_17_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_data),
+    .dev_17_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_ben),
+    .dev_17_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_stb),
+    .dev_17_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_rw),
+    .dev_17_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_src),
+    .dev_17_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_priv),
+    .dev_17_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amo),
+    .dev_17_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amoop),
+    .dev_17_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_fence),
+    .dev_17_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_sleep),
+    .dev_17_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_17_req_o_debug),
+    .dev_18_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_addr),
+    .dev_18_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_data),
+    .dev_18_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_ben),
+    .dev_18_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_stb),
+    .dev_18_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_rw),
+    .dev_18_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_src),
+    .dev_18_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_priv),
+    .dev_18_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amo),
+    .dev_18_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amoop),
+    .dev_18_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_fence),
+    .dev_18_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_sleep),
+    .dev_18_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_18_req_o_debug),
+    .dev_19_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_addr),
+    .dev_19_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_data),
+    .dev_19_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_ben),
+    .dev_19_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_stb),
+    .dev_19_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_rw),
+    .dev_19_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_src),
+    .dev_19_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_priv),
+    .dev_19_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amo),
+    .dev_19_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amoop),
+    .dev_19_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_fence),
+    .dev_19_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_sleep),
+    .dev_19_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_19_req_o_debug),
+    .dev_20_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_addr),
+    .dev_20_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_data),
+    .dev_20_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_ben),
+    .dev_20_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_stb),
+    .dev_20_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_rw),
+    .dev_20_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_src),
+    .dev_20_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_priv),
+    .dev_20_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amo),
+    .dev_20_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amoop),
+    .dev_20_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_fence),
+    .dev_20_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_sleep),
+    .dev_20_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_20_req_o_debug),
+    .dev_21_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_addr),
+    .dev_21_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_data),
+    .dev_21_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_ben),
+    .dev_21_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_stb),
+    .dev_21_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_rw),
+    .dev_21_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_src),
+    .dev_21_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_priv),
+    .dev_21_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amo),
+    .dev_21_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amoop),
+    .dev_21_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_fence),
+    .dev_21_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_sleep),
+    .dev_21_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_21_req_o_debug),
+    .dev_22_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_addr),
+    .dev_22_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_data),
+    .dev_22_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_ben),
+    .dev_22_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_stb),
+    .dev_22_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_rw),
+    .dev_22_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_src),
+    .dev_22_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_priv),
+    .dev_22_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amo),
+    .dev_22_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amoop),
+    .dev_22_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_fence),
+    .dev_22_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_sleep),
+    .dev_22_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_22_req_o_debug),
+    .dev_23_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_addr),
+    .dev_23_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_data),
+    .dev_23_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_ben),
+    .dev_23_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_stb),
+    .dev_23_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_rw),
+    .dev_23_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_src),
+    .dev_23_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_priv),
+    .dev_23_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amo),
+    .dev_23_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amoop),
+    .dev_23_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_fence),
+    .dev_23_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_sleep),
+    .dev_23_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_23_req_o_debug),
+    .dev_24_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_addr),
+    .dev_24_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_data),
+    .dev_24_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_ben),
+    .dev_24_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_stb),
+    .dev_24_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_rw),
+    .dev_24_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_src),
+    .dev_24_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_priv),
+    .dev_24_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amo),
+    .dev_24_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amoop),
+    .dev_24_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_fence),
+    .dev_24_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_sleep),
+    .dev_24_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_24_req_o_debug),
+    .dev_25_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_addr),
+    .dev_25_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_data),
+    .dev_25_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_ben),
+    .dev_25_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_stb),
+    .dev_25_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_rw),
+    .dev_25_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_src),
+    .dev_25_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_priv),
+    .dev_25_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amo),
+    .dev_25_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amoop),
+    .dev_25_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_fence),
+    .dev_25_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_sleep),
+    .dev_25_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_25_req_o_debug),
+    .dev_26_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_addr),
+    .dev_26_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_data),
+    .dev_26_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_ben),
+    .dev_26_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_stb),
+    .dev_26_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_rw),
+    .dev_26_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_src),
+    .dev_26_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_priv),
+    .dev_26_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amo),
+    .dev_26_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amoop),
+    .dev_26_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_fence),
+    .dev_26_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_sleep),
+    .dev_26_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_26_req_o_debug),
+    .dev_27_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_addr),
+    .dev_27_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_data),
+    .dev_27_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_ben),
+    .dev_27_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_stb),
+    .dev_27_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_rw),
+    .dev_27_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_src),
+    .dev_27_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_priv),
+    .dev_27_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amo),
+    .dev_27_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amoop),
+    .dev_27_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_fence),
+    .dev_27_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_sleep),
+    .dev_27_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_27_req_o_debug),
+    .dev_28_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_addr),
+    .dev_28_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_data),
+    .dev_28_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_ben),
+    .dev_28_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_stb),
+    .dev_28_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_rw),
+    .dev_28_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_src),
+    .dev_28_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_priv),
+    .dev_28_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amo),
+    .dev_28_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amoop),
+    .dev_28_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_fence),
+    .dev_28_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_sleep),
+    .dev_28_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_28_req_o_debug),
+    .dev_29_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_addr),
+    .dev_29_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_data),
+    .dev_29_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_ben),
+    .dev_29_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_stb),
+    .dev_29_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_rw),
+    .dev_29_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_src),
+    .dev_29_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_priv),
+    .dev_29_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amo),
+    .dev_29_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amoop),
+    .dev_29_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_fence),
+    .dev_29_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_sleep),
+    .dev_29_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_29_req_o_debug),
+    .dev_30_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_addr),
+    .dev_30_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_data),
+    .dev_30_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_ben),
+    .dev_30_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_stb),
+    .dev_30_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_rw),
+    .dev_30_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_src),
+    .dev_30_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_priv),
+    .dev_30_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amo),
+    .dev_30_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amoop),
+    .dev_30_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_fence),
+    .dev_30_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_sleep),
+    .dev_30_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_30_req_o_debug),
+    .dev_31_req_o_addr(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_addr),
+    .dev_31_req_o_data(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_data),
+    .dev_31_req_o_ben(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_ben),
+    .dev_31_req_o_stb(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_stb),
+    .dev_31_req_o_rw(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_rw),
+    .dev_31_req_o_src(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_src),
+    .dev_31_req_o_priv(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_priv),
+    .dev_31_req_o_amo(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amo),
+    .dev_31_req_o_amoop(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amoop),
+    .dev_31_req_o_fence(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_fence),
+    .dev_31_req_o_sleep(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_sleep),
+    .dev_31_req_o_debug(io_system_neorv32_bus_io_switch_inst_dev_31_req_o_debug));
+  assign n315_o = io_req[31:0];
+  assign n316_o = io_req[63:32];
+  assign n317_o = io_req[67:64];
+  assign n318_o = io_req[68];
+  assign n319_o = io_req[69];
+  assign n320_o = io_req[70];
+  assign n321_o = io_req[71];
+  assign n322_o = io_req[72];
+  assign n323_o = io_req[76:73];
+  assign n324_o = io_req[77];
+  assign n325_o = io_req[78];
+  assign n326_o = io_req[79];
+  assign n327_o = {io_system_neorv32_bus_io_switch_inst_main_rsp_o_err, io_system_neorv32_bus_io_switch_inst_main_rsp_o_ack, io_system_neorv32_bus_io_switch_inst_main_rsp_o_data};
+  assign n329_o = {io_system_neorv32_bus_io_switch_inst_dev_00_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_00_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1047:74  */
+  assign n331_o = iodev_rsp[781:748];
+  assign n332_o = n331_o[31:0];
+  assign n333_o = n331_o[32];
+  assign n334_o = n331_o[33];
+  assign n336_o = n259_o[31:0];
+  assign n337_o = n259_o[32];
+  assign n338_o = n259_o[33];
+  assign n340_o = n259_o[31:0];
+  assign n341_o = n259_o[32];
+  assign n342_o = n259_o[33];
+  assign n344_o = n259_o[31:0];
+  assign n345_o = n259_o[32];
+  assign n346_o = n259_o[33];
+  assign n348_o = n259_o[31:0];
+  assign n349_o = n259_o[32];
+  assign n350_o = n259_o[33];
+  assign n352_o = n259_o[31:0];
+  assign n353_o = n259_o[32];
+  assign n354_o = n259_o[33];
+  assign n356_o = n259_o[31:0];
+  assign n357_o = n259_o[32];
+  assign n358_o = n259_o[33];
+  assign n360_o = n259_o[31:0];
+  assign n361_o = n259_o[32];
+  assign n362_o = n259_o[33];
+  assign n364_o = n259_o[31:0];
+  assign n365_o = n259_o[32];
+  assign n366_o = n259_o[33];
+  assign n368_o = n259_o[31:0];
+  assign n369_o = n259_o[32];
+  assign n370_o = n259_o[33];
+  assign n371_o = {io_system_neorv32_bus_io_switch_inst_dev_10_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_10_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1057:74  */
+  assign n373_o = iodev_rsp[33:0];
+  assign n374_o = n373_o[31:0];
+  assign n375_o = n373_o[32];
+  assign n376_o = n373_o[33];
+  assign n377_o = {io_system_neorv32_bus_io_switch_inst_dev_11_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_11_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1058:74  */
+  assign n379_o = iodev_rsp[67:34];
+  assign n380_o = n379_o[31:0];
+  assign n381_o = n379_o[32];
+  assign n382_o = n379_o[33];
+  assign n383_o = {io_system_neorv32_bus_io_switch_inst_dev_12_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_12_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1059:74  */
+  assign n385_o = iodev_rsp[101:68];
+  assign n386_o = n385_o[31:0];
+  assign n387_o = n385_o[32];
+  assign n388_o = n385_o[33];
+  assign n389_o = {io_system_neorv32_bus_io_switch_inst_dev_13_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_13_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1060:74  */
+  assign n391_o = iodev_rsp[135:102];
+  assign n392_o = n391_o[31:0];
+  assign n393_o = n391_o[32];
+  assign n394_o = n391_o[33];
+  assign n395_o = {io_system_neorv32_bus_io_switch_inst_dev_14_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_14_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1061:74  */
+  assign n397_o = iodev_rsp[169:136];
+  assign n398_o = n397_o[31:0];
+  assign n399_o = n397_o[32];
+  assign n400_o = n397_o[33];
+  assign n401_o = {io_system_neorv32_bus_io_switch_inst_dev_15_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_15_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1062:74  */
+  assign n403_o = iodev_rsp[203:170];
+  assign n404_o = n403_o[31:0];
+  assign n405_o = n403_o[32];
+  assign n406_o = n403_o[33];
+  assign n407_o = {io_system_neorv32_bus_io_switch_inst_dev_16_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_16_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1063:74  */
+  assign n409_o = iodev_rsp[237:204];
+  assign n410_o = n409_o[31:0];
+  assign n411_o = n409_o[32];
+  assign n412_o = n409_o[33];
+  assign n413_o = {io_system_neorv32_bus_io_switch_inst_dev_17_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_17_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1064:74  */
+  assign n415_o = iodev_rsp[271:238];
+  assign n416_o = n415_o[31:0];
+  assign n417_o = n415_o[32];
+  assign n418_o = n415_o[33];
+  assign n419_o = {io_system_neorv32_bus_io_switch_inst_dev_18_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_18_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1065:74  */
+  assign n421_o = iodev_rsp[305:272];
+  assign n422_o = n421_o[31:0];
+  assign n423_o = n421_o[32];
+  assign n424_o = n421_o[33];
+  assign n425_o = {io_system_neorv32_bus_io_switch_inst_dev_19_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_19_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1066:74  */
+  assign n427_o = iodev_rsp[339:306];
+  assign n428_o = n427_o[31:0];
+  assign n429_o = n427_o[32];
+  assign n430_o = n427_o[33];
+  assign n431_o = {io_system_neorv32_bus_io_switch_inst_dev_20_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_20_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1067:74  */
+  assign n433_o = iodev_rsp[373:340];
+  assign n434_o = n433_o[31:0];
+  assign n435_o = n433_o[32];
+  assign n436_o = n433_o[33];
+  assign n437_o = {io_system_neorv32_bus_io_switch_inst_dev_21_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_21_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1068:74  */
+  assign n439_o = iodev_rsp[407:374];
+  assign n440_o = n439_o[31:0];
+  assign n441_o = n439_o[32];
+  assign n442_o = n439_o[33];
+  assign n443_o = {io_system_neorv32_bus_io_switch_inst_dev_22_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_22_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1069:74  */
+  assign n445_o = iodev_rsp[441:408];
+  assign n446_o = n445_o[31:0];
+  assign n447_o = n445_o[32];
+  assign n448_o = n445_o[33];
+  assign n449_o = {io_system_neorv32_bus_io_switch_inst_dev_23_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_23_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1070:74  */
+  assign n451_o = iodev_rsp[475:442];
+  assign n452_o = n451_o[31:0];
+  assign n453_o = n451_o[32];
+  assign n454_o = n451_o[33];
+  assign n455_o = {io_system_neorv32_bus_io_switch_inst_dev_24_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_24_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1071:74  */
+  assign n457_o = iodev_rsp[509:476];
+  assign n458_o = n457_o[31:0];
+  assign n459_o = n457_o[32];
+  assign n460_o = n457_o[33];
+  assign n461_o = {io_system_neorv32_bus_io_switch_inst_dev_25_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_25_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1072:74  */
+  assign n463_o = iodev_rsp[543:510];
+  assign n464_o = n463_o[31:0];
+  assign n465_o = n463_o[32];
+  assign n466_o = n463_o[33];
+  assign n467_o = {io_system_neorv32_bus_io_switch_inst_dev_26_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_26_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1073:74  */
+  assign n469_o = iodev_rsp[577:544];
+  assign n470_o = n469_o[31:0];
+  assign n471_o = n469_o[32];
+  assign n472_o = n469_o[33];
+  assign n473_o = {io_system_neorv32_bus_io_switch_inst_dev_27_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_27_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1074:74  */
+  assign n475_o = iodev_rsp[611:578];
+  assign n476_o = n475_o[31:0];
+  assign n477_o = n475_o[32];
+  assign n478_o = n475_o[33];
+  assign n479_o = {io_system_neorv32_bus_io_switch_inst_dev_28_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_28_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1075:74  */
+  assign n481_o = iodev_rsp[645:612];
+  assign n482_o = n481_o[31:0];
+  assign n483_o = n481_o[32];
+  assign n484_o = n481_o[33];
+  assign n485_o = {io_system_neorv32_bus_io_switch_inst_dev_29_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_29_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1076:74  */
+  assign n487_o = iodev_rsp[679:646];
+  assign n488_o = n487_o[31:0];
+  assign n489_o = n487_o[32];
+  assign n490_o = n487_o[33];
+  assign n491_o = {io_system_neorv32_bus_io_switch_inst_dev_30_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_30_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1077:74  */
+  assign n493_o = iodev_rsp[713:680];
+  assign n494_o = n493_o[31:0];
+  assign n495_o = n493_o[32];
+  assign n496_o = n493_o[33];
+  assign n497_o = {io_system_neorv32_bus_io_switch_inst_dev_31_req_o_debug, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_sleep, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_fence, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amoop, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_amo, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_priv, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_src, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_rw, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_stb, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_ben, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_data, io_system_neorv32_bus_io_switch_inst_dev_31_req_o_addr};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1078:74  */
+  assign n499_o = iodev_rsp[747:714];
+  assign n500_o = n499_o[31:0];
+  assign n501_o = n499_o[32];
+  assign n502_o = n499_o[33];
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1086:7  */
+  neorv32_boot_rom io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .bus_req_i_addr(n504_o),
+    .bus_req_i_data(n505_o),
+    .bus_req_i_ben(n506_o),
+    .bus_req_i_stb(n507_o),
+    .bus_req_i_rw(n508_o),
+    .bus_req_i_src(n509_o),
+    .bus_req_i_priv(n510_o),
+    .bus_req_i_amo(n511_o),
+    .bus_req_i_amoop(n512_o),
+    .bus_req_i_fence(n513_o),
+    .bus_req_i_sleep(n514_o),
+    .bus_req_i_debug(n515_o),
+    .bus_rsp_o_data(io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_data),
+    .bus_rsp_o_ack(io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_ack),
+    .bus_rsp_o_err(io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_err));
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1090:31  */
+  assign n503_o = iodev_req[1839:1760];
+  assign n504_o = n503_o[31:0];
+  assign n505_o = n503_o[63:32];
+  assign n506_o = n503_o[67:64];
+  assign n507_o = n503_o[68];
+  assign n508_o = n503_o[69];
+  assign n509_o = n503_o[70];
+  assign n510_o = n503_o[71];
+  assign n511_o = n503_o[72];
+  assign n512_o = n503_o[76:73];
+  assign n513_o = n503_o[77];
+  assign n514_o = n503_o[78];
+  assign n515_o = n503_o[79];
+  assign n516_o = {io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_err, io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_ack, io_system_neorv32_boot_rom_inst_true_neorv32_boot_rom_inst_bus_rsp_o_data};
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1639:7  */
+  neorv32_sysinfo_1_100000000_0_524288_262144_4_64_4_64_64_32_8_256_c3da06c14e11f6d4957ae578f082e3ba386eab79 io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_sys),
+    .bus_req_i_addr(n569_o),
+    .bus_req_i_data(n570_o),
+    .bus_req_i_ben(n571_o),
+    .bus_req_i_stb(n572_o),
+    .bus_req_i_rw(n573_o),
+    .bus_req_i_src(n574_o),
+    .bus_req_i_priv(n575_o),
+    .bus_req_i_amo(n576_o),
+    .bus_req_i_amoop(n577_o),
+    .bus_req_i_fence(n578_o),
+    .bus_req_i_sleep(n579_o),
+    .bus_req_i_debug(n580_o),
+    .bus_rsp_o_data(io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_data),
+    .bus_rsp_o_ack(io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_ack),
+    .bus_rsp_o_err(io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_err));
+  /* ../neorv32/rtl/core/neorv32_top.vhd:1689:31  */
+  assign n568_o = iodev_req[1679:1600];
+  assign n569_o = n568_o[31:0];
+  assign n570_o = n568_o[63:32];
+  assign n571_o = n568_o[67:64];
+  assign n572_o = n568_o[68];
+  assign n573_o = n568_o[69];
+  assign n574_o = n568_o[70];
+  assign n575_o = n568_o[71];
+  assign n576_o = n568_o[72];
+  assign n577_o = n568_o[76:73];
+  assign n578_o = n568_o[77];
+  assign n579_o = n568_o[78];
+  assign n580_o = n568_o[79];
+  assign n581_o = {io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_err, io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_ack, io_system_neorv32_sysinfo_inst_true_neorv32_sysinfo_inst_bus_rsp_o_data};
+  assign n585_o = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0};
+  assign n594_o = {n329_o, n497_o, n491_o, n485_o, n479_o, n473_o, n467_o, n461_o, n455_o, n449_o, n443_o, n437_o, n431_o, n425_o, n419_o, n413_o, n407_o, n401_o, n395_o, n389_o, n383_o, n377_o, n371_o};
+  assign n595_o = {n516_o, 34'b0000000000000000000000000000000000, n581_o, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000, 34'b0000000000000000000000000000000000};
+  assign n596_o = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0};
+  assign n597_o = {n214_o, n213_o, n212_o, n211_o, n210_o, n209_o, n208_o, n207_o, n206_o, n205_o, n204_o, n203_o, n202_o, n201_o, n200_o, n199_o};
+endmodule
+
+module neorv32_verilog_wrapper
+  (input  clk_i,
+   input  rstn_i,
+   input  uart0_rxd_i,
+   output uart0_txd_o);
+  localparam n1_o = 1'b0;
+  localparam n2_o = 1'b0;
+  localparam n4_o = 1'b0;
+  localparam [31:0] n12_o = 32'b00000000000000000000000000000000;
+  localparam n13_o = 1'b0;
+  localparam n14_o = 1'b0;
+  localparam [31:0] n15_o = 32'b00000000000000000000000000000000;
+  localparam [3:0] n16_o = 4'b0000;
+  localparam n17_o = 1'b0;
+  localparam n18_o = 1'b0;
+  localparam n24_o = 1'b0;
+  localparam n27_o = 1'b0;
+  localparam [63:0] n30_o = 64'b0000000000000000000000000000000000000000000000000000000000000000;
+  wire neorv32_top_inst_n31;
+  localparam n33_o = 1'b0;
+  localparam n35_o = 1'b0;
+  localparam n37_o = 1'b0;
+  localparam n40_o = 1'b0;
+  localparam n42_o = 1'b0;
+  localparam n44_o = 1'b0;
+  localparam n45_o = 1'b1;
+  localparam n46_o = 1'b1;
+  localparam n48_o = 1'b1;
+  localparam n50_o = 1'b1;
+  localparam n52_o = 1'b1;
+  localparam n54_o = 1'b1;
+  localparam [31:0] n57_o = 32'b00000000000000000000000000000000;
+  localparam [31:0] n61_o = 32'b00000000000000000000000000000000;
+  localparam n62_o = 1'b0;
+  localparam n63_o = 1'b0;
+  localparam n64_o = 1'b0;
+  wire neorv32_top_inst_jtag_tdo_o;
+  wire [31:0] neorv32_top_inst_xbus_adr_o;
+  wire [31:0] neorv32_top_inst_xbus_dat_o;
+  wire [2:0] neorv32_top_inst_xbus_tag_o;
+  wire neorv32_top_inst_xbus_we_o;
+  wire [3:0] neorv32_top_inst_xbus_sel_o;
+  wire neorv32_top_inst_xbus_stb_o;
+  wire neorv32_top_inst_xbus_cyc_o;
+  wire neorv32_top_inst_slink_rx_rdy_o;
+  wire [31:0] neorv32_top_inst_slink_tx_dat_o;
+  wire [3:0] neorv32_top_inst_slink_tx_dst_o;
+  wire neorv32_top_inst_slink_tx_val_o;
+  wire neorv32_top_inst_slink_tx_lst_o;
+  wire neorv32_top_inst_xip_csn_o;
+  wire neorv32_top_inst_xip_clk_o;
+  wire neorv32_top_inst_xip_dat_o;
+  wire [63:0] neorv32_top_inst_gpio_o;
+  wire neorv32_top_inst_uart0_txd_o;
+  wire neorv32_top_inst_uart0_rts_o;
+  wire neorv32_top_inst_uart1_txd_o;
+  wire neorv32_top_inst_uart1_rts_o;
+  wire neorv32_top_inst_spi_clk_o;
+  wire neorv32_top_inst_spi_dat_o;
+  wire [7:0] neorv32_top_inst_spi_csn_o;
+  wire neorv32_top_inst_sdi_dat_o;
+  wire neorv32_top_inst_twi_sda_o;
+  wire neorv32_top_inst_twi_scl_o;
+  wire neorv32_top_inst_twd_sda_o;
+  wire neorv32_top_inst_twd_scl_o;
+  wire neorv32_top_inst_onewire_o;
+  wire [15:0] neorv32_top_inst_pwm_o;
+  wire [31:0] neorv32_top_inst_cfs_out_o;
+  wire neorv32_top_inst_neoled_o;
+  wire [63:0] neorv32_top_inst_mtime_time_o;
+  assign uart0_txd_o = neorv32_top_inst_n31;
+  /* ./neorv32_verilog_wrapper.vhd:111:20  */
+  assign neorv32_top_inst_n31 = neorv32_top_inst_uart0_txd_o; // (signal)
+  /* ./neorv32_verilog_wrapper.vhd:34:3  */
+  neorv32_top_100000000_0_2_64_6_40_524288_262144_4_64_4_64_255_64_32_8_256_0_0_64_64_1_1_1_1_1_1_0_1_32_32_1_1_1_1_5a9154c6b8ada6c7bb429ffe61a1b46a3129f063 neorv32_top_inst (
+    .clk_i(clk_i),
+    .rstn_i(rstn_i),
+    .jtag_tck_i(n1_o),
+    .jtag_tdi_i(n2_o),
+    .jtag_tms_i(n4_o),
+    .xbus_dat_i(n12_o),
+    .xbus_ack_i(n13_o),
+    .xbus_err_i(n14_o),
+    .slink_rx_dat_i(n15_o),
+    .slink_rx_src_i(n16_o),
+    .slink_rx_val_i(n17_o),
+    .slink_rx_lst_i(n18_o),
+    .slink_tx_rdy_i(n24_o),
+    .xip_dat_i(n27_o),
+    .gpio_i(n30_o),
+    .uart0_rxd_i(uart0_rxd_i),
+    .uart0_cts_i(n33_o),
+    .uart1_rxd_i(n35_o),
+    .uart1_cts_i(n37_o),
+    .spi_dat_i(n40_o),
+    .sdi_clk_i(n42_o),
+    .sdi_dat_i(n44_o),
+    .sdi_csn_i(n45_o),
+    .twi_sda_i(n46_o),
+    .twi_scl_i(n48_o),
+    .twd_sda_i(n50_o),
+    .twd_scl_i(n52_o),
+    .onewire_i(n54_o),
+    .cfs_in_i(n57_o),
+    .xirq_i(n61_o),
+    .mtime_irq_i(n62_o),
+    .msw_irq_i(n63_o),
+    .mext_irq_i(n64_o),
+    .jtag_tdo_o(),
+    .xbus_adr_o(),
+    .xbus_dat_o(),
+    .xbus_tag_o(),
+    .xbus_we_o(),
+    .xbus_sel_o(),
+    .xbus_stb_o(),
+    .xbus_cyc_o(),
+    .slink_rx_rdy_o(),
+    .slink_tx_dat_o(),
+    .slink_tx_dst_o(),
+    .slink_tx_val_o(),
+    .slink_tx_lst_o(),
+    .xip_csn_o(),
+    .xip_clk_o(),
+    .xip_dat_o(),
+    .gpio_o(),
+    .uart0_txd_o(neorv32_top_inst_uart0_txd_o),
+    .uart0_rts_o(),
+    .uart1_txd_o(),
+    .uart1_rts_o(),
+    .spi_clk_o(),
+    .spi_dat_o(),
+    .spi_csn_o(),
+    .sdi_dat_o(),
+    .twi_sda_o(),
+    .twi_scl_o(),
+    .twd_sda_o(),
+    .twd_scl_o(),
+    .onewire_o(),
+    .pwm_o(),
+    .cfs_out_o(),
+    .neoled_o(),
+    .mtime_time_o());
+endmodule
+
